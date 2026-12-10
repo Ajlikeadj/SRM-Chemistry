@@ -1,18 +1,788 @@
 <!-- © 2026 Ajlikeadj · https://github.com/ajlikeadj · All rights reserved. Copying, editing or redistributing without written permission is not allowed. -->
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Materials Chemistry — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-materials"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html">Periodic Properties & Cheminformatics</a><a href="thermo.html">Thermodynamics & Electrochemistry</a><a href="materials.html" class=on>Materials Chemistry</a><a href="spectro.html">Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 4 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Materials <em>Chemistry</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><svg viewBox="0 0 366 366" role="img" aria-label="Crystal lattice with one dopant atom"><line x1="30" y1="30" x2="78" y2="30" style="stroke:#ffffff22"/><line x1="30" y1="30" x2="30" y2="78" style="stroke:#ffffff22"/><line x1="30" y1="78" x2="78" y2="78" style="stroke:#ffffff22"/><line x1="30" y1="78" x2="30" y2="126" style="stroke:#ffffff22"/><line x1="30" y1="126" x2="78" y2="126" style="stroke:#ffffff22"/><line x1="30" y1="126" x2="30" y2="174" style="stroke:#ffffff22"/><line x1="30" y1="174" x2="78" y2="174" style="stroke:#ffffff22"/><line x1="30" y1="174" x2="30" y2="222" style="stroke:#ffffff22"/><line x1="30" y1="222" x2="78" y2="222" style="stroke:#ffffff22"/><line x1="30" y1="222" x2="30" y2="270" style="stroke:#ffffff22"/><line x1="30" y1="270" x2="78" y2="270" style="stroke:#ffffff22"/><line x1="30" y1="270" x2="30" y2="318" style="stroke:#ffffff22"/><line x1="30" y1="318" x2="78" y2="318" style="stroke:#ffffff22"/><line x1="30" y1="318" x2="30" y2="366" style="stroke:#ffffff22"/><line x1="30" y1="366" x2="78" y2="366" style="stroke:#ffffff22"/><line x1="78" y1="30" x2="126" y2="30" style="stroke:#ffffff22"/><line x1="78" y1="30" x2="78" y2="78" style="stroke:#ffffff22"/><line x1="78" y1="78" x2="126" y2="78" style="stroke:#ffffff22"/><line x1="78" y1="78" x2="78" y2="126" style="stroke:#ffffff22"/><line x1="78" y1="126" x2="126" y2="126" style="stroke:#ffffff22"/><line x1="78" y1="126" x2="78" y2="174" style="stroke:#ffffff22"/><line x1="78" y1="174" x2="126" y2="174" style="stroke:#ffffff22"/><line x1="78" y1="174" x2="78" y2="222" style="stroke:#ffffff22"/><line x1="78" y1="222" x2="126" y2="222" style="stroke:#ffffff22"/><line x1="78" y1="222" x2="78" y2="270" style="stroke:#ffffff22"/><line x1="78" y1="270" x2="126" y2="270" style="stroke:#ffffff22"/><line x1="78" y1="270" x2="78" y2="318" style="stroke:#ffffff22"/><line x1="78" y1="318" x2="126" y2="318" style="stroke:#ffffff22"/><line x1="78" y1="318" x2="78" y2="366" style="stroke:#ffffff22"/><line x1="78" y1="366" x2="126" y2="366" style="stroke:#ffffff22"/><line x1="126" y1="30" x2="174" y2="30" style="stroke:#ffffff22"/><line x1="126" y1="30" x2="126" y2="78" style="stroke:#ffffff22"/><line x1="126" y1="78" x2="174" y2="78" style="stroke:#ffffff22"/><line x1="126" y1="78" x2="126" y2="126" style="stroke:#ffffff22"/><line x1="126" y1="126" x2="174" y2="126" style="stroke:#ffffff22"/><line x1="126" y1="126" x2="126" y2="174" style="stroke:#ffffff22"/><line x1="126" y1="174" x2="174" y2="174" style="stroke:#ffffff22"/><line x1="126" y1="174" x2="126" y2="222" style="stroke:#ffffff22"/><line x1="126" y1="222" x2="174" y2="222" style="stroke:#ffffff22"/><line x1="126" y1="222" x2="126" y2="270" style="stroke:#ffffff22"/><line x1="126" y1="270" x2="174" y2="270" style="stroke:#ffffff22"/><line x1="126" y1="270" x2="126" y2="318" style="stroke:#ffffff22"/><line x1="126" y1="318" x2="174" y2="318" style="stroke:#ffffff22"/><line x1="126" y1="318" x2="126" y2="366" style="stroke:#ffffff22"/><line x1="126" y1="366" x2="174" y2="366" style="stroke:#ffffff22"/><line x1="174" y1="30" x2="222" y2="30" style="stroke:#ffffff22"/><line x1="174" y1="30" x2="174" y2="78" style="stroke:#ffffff22"/><line x1="174" y1="78" x2="222" y2="78" style="stroke:#ffffff22"/><line x1="174" y1="78" x2="174" y2="126" style="stroke:#ffffff22"/><line x1="174" y1="126" x2="222" y2="126" style="stroke:#ffffff22"/><line x1="174" y1="126" x2="174" y2="174" style="stroke:#ffffff22"/><line x1="174" y1="174" x2="222" y2="174" style="stroke:#ffffff22"/><line x1="174" y1="174" x2="174" y2="222" style="stroke:#ffffff22"/><line x1="174" y1="222" x2="222" y2="222" style="stroke:#ffffff22"/><line x1="174" y1="222" x2="174" y2="270" style="stroke:#ffffff22"/><line x1="174" y1="270" x2="222" y2="270" style="stroke:#ffffff22"/><line x1="174" y1="270" x2="174" y2="318" style="stroke:#ffffff22"/><line x1="174" y1="318" x2="222" y2="318" style="stroke:#ffffff22"/><line x1="174" y1="318" x2="174" y2="366" style="stroke:#ffffff22"/><line x1="174" y1="366" x2="222" y2="366" style="stroke:#ffffff22"/><line x1="222" y1="30" x2="270" y2="30" style="stroke:#ffffff22"/><line x1="222" y1="30" x2="222" y2="78" style="stroke:#ffffff22"/><line x1="222" y1="78" x2="270" y2="78" style="stroke:#ffffff22"/><line x1="222" y1="78" x2="222" y2="126" style="stroke:#ffffff22"/><line x1="222" y1="126" x2="270" y2="126" style="stroke:#ffffff22"/><line x1="222" y1="126" x2="222" y2="174" style="stroke:#ffffff22"/><line x1="222" y1="174" x2="270" y2="174" style="stroke:#ffffff22"/><line x1="222" y1="174" x2="222" y2="222" style="stroke:#ffffff22"/><line x1="222" y1="222" x2="270" y2="222" style="stroke:#ffffff22"/><line x1="222" y1="222" x2="222" y2="270" style="stroke:#ffffff22"/><line x1="222" y1="270" x2="270" y2="270" style="stroke:#ffffff22"/><line x1="222" y1="270" x2="222" y2="318" style="stroke:#ffffff22"/><line x1="222" y1="318" x2="270" y2="318" style="stroke:#ffffff22"/><line x1="222" y1="318" x2="222" y2="366" style="stroke:#ffffff22"/><line x1="222" y1="366" x2="270" y2="366" style="stroke:#ffffff22"/><line x1="270" y1="30" x2="318" y2="30" style="stroke:#ffffff22"/><line x1="270" y1="30" x2="270" y2="78" style="stroke:#ffffff22"/><line x1="270" y1="78" x2="318" y2="78" style="stroke:#ffffff22"/><line x1="270" y1="78" x2="270" y2="126" style="stroke:#ffffff22"/><line x1="270" y1="126" x2="318" y2="126" style="stroke:#ffffff22"/><line x1="270" y1="126" x2="270" y2="174" style="stroke:#ffffff22"/><line x1="270" y1="174" x2="318" y2="174" style="stroke:#ffffff22"/><line x1="270" y1="174" x2="270" y2="222" style="stroke:#ffffff22"/><line x1="270" y1="222" x2="318" y2="222" style="stroke:#ffffff22"/><line x1="270" y1="222" x2="270" y2="270" style="stroke:#ffffff22"/><line x1="270" y1="270" x2="318" y2="270" style="stroke:#ffffff22"/><line x1="270" y1="270" x2="270" y2="318" style="stroke:#ffffff22"/><line x1="270" y1="318" x2="318" y2="318" style="stroke:#ffffff22"/><line x1="270" y1="318" x2="270" y2="366" style="stroke:#ffffff22"/><line x1="270" y1="366" x2="318" y2="366" style="stroke:#ffffff22"/><line x1="318" y1="30" x2="366" y2="30" style="stroke:#ffffff22"/><line x1="318" y1="30" x2="318" y2="78" style="stroke:#ffffff22"/><line x1="318" y1="78" x2="366" y2="78" style="stroke:#ffffff22"/><line x1="318" y1="78" x2="318" y2="126" style="stroke:#ffffff22"/><line x1="318" y1="126" x2="366" y2="126" style="stroke:#ffffff22"/><line x1="318" y1="126" x2="318" y2="174" style="stroke:#ffffff22"/><line x1="318" y1="174" x2="366" y2="174" style="stroke:#ffffff22"/><line x1="318" y1="174" x2="318" y2="222" style="stroke:#ffffff22"/><line x1="318" y1="222" x2="366" y2="222" style="stroke:#ffffff22"/><line x1="318" y1="222" x2="318" y2="270" style="stroke:#ffffff22"/><line x1="318" y1="270" x2="366" y2="270" style="stroke:#ffffff22"/><line x1="318" y1="270" x2="318" y2="318" style="stroke:#ffffff22"/><line x1="318" y1="318" x2="366" y2="318" style="stroke:#ffffff22"/><line x1="318" y1="318" x2="318" y2="366" style="stroke:#ffffff22"/><line x1="318" y1="366" x2="366" y2="366" style="stroke:#ffffff22"/><line x1="366" y1="30" x2="366" y2="78" style="stroke:#ffffff22"/><line x1="366" y1="78" x2="366" y2="126" style="stroke:#ffffff22"/><line x1="366" y1="126" x2="366" y2="174" style="stroke:#ffffff22"/><line x1="366" y1="174" x2="366" y2="222" style="stroke:#ffffff22"/><line x1="366" y1="222" x2="366" y2="270" style="stroke:#ffffff22"/><line x1="366" y1="270" x2="366" y2="318" style="stroke:#ffffff22"/><line x1="366" y1="318" x2="366" y2="366" style="stroke:#ffffff22"/><circle cx="30" cy="30" r="9" style="fill:#93a3ab"/><circle cx="30" cy="78" r="9" style="fill:#93a3ab"/><circle cx="30" cy="126" r="9" style="fill:#93a3ab"/><circle cx="30" cy="174" r="9" style="fill:#93a3ab"/><circle cx="30" cy="222" r="9" style="fill:#93a3ab"/><circle cx="30" cy="270" r="9" style="fill:#93a3ab"/><circle cx="30" cy="318" r="9" style="fill:#93a3ab"/><circle cx="30" cy="366" r="9" style="fill:#93a3ab"/><circle cx="78" cy="30" r="9" style="fill:#93a3ab"/><circle cx="78" cy="78" r="9" style="fill:#93a3ab"/><circle cx="78" cy="126" r="9" style="fill:#93a3ab"/><circle cx="78" cy="174" r="9" style="fill:#93a3ab"/><circle cx="78" cy="222" r="9" style="fill:#93a3ab"/><circle cx="78" cy="270" r="9" style="fill:#93a3ab"/><circle cx="78" cy="318" r="9" style="fill:#93a3ab"/><circle cx="78" cy="366" r="9" style="fill:#93a3ab"/><circle cx="126" cy="30" r="9" style="fill:#93a3ab"/><circle cx="126" cy="78" r="9" style="fill:#93a3ab"/><circle cx="126" cy="126" r="9" style="fill:#93a3ab"/><circle cx="126" cy="174" r="9" style="fill:#93a3ab"/><circle cx="126" cy="222" r="9" style="fill:#93a3ab"/><circle cx="126" cy="270" r="9" style="fill:#93a3ab"/><circle cx="126" cy="318" r="9" style="fill:#93a3ab"/><circle cx="126" cy="366" r="9" style="fill:#93a3ab"/><circle cx="174" cy="30" r="9" style="fill:#93a3ab"/><circle cx="174" cy="78" r="9" style="fill:#93a3ab"/><circle cx="174" cy="126" r="9" style="fill:#93a3ab"/><circle cx="174" cy="174" r="9" style="fill:#93a3ab"/><circle cx="174" cy="222" r="9" style="fill:#93a3ab"/><circle cx="174" cy="270" r="9" style="fill:#93a3ab"/><circle cx="174" cy="318" r="9" style="fill:#93a3ab"/><circle cx="174" cy="366" r="9" style="fill:#93a3ab"/><circle cx="222" cy="30" r="9" style="fill:#93a3ab"/><circle cx="222" cy="78" r="9" style="fill:#93a3ab"/><circle cx="222" cy="126" r="9" style="fill:#93a3ab"/><circle cx="222" cy="174" r="22" style="fill:#e08e55;opacity:.25"/><circle cx="222" cy="174" r="13" style="fill:#e08e55"/><circle cx="252" cy="152" r="4" style="fill:#ffd9bd"/><circle cx="222" cy="222" r="9" style="fill:#93a3ab"/><circle cx="222" cy="270" r="9" style="fill:#93a3ab"/><circle cx="222" cy="318" r="9" style="fill:#93a3ab"/><circle cx="222" cy="366" r="9" style="fill:#93a3ab"/><circle cx="270" cy="30" r="9" style="fill:#93a3ab"/><circle cx="270" cy="78" r="9" style="fill:#93a3ab"/><circle cx="270" cy="126" r="9" style="fill:#93a3ab"/><circle cx="270" cy="174" r="9" style="fill:#93a3ab"/><circle cx="270" cy="222" r="9" style="fill:#93a3ab"/><circle cx="270" cy="270" r="9" style="fill:#93a3ab"/><circle cx="270" cy="318" r="9" style="fill:#93a3ab"/><circle cx="270" cy="366" r="9" style="fill:#93a3ab"/><circle cx="318" cy="30" r="9" style="fill:#93a3ab"/><circle cx="318" cy="78" r="9" style="fill:#93a3ab"/><circle cx="318" cy="126" r="9" style="fill:#93a3ab"/><circle cx="318" cy="174" r="9" style="fill:#93a3ab"/><circle cx="318" cy="222" r="9" style="fill:#93a3ab"/><circle cx="318" cy="270" r="9" style="fill:#93a3ab"/><circle cx="318" cy="318" r="9" style="fill:#93a3ab"/><circle cx="318" cy="366" r="9" style="fill:#93a3ab"/><circle cx="366" cy="30" r="9" style="fill:#93a3ab"/><circle cx="366" cy="78" r="9" style="fill:#93a3ab"/><circle cx="366" cy="126" r="9" style="fill:#93a3ab"/><circle cx="366" cy="174" r="9" style="fill:#93a3ab"/><circle cx="366" cy="222" r="9" style="fill:#93a3ab"/><circle cx="366" cy="270" r="9" style="fill:#93a3ab"/><circle cx="366" cy="318" r="9" style="fill:#93a3ab"/><circle cx="366" cy="366" r="9" style="fill:#93a3ab"/></svg></div></section><nav class="sub wrap" hidden><a href="#magnet">Magnetic materials</a><a href="#super">Superconducting materials</a><a href="#bands">Band structure of solids and the role of doping</a><a href="#semi">Semiconductor materials</a><a href="#nano">Introduction to nanomaterials</a><a href="#nanoprops">Properties of nanomaterials</a><a href="#nanotypes">Types of nanomaterials</a><a href="#qd">Quantum dots</a><a href="#nanoapps">Applications of nanomaterials</a><a href="#ph">Practical: strength of an acid with a pH meter</a><a href="#bg">Practical: band gap of a semiconductor</a><a href="#cond">Practical: HCl and acetic acid mixture by conductometry</a></nav><section class="sec wrap rev" id="magnet"><header><span class="tag">S1 · Lecture</span><h2>Magnetic materials</h2></header><div><p>Magnetism comes from electrons: each has a spin magnetic moment (and orbital motion adds a little). Atoms with all electrons paired have no net moment; atoms with unpaired electrons are tiny magnets. How these moments behave together gives five types. The magnetization M of a material in a field H is measured by the susceptibility χ = M/H.</p><ol class="steps"><li><b>Diamagnetic.</b>All electrons paired (Cu⁺, Zn²⁺, water, Bi). The field induces a weak opposing moment, so χ is small and negative, and the material is slightly repelled.</li><li><b>Paramagnetic.</b>Unpaired electrons, but the moments point randomly due to thermal motion. A field aligns a few, so χ is small and positive (Curie law χ = C/T). The spin-only moment is μ = √(n(n+2)) μB, where n is the number of unpaired electrons: Cu²⁺ (n = 1) gives 1.73 μB; high-spin Fe³⁺ (n = 5) gives √35 = 5.92 μB.</li><li><b>Ferromagnetic.</b>Strong coupling aligns neighbouring moments in the same direction within regions called <b>domains</b> (Fe, Co, Ni). χ is very large, and the material keeps magnetization after the field is removed. Above the Curie temperature T_C (Fe 1043 K, Co 1388 K, Ni 627 K) heat destroys the order and the material becomes paramagnetic: χ = C/(T − T_C).</li><li><b>Antiferromagnetic.</b>Neighbouring moments point in opposite directions and cancel (MnO, Cr). Order disappears above the Néel temperature.</li><li><b>Ferrimagnetic.</b>Opposing moments of unequal size leave a net moment (magnetite Fe₃O₄, ferrites MFe₂O₄). They are magnetic but insulating, so they are useful at high frequency.</li></ol><h4>The hysteresis loop</h4><p>Magnetizing a ferromagnet, reversing the field and repeating traces a loop of M against H. <b>Remanence</b> is the magnetization left at H = 0; <b>coercivity</b> is the reverse field needed to bring M to zero; the loop area is energy lost as heat per cycle.</p><div class="eq">Soft magnets: narrow loop, low coercivity, low loss  → transformer cores, inductors, electromagnets (silicon steel, soft ferrites)
-Hard magnets: wide loop, high coercivity, strong remanence → permanent magnets, motors, speakers (Nd₂Fe₁₄B, SmCo₅, alnico), hard-disk media</div></div></section><section class="sec wrap rev" id="super"><header><span class="tag">S2 · Lecture</span><h2>Superconducting materials</h2></header><div><p>In 1911 Kamerlingh Onnes found that mercury’s resistance dropped abruptly to zero at 4.2 K. Below a critical temperature T_c a superconductor has two defining properties.</p><ol class="steps"><li><b>Zero resistance.</b>A current in a superconducting ring flows for years without any measurable decay.</li><li><b>Meissner effect.</b>The material expels magnetic field from its interior (perfect diamagnetism, χ = −1). This is different from a merely perfect conductor and is what makes magnets levitate above a superconductor.</li></ol><p>Superconductivity is destroyed if T > T_c, if the magnetic field exceeds a critical field H_c, or if the current exceeds a critical current. Approximately H_c(T) = H_c(0)[1 − (T/T_c)²].</p><h4>Type I and Type II</h4><p><b>Type I</b> (pure metals such as Hg, Pb): the superconducting state collapses abruptly at H_c. <b>Type II</b> (alloys and ceramics: Nb₃Sn, YBCO): between H_c1 and H_c2 the field penetrates in thin tubes (vortices) while the rest remains superconducting, so they tolerate very high fields and are the ones used in practice.</p><h4>BCS theory (low-temperature superconductors)</h4><ol class="steps"><li><b>An electron passing through the lattice pulls the positive ions slightly toward it.</b>This leaves a region of extra positive charge.</li><li><b>A second electron is attracted to that region.</b>Two electrons with opposite momentum and spin form a bound <b>Cooper pair</b> (via lattice vibrations, phonons).</li><li><b>Pairs behave as bosons.</b>They condense into one coherent quantum state that flows without scattering. An energy gap Δ ≈ 1.76 k_B T_c separates the paired state from ordinary electrons, so small vibrations cannot break it.</li></ol><p>Supporting evidence is the isotope effect, T_c ∝ M^(−1/2): heavier isotopes of the lattice have lower T_c. High-T_c cuprates are not fully explained by BCS.</p><div class="eq">Hg 4.2 K   Nb 9.2 K   NbTi 9.5 K   Nb₃Sn 18 K   MgB₂ 39 K   YBa₂Cu₃O₇ (YBCO) 92 K   Hg-cuprates ~133 K</div><p>YBCO works above the boiling point of liquid nitrogen (77 K), which is cheap. <b>Applications:</b> MRI magnets (NbTi), the LHC accelerator magnets, maglev trains, SQUID magnetometers, lossless power cables and fault-current limiters. The main limitation is the cost of cooling and the brittleness of ceramics.</p></div></section><section class="sec wrap rev" id="bands"><header><span class="tag">S3 · Tutorial</span><h2>Band structure of solids and the role of doping</h2></header><div><h4>How bands form</h4><p>Take Unit 1’s idea: two atomic orbitals combine into a bonding and an antibonding MO. With N atoms, N orbitals combine into N molecular levels spread over an energy width of a few eV. In a solid N ≈ 10²³, so the levels are so closely spaced that they form a continuous <b>band</b>. Each atomic level (3s, 3p …) becomes its own band, and gaps between bands are energies with no allowed states. Bands made from the occupied orbitals are the <b>valence band</b> (VB); those from empty ones are the <b>conduction band</b> (CB); the gap is E_g.</p><h4>Metals, insulators, semiconductors</h4><div class="eq">Metal:          band partly filled (Na, 3s half full) or VB and CB overlap (Mg). Electrons can move at once → high conductivity.
-Insulator:      VB full, CB empty, E_g large (> ~4 eV; diamond 5.5 eV). No carriers.
-Semiconductor:  same picture but small E_g (Ge 0.67, Si 1.12, GaAs 1.42 eV). Heat or light can excite electrons.</div><p>The <b>Fermi level</b> is the highest occupied energy at 0 K. When an electron jumps to the CB it leaves a <b>hole</b> in the VB, and both carry current. Temperature raises conductivity of a semiconductor but lowers it in a metal (more lattice scattering).</p><h4>Doping</h4><p>Adding a trace of a different element (one atom in 10⁶ to 10⁹) greatly changes conductivity.</p><ol class="steps"><li><b>n-type.</b>Phosphorus (5 valence electrons) replaces a Si atom (4). Four electrons bond; the fifth is loosely held and sits in a <b>donor level</b> about 0.045 eV below the CB, so it is excited into the CB even at room temperature. Majority carriers: electrons.</li><li><b>p-type.</b>Boron (3 valence electrons) leaves a missing bond, a hole. An <b>acceptor level</b> just above the VB captures VB electrons, leaving mobile holes. Majority carriers: holes.</li><li><b>Quantitative.</b>Mass-action law: n·p = nᵢ². Pure Si at 300 K has nᵢ ≈ 10¹⁰ cm⁻³. For 10¹⁶ cm⁻³ of P: n ≈ 10¹⁶ and p = (10¹⁰)²/10¹⁶ = 10⁴ cm⁻³. Conductivity:<div class="eq">σ = q(nμₑ + pμₕ) = (1.6×10⁻¹⁹)(10¹⁶)(1350) ≈ 2.2 S/cm   (electron mobility of Si ≈ 1350 cm²/V s)</div>which is about 10⁵ times that of pure Si.</li></ol></div></section><section class="sec wrap rev" id="semi"><header><span class="tag">S6 · Lecture</span><h2>Semiconductor materials</h2></header><div><p><b>Intrinsic</b> semiconductors are pure; their conductivity depends only on thermal excitation across the gap, with the number of carriers given by</p><div class="eq">n ∝ exp(−E_g / 2kT)      σ = σ₀ exp(−E_g / 2kT)</div><p><b>Extrinsic</b> semiconductors are doped. Common materials: Si and Ge (elemental); GaAs, InP, GaN (III–V compounds); CdS, ZnO (II–VI).</p><h4>Direct and indirect gaps</h4><p>In a <b>direct</b> semiconductor (GaAs, GaN) the CB minimum is directly above the VB maximum, so an electron falls back and emits a photon efficiently, which is why they are used in LEDs and lasers. Si is <b>indirect</b>, so recombination mainly produces heat, which makes Si poor for light emission but still the standard for chips and solar cells. The emitted wavelength follows λ(nm) = 1240/E_g(eV); GaN (3.4 eV) emits in the near-UV/blue, which led to white LED lighting.</p><h4>The p–n junction</h4><ol class="steps"><li><b>Join p- and n-type.</b>Electrons diffuse from n to p and holes from p to n, leaving fixed charged ions behind.</li><li><b>A depletion region forms.</b>It has an internal electric field that stops further diffusion.</li><li><b>Forward bias (p to +).</b>The barrier shrinks and current flows. Reverse bias widens the barrier and almost no current flows, so the junction is a one-way valve (a diode).</li><li><b>Devices.</b>LED (recombination emits light), solar cell (light creates pairs which the field separates), transistor (two junctions, a switch and amplifier).</li></ol><p><b>Making semiconductors:</b> silicon is purified by zone refining to better than one impurity in 10⁹, grown as single crystals (Czochralski method), and then doped by diffusion or ion implantation.</p></div></section><section class="sec wrap rev" id="nano"><header><span class="tag">S7 · Lecture</span><h2>Introduction to nanomaterials</h2></header><div><p>Nanomaterials have at least one dimension between 1 and 100 nm. For scale: a human hair is about 80,000 nm wide, a DNA helix 2 nm, a hydrogen atom 0.1 nm. A nanometre is one billionth of a metre.</p><h4>Why small is different</h4><p>Two effects switch on at this size. (1) <b>Surface effects</b>: a large fraction of the atoms sit on the surface, and these are less strongly bonded and more reactive. (2) <b>Quantum effects</b>: electrons are confined, so energy levels and the band gap depend on size (see quantum dots).</p><h4>How they are made</h4><div class="eq">Top-down:  start from bulk and break it down: ball milling, lithography, etching, laser ablation
-Bottom-up: build from atoms and molecules: sol-gel, co-precipitation, chemical vapour deposition, hydrothermal, self-assembly</div><p>Bottom-up chemistry gives better control of size and uniformity. In solution, a <b>capping agent</b> (citrate, thiols, polymers) sticks to the particle surface to stop growth and prevent clumping.</p></div></section><section class="sec wrap rev" id="nanoprops"><header><span class="tag">S8 · Tutorial</span><h2>Properties of nanomaterials</h2></header><div><ol class="steps"><li><b>Surface-to-volume ratio.</b>For a sphere SA/V = 4πr²/(4/3 πr³) = 3/r, so it rises as r falls. Roughly, with atoms 0.3 nm across, the fraction of atoms at the surface is 1 − ((r − 0.3)/r)³:<div class="eq">10 nm particle (r = 5 nm):   ≈ 17 % of atoms on the surface
-3 nm particle  (r = 1.5 nm): ≈ 49 % of atoms on the surface</div>Consequence: much higher catalytic activity per gram.</li><li><b>Melting point.</b>Surface atoms are less tightly bound, so the melting point falls with size (gold nanoparticles of a few nm melt far below the bulk 1064 °C).</li><li><b>Optical.</b>Gold nanoparticles look red, not gold: conduction electrons oscillate collectively with light (surface plasmon resonance, near 520 nm for ~20 nm spheres). Changing size or shape shifts the colour. Semiconductor nanocrystals change colour through quantum confinement.</li><li><b>Electrical.</b>Confinement quantizes energy levels, so conductance changes in steps and the band gap grows as particles shrink.</li><li><b>Magnetic.</b>Below ~20 nm, magnetic particles (Fe₃O₄) become single-domain and superparamagnetic: strongly magnetic in a field, but with no remanence when it is removed, so they do not clump.</li><li><b>Mechanical.</b>Smaller grains in a metal block dislocation motion, so strength rises as grain size falls (Hall–Petch relation).</li></ol></div></section><section class="sec wrap rev" id="nanotypes"><header><span class="tag">S11 · Lecture</span><h2>Types of nanomaterials</h2></header><div><h4>By dimension</h4><div class="eq">0D  all three dimensions nano:   nanoparticles, quantum dots, fullerene C₆₀
-1D  two dimensions nano:         nanotubes, nanowires, nanorods
-2D  one dimension nano:          graphene, MoS₂ sheets, thin films
-3D  bulk with nano features:     nanocomposites, nanoporous materials</div><p><b>Fullerene C₆₀</b>: 60 carbon atoms in a football shape (12 pentagons, 20 hexagons), about 0.7 nm across. <b>Carbon nanotubes</b>: graphene sheets rolled into cylinders (single- or multi-walled). The way the sheet is rolled, labelled by (n, m), decides the electrical behaviour: metallic if n − m is divisible by 3, otherwise semiconducting. They are extremely strong along their length and conduct heat well. <b>Graphene</b>: a single layer of carbon atoms in a hexagonal lattice, very strong, transparent and highly conductive, but with zero band gap.</p><h4>By composition</h4><p>Carbon-based (above); metals (Au, Ag, Pt); metal oxides (TiO₂, ZnO, Fe₃O₄); semiconductor nanocrystals (CdSe, InP); polymeric and lipid nanoparticles (liposomes, dendrimers); ceramic.</p></div></section><section class="sec wrap rev" id="qd"><header><span class="tag">S12 · Lecture</span><h2>Quantum dots</h2></header><div><p>Quantum dots are semiconductor nanocrystals of about 2–10 nm. They are so small that the electron and hole created by light are squeezed into a space smaller than they would naturally occupy in bulk (the exciton Bohr radius). This is <b>quantum confinement</b>.</p><h4>The particle-in-a-box connection</h4><p>From Unit 1, a confined particle has energies proportional to 1/L². Shrinking the crystal raises the confinement energy of both electron and hole, so the gap grows. The Brus equation expresses this:</p><div class="eq">E_g(R) ≈ E_g(bulk) + (ħ²π²/2R²)(1/mₑ + 1/mₕ) − 1.8 e²/(4πε₀εR)
-                       ^ confinement, grows as 1/R²       ^ Coulomb attraction, smaller correction</div><p>Result: one material, many colours. CdSe has a bulk gap of 1.74 eV (about 710 nm, red/infrared). Smaller dots emit green or blue, larger dots red, simply by changing size. For emission at 2.48 eV, λ = 1240/2.48 = 500 nm. Dots have narrow, tunable emission, high brightness and good stability.</p><p><b>Uses:</b> QLED displays and televisions, bio-imaging labels, LEDs, solar cells and photodetectors. The 2023 Nobel Prize in Chemistry honoured their discovery and synthesis. <b>Concern:</b> Cd and Pb are toxic, so cadmium-free dots (InP) and carbon dots are being developed.</p></div></section><section class="sec wrap rev" id="nanoapps"><header><span class="tag">S13 · Tutorial</span><h2>Applications of nanomaterials</h2></header><div><ol class="steps"><li><b>Medicine.</b>Liposomes and polymer particles carry drugs to targets; lipid nanoparticles deliver mRNA vaccines; iron-oxide particles enhance MRI; gold nanoshells heat and destroy tumour cells under near-infrared light.</li><li><b>Electronics.</b>Transistors with nanometre features, flash memory, flexible conductive inks, nanowire sensors.</li><li><b>Energy.</b>Nanostructured electrodes for Li-ion batteries, nanocatalysts in fuel cells, quantum dot and perovskite solar cells.</li><li><b>Environment.</b>TiO₂ photocatalysts break down pollutants, nanomembranes filter water, nanoscale iron treats contaminated groundwater.</li><li><b>Consumer and materials.</b>ZnO/TiO₂ transparent sunscreens, silver antibacterial fabrics, self-cleaning glass, nano-silica in tyres, stronger lighter composites.</li><li><b>Risks.</b>Particles small enough to enter cells or be inhaled may behave differently from the bulk material, so toxicity and environmental fate must be tested, and release should be controlled.</li></ol></div></section><section class="sec wrap rev" id="ph"><header><span class="tag">S4–S5 · Practice</span><h2>Practical: strength of an acid with a pH meter</h2></header><div><p>A glass electrode’s potential changes by 0.0592 V per pH unit (Unit 3), so a pH meter turns a voltage into pH after calibration.</p><ol class="steps"><li><b>Calibrate.</b>Using pH 4.00, 7.00 and 10.00 buffers; rinse the electrode with distilled water between solutions.</li><li><b>Titrate.</b>Put 25 mL of acid in a beaker, add 0.1 M NaOH from the burette in 1 mL steps (0.2 mL near the jump), stir, and record pH after each addition.</li><li><b>Find the end point.</b>Plot pH vs V, and also ΔpH/ΔV vs V; the peak is the end point.</li><li><b>Calculate.</b><div class="eq">N₁V₁ = N₂V₂   (acid = NaOH)
-Example: 25 mL HCl, 22.5 mL of 0.1 N NaOH: N = 0.1×22.5/25 = 0.090 N
-Strength = N × equivalent mass = 0.090 × 36.46 = 3.28 g/L</div></li></ol><p><b>Strong vs weak acid curves.</b> A strong acid (HCl) starts at pH ≈ 1 and rises steeply through pH 7 at the end point. A weak acid (CH₃COOH) starts higher, has a flatter buffer region, and its end point is above 7 (about 8.7) because the acetate formed is basic. At the half-equivalence point [HA] = [A⁻], so by the Henderson–Hasselbalch equation</p><div class="eq">pH = pKa + log([A⁻]/[HA])   →   pH(half-equivalence) = pKa
-acetic acid: pKa = 4.76, Ka = 1.8×10⁻⁵</div></div></section><section class="sec wrap rev" id="bg"><header><span class="tag">S9–S10 · Practice</span><h2>Practical: band gap of a semiconductor</h2></header><div><p>For an intrinsic semiconductor R = R₀ exp(E_g/2kT). Taking logs gives a straight line:</p><div class="eq">ln R = ln R₀ + (E_g/2k)(1/T)</div><ol class="steps"><li><b>Measure.</b>Heat a semiconductor sample (Ge crystal or a thermistor) slowly in an oil bath; record its resistance and temperature at regular steps, with the thermometer touching the sample.</li><li><b>Convert and plot.</b>T in kelvin; plot ln R against 1/T.</li><li><b>Slope.</b>m = E_g/2k, so E_g = 2k·m. With k = 8.617×10⁻⁵ eV/K:<div class="eq">E_g (eV) = 1.723×10⁻⁴ × m(K)
-Example: m = 3900 K → E_g = 0.67 eV (germanium)</div></li><li><b>Check.</b>Use only the high-temperature (intrinsic) region; at low T, impurity levels dominate and the slope is smaller. Errors: lag between the thermometer and the sample, and self-heating from the measuring current.</li></ol><p>An optical alternative (Tauc plot from UV–Vis absorption) appears in Unit 5.</p></div></section><section class="sec wrap rev" id="cond"><header><span class="tag">S14–S15 · Practice</span><h2>Practical: HCl and acetic acid mixture by conductometry</h2></header><div><p>Conductance G = 1/R measures how well ions carry current. Each ion contributes in proportion to its concentration and its mobility. Ionic conductivity (S cm² mol⁻¹): H⁺ 350, OH⁻ 199, Na⁺ 50, Cl⁻ 76, CH₃COO⁻ 41. H⁺ and OH⁻ are unusually mobile.</p><h4>Titrating the mixture with NaOH</h4><ol class="steps"><li><b>Strong acid first.</b>HCl is neutralized: H⁺ (350) is replaced by Na⁺ (50), so conductance <b>falls</b> steeply.</li><li><b>Then the weak acid.</b>After HCl is gone, acetic acid (barely ionized) turns into sodium acetate (a salt with Na⁺ and acetate ions), so conductance <b>rises slowly</b>.</li><li><b>Excess base.</b>Once both acids are neutralized, free OH⁻ (199) accumulates and conductance <b>rises sharply</b>.</li></ol><p>Plot conductance (corrected for dilution) against NaOH volume; three straight lines meet at two break points. V₁ is the end of HCl, V₂ the end of acetic acid.</p><div class="eq">N(HCl) = N(NaOH) × V₁ / V(sample)
-N(CH₃COOH) = N(NaOH) × (V₂ − V₁) / V(sample)
-Example: 0.1 N NaOH, V₁ = 12.0 mL, V₂ = 20.0 mL, 25 mL sample:
-  HCl = 0.1×12.0/25 = 0.048 N     acetic acid = 0.1×8.0/25 = 0.032 N</div><p>Practical tips: keep the temperature constant, stir, use a more concentrated titrant so the volume change is small, and rinse the cell. An advantage of this method is that it needs no indicator, so it works for coloured or turbid solutions, and the break points are found from the graph rather than a colour change.</p></div></section><nav class="nav wrap" aria-label="Next unit"><a href="thermo.html">← Thermodynamics & Electrochemistry</a><a href="spectro.html">Spectroscopic Analysis →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Materials Chemistry — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-materials"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html">Periodic Properties & Cheminformatics</a><a href="thermo.html">Thermodynamics & Electrochemistry</a><a href="materials.html" class=on>Materials Chemistry</a><a href="spectro.html">Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 4 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Materials <em>Chemistry</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><svg viewBox="0 0 366 366" role="img" aria-label="Crystal lattice with one dopant atom"><line x1="30" y1="30" x2="78" y2="30" style="stroke:#ffffff22"/><line x1="30" y1="30" x2="30" y2="78" style="stroke:#ffffff22"/><line x1="30" y1="78" x2="78" y2="78" style="stroke:#ffffff22"/><line x1="30" y1="78" x2="30" y2="126" style="stroke:#ffffff22"/><line x1="30" y1="126" x2="78" y2="126" style="stroke:#ffffff22"/><line x1="30" y1="126" x2="30" y2="174" style="stroke:#ffffff22"/><line x1="30" y1="174" x2="78" y2="174" style="stroke:#ffffff22"/><line x1="30" y1="174" x2="30" y2="222" style="stroke:#ffffff22"/><line x1="30" y1="222" x2="78" y2="222" style="stroke:#ffffff22"/><line x1="30" y1="222" x2="30" y2="270" style="stroke:#ffffff22"/><line x1="30" y1="270" x2="78" y2="270" style="stroke:#ffffff22"/><line x1="30" y1="270" x2="30" y2="318" style="stroke:#ffffff22"/><line x1="30" y1="318" x2="78" y2="318" style="stroke:#ffffff22"/><line x1="30" y1="318" x2="30" y2="366" style="stroke:#ffffff22"/><line x1="30" y1="366" x2="78" y2="366" style="stroke:#ffffff22"/><line x1="78" y1="30" x2="126" y2="30" style="stroke:#ffffff22"/><line x1="78" y1="30" x2="78" y2="78" style="stroke:#ffffff22"/><line x1="78" y1="78" x2="126" y2="78" style="stroke:#ffffff22"/><line x1="78" y1="78" x2="78" y2="126" style="stroke:#ffffff22"/><line x1="78" y1="126" x2="126" y2="126" style="stroke:#ffffff22"/><line x1="78" y1="126" x2="78" y2="174" style="stroke:#ffffff22"/><line x1="78" y1="174" x2="126" y2="174" style="stroke:#ffffff22"/><line x1="78" y1="174" x2="78" y2="222" style="stroke:#ffffff22"/><line x1="78" y1="222" x2="126" y2="222" style="stroke:#ffffff22"/><line x1="78" y1="222" x2="78" y2="270" style="stroke:#ffffff22"/><line x1="78" y1="270" x2="126" y2="270" style="stroke:#ffffff22"/><line x1="78" y1="270" x2="78" y2="318" style="stroke:#ffffff22"/><line x1="78" y1="318" x2="126" y2="318" style="stroke:#ffffff22"/><line x1="78" y1="318" x2="78" y2="366" style="stroke:#ffffff22"/><line x1="78" y1="366" x2="126" y2="366" style="stroke:#ffffff22"/><line x1="126" y1="30" x2="174" y2="30" style="stroke:#ffffff22"/><line x1="126" y1="30" x2="126" y2="78" style="stroke:#ffffff22"/><line x1="126" y1="78" x2="174" y2="78" style="stroke:#ffffff22"/><line x1="126" y1="78" x2="126" y2="126" style="stroke:#ffffff22"/><line x1="126" y1="126" x2="174" y2="126" style="stroke:#ffffff22"/><line x1="126" y1="126" x2="126" y2="174" style="stroke:#ffffff22"/><line x1="126" y1="174" x2="174" y2="174" style="stroke:#ffffff22"/><line x1="126" y1="174" x2="126" y2="222" style="stroke:#ffffff22"/><line x1="126" y1="222" x2="174" y2="222" style="stroke:#ffffff22"/><line x1="126" y1="222" x2="126" y2="270" style="stroke:#ffffff22"/><line x1="126" y1="270" x2="174" y2="270" style="stroke:#ffffff22"/><line x1="126" y1="270" x2="126" y2="318" style="stroke:#ffffff22"/><line x1="126" y1="318" x2="174" y2="318" style="stroke:#ffffff22"/><line x1="126" y1="318" x2="126" y2="366" style="stroke:#ffffff22"/><line x1="126" y1="366" x2="174" y2="366" style="stroke:#ffffff22"/><line x1="174" y1="30" x2="222" y2="30" style="stroke:#ffffff22"/><line x1="174" y1="30" x2="174" y2="78" style="stroke:#ffffff22"/><line x1="174" y1="78" x2="222" y2="78" style="stroke:#ffffff22"/><line x1="174" y1="78" x2="174" y2="126" style="stroke:#ffffff22"/><line x1="174" y1="126" x2="222" y2="126" style="stroke:#ffffff22"/><line x1="174" y1="126" x2="174" y2="174" style="stroke:#ffffff22"/><line x1="174" y1="174" x2="222" y2="174" style="stroke:#ffffff22"/><line x1="174" y1="174" x2="174" y2="222" style="stroke:#ffffff22"/><line x1="174" y1="222" x2="222" y2="222" style="stroke:#ffffff22"/><line x1="174" y1="222" x2="174" y2="270" style="stroke:#ffffff22"/><line x1="174" y1="270" x2="222" y2="270" style="stroke:#ffffff22"/><line x1="174" y1="270" x2="174" y2="318" style="stroke:#ffffff22"/><line x1="174" y1="318" x2="222" y2="318" style="stroke:#ffffff22"/><line x1="174" y1="318" x2="174" y2="366" style="stroke:#ffffff22"/><line x1="174" y1="366" x2="222" y2="366" style="stroke:#ffffff22"/><line x1="222" y1="30" x2="270" y2="30" style="stroke:#ffffff22"/><line x1="222" y1="30" x2="222" y2="78" style="stroke:#ffffff22"/><line x1="222" y1="78" x2="270" y2="78" style="stroke:#ffffff22"/><line x1="222" y1="78" x2="222" y2="126" style="stroke:#ffffff22"/><line x1="222" y1="126" x2="270" y2="126" style="stroke:#ffffff22"/><line x1="222" y1="126" x2="222" y2="174" style="stroke:#ffffff22"/><line x1="222" y1="174" x2="270" y2="174" style="stroke:#ffffff22"/><line x1="222" y1="174" x2="222" y2="222" style="stroke:#ffffff22"/><line x1="222" y1="222" x2="270" y2="222" style="stroke:#ffffff22"/><line x1="222" y1="222" x2="222" y2="270" style="stroke:#ffffff22"/><line x1="222" y1="270" x2="270" y2="270" style="stroke:#ffffff22"/><line x1="222" y1="270" x2="222" y2="318" style="stroke:#ffffff22"/><line x1="222" y1="318" x2="270" y2="318" style="stroke:#ffffff22"/><line x1="222" y1="318" x2="222" y2="366" style="stroke:#ffffff22"/><line x1="222" y1="366" x2="270" y2="366" style="stroke:#ffffff22"/><line x1="270" y1="30" x2="318" y2="30" style="stroke:#ffffff22"/><line x1="270" y1="30" x2="270" y2="78" style="stroke:#ffffff22"/><line x1="270" y1="78" x2="318" y2="78" style="stroke:#ffffff22"/><line x1="270" y1="78" x2="270" y2="126" style="stroke:#ffffff22"/><line x1="270" y1="126" x2="318" y2="126" style="stroke:#ffffff22"/><line x1="270" y1="126" x2="270" y2="174" style="stroke:#ffffff22"/><line x1="270" y1="174" x2="318" y2="174" style="stroke:#ffffff22"/><line x1="270" y1="174" x2="270" y2="222" style="stroke:#ffffff22"/><line x1="270" y1="222" x2="318" y2="222" style="stroke:#ffffff22"/><line x1="270" y1="222" x2="270" y2="270" style="stroke:#ffffff22"/><line x1="270" y1="270" x2="318" y2="270" style="stroke:#ffffff22"/><line x1="270" y1="270" x2="270" y2="318" style="stroke:#ffffff22"/><line x1="270" y1="318" x2="318" y2="318" style="stroke:#ffffff22"/><line x1="270" y1="318" x2="270" y2="366" style="stroke:#ffffff22"/><line x1="270" y1="366" x2="318" y2="366" style="stroke:#ffffff22"/><line x1="318" y1="30" x2="366" y2="30" style="stroke:#ffffff22"/><line x1="318" y1="30" x2="318" y2="78" style="stroke:#ffffff22"/><line x1="318" y1="78" x2="366" y2="78" style="stroke:#ffffff22"/><line x1="318" y1="78" x2="318" y2="126" style="stroke:#ffffff22"/><line x1="318" y1="126" x2="366" y2="126" style="stroke:#ffffff22"/><line x1="318" y1="126" x2="318" y2="174" style="stroke:#ffffff22"/><line x1="318" y1="174" x2="366" y2="174" style="stroke:#ffffff22"/><line x1="318" y1="174" x2="318" y2="222" style="stroke:#ffffff22"/><line x1="318" y1="222" x2="366" y2="222" style="stroke:#ffffff22"/><line x1="318" y1="222" x2="318" y2="270" style="stroke:#ffffff22"/><line x1="318" y1="270" x2="366" y2="270" style="stroke:#ffffff22"/><line x1="318" y1="270" x2="318" y2="318" style="stroke:#ffffff22"/><line x1="318" y1="318" x2="366" y2="318" style="stroke:#ffffff22"/><line x1="318" y1="318" x2="318" y2="366" style="stroke:#ffffff22"/><line x1="318" y1="366" x2="366" y2="366" style="stroke:#ffffff22"/><line x1="366" y1="30" x2="366" y2="78" style="stroke:#ffffff22"/><line x1="366" y1="78" x2="366" y2="126" style="stroke:#ffffff22"/><line x1="366" y1="126" x2="366" y2="174" style="stroke:#ffffff22"/><line x1="366" y1="174" x2="366" y2="222" style="stroke:#ffffff22"/><line x1="366" y1="222" x2="366" y2="270" style="stroke:#ffffff22"/><line x1="366" y1="270" x2="366" y2="318" style="stroke:#ffffff22"/><line x1="366" y1="318" x2="366" y2="366" style="stroke:#ffffff22"/><circle cx="30" cy="30" r="9" style="fill:#93a3ab"/><circle cx="30" cy="78" r="9" style="fill:#93a3ab"/><circle cx="30" cy="126" r="9" style="fill:#93a3ab"/><circle cx="30" cy="174" r="9" style="fill:#93a3ab"/><circle cx="30" cy="222" r="9" style="fill:#93a3ab"/><circle cx="30" cy="270" r="9" style="fill:#93a3ab"/><circle cx="30" cy="318" r="9" style="fill:#93a3ab"/><circle cx="30" cy="366" r="9" style="fill:#93a3ab"/><circle cx="78" cy="30" r="9" style="fill:#93a3ab"/><circle cx="78" cy="78" r="9" style="fill:#93a3ab"/><circle cx="78" cy="126" r="9" style="fill:#93a3ab"/><circle cx="78" cy="174" r="9" style="fill:#93a3ab"/><circle cx="78" cy="222" r="9" style="fill:#93a3ab"/><circle cx="78" cy="270" r="9" style="fill:#93a3ab"/><circle cx="78" cy="318" r="9" style="fill:#93a3ab"/><circle cx="78" cy="366" r="9" style="fill:#93a3ab"/><circle cx="126" cy="30" r="9" style="fill:#93a3ab"/><circle cx="126" cy="78" r="9" style="fill:#93a3ab"/><circle cx="126" cy="126" r="9" style="fill:#93a3ab"/><circle cx="126" cy="174" r="9" style="fill:#93a3ab"/><circle cx="126" cy="222" r="9" style="fill:#93a3ab"/><circle cx="126" cy="270" r="9" style="fill:#93a3ab"/><circle cx="126" cy="318" r="9" style="fill:#93a3ab"/><circle cx="126" cy="366" r="9" style="fill:#93a3ab"/><circle cx="174" cy="30" r="9" style="fill:#93a3ab"/><circle cx="174" cy="78" r="9" style="fill:#93a3ab"/><circle cx="174" cy="126" r="9" style="fill:#93a3ab"/><circle cx="174" cy="174" r="9" style="fill:#93a3ab"/><circle cx="174" cy="222" r="9" style="fill:#93a3ab"/><circle cx="174" cy="270" r="9" style="fill:#93a3ab"/><circle cx="174" cy="318" r="9" style="fill:#93a3ab"/><circle cx="174" cy="366" r="9" style="fill:#93a3ab"/><circle cx="222" cy="30" r="9" style="fill:#93a3ab"/><circle cx="222" cy="78" r="9" style="fill:#93a3ab"/><circle cx="222" cy="126" r="9" style="fill:#93a3ab"/><circle cx="222" cy="174" r="22" style="fill:#e08e55;opacity:.25"/><circle cx="222" cy="174" r="13" style="fill:#e08e55"/><circle cx="252" cy="152" r="4" style="fill:#ffd9bd"/><circle cx="222" cy="222" r="9" style="fill:#93a3ab"/><circle cx="222" cy="270" r="9" style="fill:#93a3ab"/><circle cx="222" cy="318" r="9" style="fill:#93a3ab"/><circle cx="222" cy="366" r="9" style="fill:#93a3ab"/><circle cx="270" cy="30" r="9" style="fill:#93a3ab"/><circle cx="270" cy="78" r="9" style="fill:#93a3ab"/><circle cx="270" cy="126" r="9" style="fill:#93a3ab"/><circle cx="270" cy="174" r="9" style="fill:#93a3ab"/><circle cx="270" cy="222" r="9" style="fill:#93a3ab"/><circle cx="270" cy="270" r="9" style="fill:#93a3ab"/><circle cx="270" cy="318" r="9" style="fill:#93a3ab"/><circle cx="270" cy="366" r="9" style="fill:#93a3ab"/><circle cx="318" cy="30" r="9" style="fill:#93a3ab"/><circle cx="318" cy="78" r="9" style="fill:#93a3ab"/><circle cx="318" cy="126" r="9" style="fill:#93a3ab"/><circle cx="318" cy="174" r="9" style="fill:#93a3ab"/><circle cx="318" cy="222" r="9" style="fill:#93a3ab"/><circle cx="318" cy="270" r="9" style="fill:#93a3ab"/><circle cx="318" cy="318" r="9" style="fill:#93a3ab"/><circle cx="318" cy="366" r="9" style="fill:#93a3ab"/><circle cx="366" cy="30" r="9" style="fill:#93a3ab"/><circle cx="366" cy="78" r="9" style="fill:#93a3ab"/><circle cx="366" cy="126" r="9" style="fill:#93a3ab"/><circle cx="366" cy="174" r="9" style="fill:#93a3ab"/><circle cx="366" cy="222" r="9" style="fill:#93a3ab"/><circle cx="366" cy="270" r="9" style="fill:#93a3ab"/><circle cx="366" cy="318" r="9" style="fill:#93a3ab"/><circle cx="366" cy="366" r="9" style="fill:#93a3ab"/></svg></div></section><nav class="sub wrap" hidden><a href="#magnet">Magnetic materials</a><a href="#super">Superconducting materials</a><a href="#bands">Band structure and doping</a><a href="#semi">Semiconductor materials</a><a href="#nano">Introduction to nanomaterials</a><a href="#nanoprops">Properties of nanomaterials</a><a href="#nanotypes">Types of nanomaterials</a><a href="#qd">Quantum dots</a><a href="#nanoapps">Applications of nanomaterials</a><a href="#ph">Strength of an acid with a pH meter</a><a href="#bg">Band gap of a semiconductor</a><a href="#cond">HCl and acetic acid by conductometry</a></nav><section class="sec wrap rev" id="magnet"><header><span class="tag">S1 &middot; Lecture</span><h2>Magnetic materials</h2></header><div>
+<p>Magnetism is the one property of a solid that is visible without any instrument. A fridge magnet holds a
+note, a compass needle swings north, and a transformer hums because its core is being magnetised and
+demagnetised fifty times a second. All three effects come from the same source: the spin and orbital motion of
+electrons, arranged so that their tiny magnetic moments point the same way over a whole region of the crystal.</p>
+
+<h4>Where the moment comes from</h4>
+
+<p>An electron has a spin magnetic moment and, if it occupies an orbital with angular momentum, an orbital
+magnetic moment as well. In most atoms the two cancel or pair up, because the Pauli principle makes electrons
+occupy orbitals in pairs with opposite spin. A substance is magnetic in a useful sense only when it has
+<b>unpaired electrons</b> whose moments can be aligned.</p>
+
+<div class="eq">mu = -g muB S / hbar     (spin moment)
+paired electrons: moments cancel
+unpaired electrons: net moment</div>
+
+<p>That single rule explains why iron, cobalt and nickel are magnetic and why copper and zinc are not: the
+first three have partly filled 3d shells, the last two have full ones.</p>
+
+<h4>The five classes</h4>
+
+<p>Magnetic behaviour is classified by how a material responds to an applied field and by how its moments
+interact with each other.</p>
+
+<div class="tw"><table><caption>The magnetic classes and their response</caption><thead><tr><th>Class</th><th>Moments</th><th>Response</th></tr></thead><tbody><tr><td>diamagnetic</td><td>all paired</td><td>weakly repelled</td></tr><tr><td>paramagnetic</td><td>unpaired, random</td><td>weakly attracted</td></tr><tr><td>ferromagnetic</td><td>aligned, parallel</td><td>strong attraction, permanent</td></tr><tr><td>antiferromagnetic</td><td>antiparallel</td><td>no net moment</td></tr><tr><td>ferrimagnetic</td><td>unequal, opposite</td><td>net moment, weaker</td></tr></tbody></table></div>
+<p>Ferromagnetism is the only class that produces a permanent magnet at room temperature, and it is the one
+this course examines. The others matter mainly because they explain why some materials are attracted and some
+are repelled, and because ferrimagnetic ceramics (the ferrites) are the cheap magnets inside loudspeakers and
+motors.</p>
+
+<h4>Domains and the Curie temper&shy;ature</h4>
+
+<p>A piece of iron is not magnetised as a whole. It is divided into <b>domains</b>, each a region in which the
+moments are aligned, but with the domains pointing in different directions so that the net moment is nearly
+zero. Applying a field grows the domains that already point along it and shrinks the others, so the sample
+becomes magnetised. Remove the field and most of the alignment stays, which is why iron can be a permanent
+magnet.</p>
+
+<p>Above a critical temperature the thermal energy is enough to randomise the moments faster than the exchange
+interaction can align them, and the material becomes paramagnetic. That temperature is the <b>Curie
+temperature</b>, and it is a genuine phase transition.</p>
+
+<div class="tw"><table><caption>Curie temperatures</caption><thead><tr><th>Material</th><th>Tc / &deg;C</th><th>Note</th></tr></thead><tbody><tr><td>iron</td><td>770</td><td>the classic soft magnetic core</td></tr><tr><td>cobalt</td><td>1115</td><td>highest of the three metals</td></tr><tr><td>nickel</td><td>358</td><td>used in alloys</td></tr><tr><td>magnetite, Fe<sub>3</sub>O<sub>4</sub></td><td>580</td><td>ferrimagnetic, a natural magnet</td></tr><tr><td>barium ferrite</td><td>450</td><td>cheap ceramic magnet</td></tr></tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 560 420" role="img" aria-label="B-H hysteresis loops for a soft and a hard magnetic material" xmlns="http://www.w3.org/2000/svg"><line x1="64.9" y1="210.0" x2="502.0" y2="210.0" style="stroke:var(--line)" stroke-width="1.4"/><line x1="280.0" y1="357.2" x2="280.0" y2="62.8" style="stroke:var(--line)" stroke-width="1.4"/><text x="502.0" y="198.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">H</text><text x="260.0" y="80.8" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 260.0 80.8)">B</text><path d="M58.0 324.9L65.4 324.9L72.8 324.9L80.2 324.9L87.6 324.9L95.0 324.9L102.4 324.9L109.8 324.9L117.2 324.9L124.6 324.9L132.0 324.9L139.4 324.8L146.8 324.8L154.2 324.7L161.6 324.6L169.0 324.5L176.4 324.3L183.8 324.1L191.2 323.7L198.6 323.3L206.0 322.6L213.4 321.6L220.8 320.3L228.2 318.5L235.6 315.9L243.0 312.5L250.4 307.8L257.8 301.5L265.2 293.3L272.6 282.8L280.0 269.7L287.4 254.2L294.8 236.5L302.2 217.3L309.6 197.8L317.0 178.9L324.4 161.7L331.8 146.8L339.2 134.4L346.6 124.4L354.0 116.7L361.4 110.9L368.8 106.5L376.2 103.3L383.6 101.0L391.0 99.3L398.4 98.1L405.8 97.2L413.2 96.6L420.6 96.2L428.0 95.8L435.4 95.6L442.8 95.4L450.2 95.3L457.6 95.3L465.0 95.2L472.4 95.2L479.8 95.1L487.2 95.1L494.6 95.1L502.0 95.1" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.0 324.9L65.4 324.9L72.8 324.9L80.2 324.9L87.6 324.8L95.0 324.8L102.4 324.7L109.8 324.7L117.2 324.6L124.6 324.4L132.0 324.2L139.4 323.8L146.8 323.4L154.2 322.8L161.6 321.9L169.0 320.7L176.4 319.0L183.8 316.7L191.2 313.5L198.6 309.1L206.0 303.3L213.4 295.6L220.8 285.6L228.2 273.2L235.6 258.3L243.0 241.1L250.4 222.2L257.8 202.7L265.2 183.5L272.6 165.8L280.0 150.3L287.4 137.2L294.8 126.7L302.2 118.5L309.6 112.2L317.0 107.5L324.4 104.1L331.8 101.5L339.2 99.7L346.6 98.4L354.0 97.4L361.4 96.7L368.8 96.3L376.2 95.9L383.6 95.7L391.0 95.5L398.4 95.4L405.8 95.3L413.2 95.2L420.6 95.2L428.0 95.1L435.4 95.1L442.8 95.1L450.2 95.1L457.6 95.1L465.0 95.1L472.4 95.1L479.8 95.1L487.2 95.1L494.6 95.1L502.0 95.1" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.0 336.3L65.4 336.3L72.8 336.3L80.2 336.3L87.6 336.3L95.0 336.3L102.4 336.3L109.8 336.3L117.2 336.3L124.6 336.3L132.0 336.3L139.4 336.3L146.8 336.3L154.2 336.3L161.6 336.3L169.0 336.3L176.4 336.3L183.8 336.3L191.2 336.3L198.6 336.2L206.0 336.2L213.4 336.1L220.8 336.0L228.2 335.9L235.6 335.7L243.0 335.5L250.4 335.1L257.8 334.6L265.2 334.0L272.6 333.0L280.0 331.7L287.4 329.8L294.8 327.2L302.2 323.7L309.6 318.9L317.0 312.5L324.4 304.0L331.8 293.1L339.2 279.5L346.6 263.1L354.0 244.2L361.4 223.4L368.8 201.9L376.2 180.9L383.6 161.4L391.0 144.3L398.4 130.0L405.8 118.4L413.2 109.4L420.6 102.5L428.0 97.4L435.4 93.5L442.8 90.8L450.2 88.7L457.6 87.3L465.0 86.3L472.4 85.5L479.8 85.0L487.2 84.6L494.6 84.3L502.0 84.1" fill="none" fill-opacity="1.0" style="stroke:var(--muted)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/><path d="M58.0 335.9L65.4 335.7L72.8 335.4L80.2 335.0L87.6 334.5L95.0 333.7L102.4 332.7L109.8 331.3L117.2 329.2L124.6 326.5L132.0 322.6L139.4 317.5L146.8 310.6L154.2 301.6L161.6 290.0L169.0 275.7L176.4 258.6L183.8 239.1L191.2 218.1L198.6 196.6L206.0 175.8L213.4 156.9L220.8 140.5L228.2 126.9L235.6 116.0L243.0 107.5L250.4 101.1L257.8 96.3L265.2 92.8L272.6 90.2L280.0 88.3L287.4 87.0L294.8 86.0L302.2 85.4L309.6 84.9L317.0 84.5L324.4 84.3L331.8 84.1L339.2 84.0L346.6 83.9L354.0 83.8L361.4 83.8L368.8 83.7L376.2 83.7L383.6 83.7L391.0 83.7L398.4 83.7L405.8 83.7L413.2 83.7L420.6 83.7L428.0 83.7L435.4 83.7L442.8 83.7L450.2 83.7L457.6 83.7L465.0 83.7L472.4 83.7L479.8 83.7L487.2 83.7L494.6 83.7L502.0 83.7" fill="none" fill-opacity="1.0" style="stroke:var(--muted)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/><circle cx="280.0" cy="150.3" r="3.6" style="fill:var(--a)"/><line x1="280.0" y1="150.3" x2="410.4" y2="150.3" style="stroke:var(--a)" stroke-width="1.0" stroke-dasharray="2 3"/><text x="416.0" y="154.3" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">remanence</text><circle cx="305.0" cy="210.0" r="3.6" style="fill:var(--a)"/><text x="316.1" y="229.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">coercivity Hc</text><text x="69.1" y="73.2" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">hard: wide loop</text><text x="493.7" y="329.7" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">soft: narrow loop</text><text x="493.7" y="346.8" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">easy to magnetise</text></svg><figcaption><b>Magnetic hysteresis.</b> A ferromagnet does not follow the field applied to it: domains that have flipped stay flipped, so B lags H and traces a loop. The value of B when H returns to zero is the remanence, the reverse field needed to cancel it is the coercivity, and the width of the loop decides the application. A narrow loop is a soft magnet for a transformer core; a wide one is a hard magnet for a motor or a door catch.</figcaption></figure>
+
+<h4>Reading a hysteresis loop</h4>
+
+<p>The loop is the fingerprint of a ferromagnet. Three numbers matter.</p>
+
+<ol class="steps">
+  <li><b>Saturation</b> is the largest moment the sample can reach, when every domain points along the field.</li>
+  <li><b>Remanence</b> is the moment left when the field returns to zero; it is what keeps a magnet stuck to
+  the fridge.</li>
+  <li><b>Coercivity</b> is the reverse field needed to cancel the remanence. A large coercivity means the
+  magnet is hard to demagnetise.</li>
+</ol>
+
+<p>A <b>soft</b> magnet has a narrow loop: low coercivity, low remanence, and very little energy lost as heat
+each time the field reverses. That is exactly what a transformer core needs, which is why the cores are made
+of silicon steel or soft ferrite. A <b>hard</b> magnet has a wide loop: high coercivity and high remanence, so
+it stays magnetised, which is what a motor, a loudspeaker or a door catch needs. The area of the loop is the
+energy dissipated per cycle, so a hard magnet is a bad choice for a transformer and a soft magnet is a bad
+choice for a permanent magnet.</p>
+
+<h4>Where the energy goes</h4>
+
+<p>Each time the field sweeps round the loop, the work done on the sample is the area enclosed. In a
+transformer that area is wasted as heat, which is why the core is laminated and why the material is chosen
+for the narrowest possible loop. In a permanent magnet the same area is the energy stored against
+demagnetisation, and it is quoted as the maximum energy product, the figure of merit on every magnet
+datasheet.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define ferromagnetism and explain what a domain is.</p></div><div class="tier"><b>5 marks</b><p>Sketch a hysteresis loop and label saturation, remanence and coercivity. Explain why a transformer core and a permanent magnet need opposite shapes of loop.</p></div><div class="tier"><b>10 marks</b><p>Explain why iron is ferromagnetic at room temperature but paramagnetic above 770&nbsp;&deg;C, and relate the shape of the hysteresis loop to the two applications.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Define the moment as coming from unpaired electron spins, and mention that aligned moments give a net magnetisation.</li><li>Describe domains as regions of aligned moments, and say that a field grows the favourably oriented ones.</li><li>On the sketch, mark the intercept on the B axis as remanence and the intercept on the H axis as coercivity; label both axes.</li><li>For the applications, state soft = narrow loop = low loss, hard = wide loop = stays magnetised.</li><li>For the Curie point, say that above Tc thermal energy defeats the exchange alignment and the material becomes paramagnetic.</li></ol><p class="plan-note">The usual slip is to call coercivity a field at which the magnet is 'demagnetised' without saying it is the reverse field that brings B to zero. Write &ldquo;B = 0 at H = &minus;Hc&rdquo;.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does a magnet lose its strength when heated? <em>4 marks</em></li><li>Explain why the area of the hysteresis loop matters for a transformer. <em>4 marks</em></li><li>Compare soft and hard magnets in a table with coercivity, remanence and one application. <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="super"><header><span class="tag">S2 &middot; Lecture</span><h2>Super&shy;conducting materials</h2></header><div>
+<p>A superconductor is a material that loses all electrical resistance below a critical temperature. That
+sentence understates how strange the state is: a current set flowing in a superconducting ring will circulate
+for years without decaying, and a magnet placed above a superconductor floats because the material expels the
+magnetic field from its interior. Both effects are used in hospitals and laboratories every day.</p>
+
+<h4>Zero resistance</h4>
+
+<p>Resistance in a normal metal comes from electrons scattering off the vibrating lattice and off impurities.
+Cool the metal and the lattice vibrations die away, so the resistance falls, but it never reaches zero because
+impurities still scatter. In a superconductor the electrons instead pair up and move as a single quantum
+state that cannot be scattered without breaking a pair. Below Tc the resistance is not small &mdash; it is
+unmeasurably zero.</p>
+
+<div class="eq">normal metal:  R falls, then flattens
+superconductor: R = 0 below Tc
+persistent current: no decay</div>
+
+<h4>The Meissner effect</h4>
+
+<p>Zero resistance alone would only mean a perfect conductor. A superconductor does something a perfect
+conductor cannot: it <b>expels</b> an applied magnetic field from its interior. Cool a material below Tc in a
+field and the field is pushed out, so the sample becomes a perfect diamagnet. This is the Meissner effect, and
+it is the defining test of superconductivity because it is a thermodynamic state, not just a transport
+property.</p>
+
+<div class="eq">B_inside = 0      (Meissner)
+perfect diamagnet: chi = -1
+field expelled, not frozen in</div>
+
+<p>The expulsion is not infinitely deep; the field penetrates a thin surface layer called the London
+penetration depth, typically a few tens of nanometres. The circulating screening currents that produce the
+expulsion are the reason a magnet levitates: the superconductor both repels the field and pins it at defects,
+so the magnet can hover stably rather than sliding off.</p>
+
+<h4>BCS theory in one paragraph</h4>
+
+<p>Below Tc, an electron moving through the lattice distorts it slightly, and a second electron is attracted to
+that distortion. The two form a <b>Cooper pair</b> with opposite momentum and spin. Pairs are bosons, so they
+condense into one state, and breaking a pair costs a fixed energy, the gap. A current is carried by the whole
+condensate moving together, and there is no low-energy scattering channel, so the current does not decay. The
+theory earned Bardeen, Cooper and Schrieffer the Nobel prize and predicts an isotope effect: heavier ions
+vibrate more slowly, so Tc falls as the square root of the ionic mass.</p>
+
+<h4>Type I and type II</h4>
+
+<div class="tw"><table><caption>The two kinds of superconductor</caption><thead><tr><th>Property</th><th>Type I</th><th>Type II</th></tr></thead><tbody><tr><td>critical field</td><td>one, B<sub>c</sub></td><td>two, B<sub>c1</sub> and B<sub>c2</sub></td></tr><tr><td>field inside</td><td>expelled completely</td><td>expelled below B<sub>c1</sub>; vortices between the fields</td></tr><tr><td>examples</td><td>Pb, Hg, Sn</td><td>Nb<sub>3</sub>Sn, YBCO, MgB<sub>2</sub></td></tr><tr><td>use</td><td>rarely practical</td><td>MRI and high-field magnets</td></tr></tbody></table></div>
+<p>Type II materials are the useful ones because they tolerate high fields. Between B<sub>c1</sub> and
+B<sub>c2</sub> the field penetrates as thin tubes called vortices, each carrying one quantum of flux and
+surrounded by a screening current. The material is still superconducting between the vortices, and the
+vortices can be pinned at defects so that current can flow without dragging them.</p>
+
+<h4>Critical temper&shy;atures</h4>
+
+<div class="tw"><table><caption>Superconducting transition temperatures</caption><thead><tr><th>Material</th><th>Tc / K</th><th>Note</th></tr></thead><tbody><tr><td>mercury</td><td>4.2</td><td>the first discovered, 1911</td></tr><tr><td>niobium</td><td>9.3</td><td>the best elemental superconductor</td></tr><tr><td>MgB<sub>2</sub></td><td>39</td><td>cheap, simple, used in wires</td></tr><tr><td>YBCO</td><td>92</td><td>above liquid nitrogen, 77 K</td></tr><tr><td>Bi-2223</td><td>110</td><td>the basis of commercial tape</td></tr><tr><td>HgBaCaCuO</td><td>133</td><td>highest at ambient pressure</td></tr></tbody></table></div>
+<p>The jump from 9&nbsp;K to 92&nbsp;K matters because liquid nitrogen boils at 77&nbsp;K and costs less than
+milk, while liquid helium boils at 4&nbsp;K and needs a whole cryogenic plant. The cuprate superconductors that
+crossed this line in 1987 are ceramics, which is why the discovery was such a surprise: ceramics are normally
+insulators, and these conduct perfectly. Their mechanism is still not fully settled, and the search for a
+room-temperature superconductor is one of the open problems of the subject.</p>
+
+<h4>Applic&shy;ations</h4>
+
+<p>The largest use by far is the <b>MRI scanner</b>, whose main field is produced by a superconducting coil
+carrying a persistent current. A <b>SQUID</b> uses two Josephson junctions to measure magnetic fields a
+hundred billion times weaker than the Earth's, which is how brain activity is mapped. <b>Maglev</b> trains and
+frictionless bearings use the Meissner effect, and <b>power cables</b> and fault-current limiters are in
+pilot service. Every one of these is limited by the same problem: the material must be kept cold, and the
+ceramic superconductors are brittle and hard to draw into wire.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State what happens to the resistance of a superconductor below Tc.</p></div><div class="tier"><b>5 marks</b><p>Explain the Meissner effect and why it shows that a superconductor is not merely a perfect conductor.</p></div><div class="tier"><b>10 marks</b><p>Compare type I and type II superconductors, and explain why only one of them is used to build MRI magnets.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Start by defining Tc and stating that resistance falls to exactly zero, not just to a small value.</li><li>For the Meissner effect, describe the expulsion of flux and the perfect diamagnetism, and give the test: cool in a field and the field leaves.</li><li>For a perfect conductor the field would be frozen in, so the expulsion is the extra evidence; say this explicitly.</li><li>In the comparison, give the critical fields, the vortex state and the examples.</li><li>For MRI, say that the high upper critical field lets type II carry large currents, and that vortex pinning keeps the coil stable.</li></ol><p class="plan-note">A perfect conductor and a superconductor both have R = 0, but only the superconductor expels flux. If the answer treats them as the same, the Meissner mark is lost.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does a persistent current not decay? <em>3 marks</em></li><li>Explain why liquid nitrogen made high-Tc superconductors important. <em>4 marks</em></li><li>What is a Cooper pair and why is it able to move without resistance? <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="bands"><header><span class="tag">S3 &middot; Tutorial</span><h2>Band structure of solids and the role of doping</h2></header><div>
+<p>The band picture is the single most useful model in solid-state chemistry, because it explains in one
+diagram why diamond is an insulator, why silicon is a semiconductor and why copper is a metal. This tutorial
+builds the bands from molecular orbitals, then uses the filling to classify solids.</p>
+
+<h4>From orbitals to bands</h4>
+
+<p>Two atoms give two molecular orbitals, bonding and antibonding. Four atoms give four, and a mole of atoms
+gives a mole of orbitals so close in energy that they form a continuous <b>band</b>. The band is not a new
+kind of force; it is simply what a very large number of overlapping orbitals looks like.</p>
+
+<div class="eq">N atoms -> N molecular orbitals
+N large -> continuous band
+band width grows with overlap</div>
+
+<p>The width of the band measures how strongly the orbitals overlap. In a tightly bound inner shell the
+overlap is small, so the band is narrow and the electrons stay near their atoms. In a diffuse valence shell the
+overlap is large and the band is wide, which is why the valence electrons of a metal are delocalised over the
+whole crystal.</p>
+
+<h4>Filling and the Fermi level</h4>
+
+<p>Electrons fill the bands from the bottom up, two per orbital, exactly as they fill atomic orbitals. The
+highest filled level at zero temperature is the <b>Fermi level</b>. Whether the material conducts depends on
+whether there are empty states immediately above the Fermi level for electrons to move into.</p>
+
+<div class="tw"><table><caption>Band filling and electrical behaviour</caption><thead><tr><th>Band picture</th><th>Fermi level</th><th>Behaviour</th></tr></thead><tbody><tr><td>partly filled band</td><td>inside a band</td><td>metal: empty states at the Fermi level</td></tr><tr><td>full band, small gap</td><td>in the gap</td><td>semiconductor: thermal promotion is easy</td></tr><tr><td>full band, large gap</td><td>in the gap</td><td>insulator: promotion is negligible</td></tr><tr><td>overlapping bands</td><td>in the overlap</td><td>metal, even with an even electron count</td></tr></tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="Band diagrams of a conductor, a semiconductor and an insulator side by side" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="66" width="152" height="80" style="fill:var(--a)" fill-opacity="0.20"/><rect x="34" y="66" width="152" height="80" fill="none" style="stroke:var(--line)" stroke-width="1.4"/><line x1="40.0" y1="108.0" x2="180.0" y2="108.0" style="stroke:var(--a)" stroke-width="1.2" stroke-dasharray="4 4"/><text x="110.0" y="84.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">conduction</text><text x="110.0" y="112.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">partly filled</text><text x="110.0" y="140.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">valence</text><text x="110.0" y="288.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">conductor</text><rect x="244" y="66" width="152" height="42" style="fill:var(--a)" fill-opacity="0.08"/><rect x="244" y="66" width="152" height="42" fill="none" style="stroke:var(--line)" stroke-width="1.4"/><text x="320.0" y="92.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">empty</text><rect x="244" y="170" width="152" height="38" style="fill:var(--a)" fill-opacity="0.38"/><rect x="244" y="170" width="152" height="38" fill="none" style="stroke:var(--line)" stroke-width="1.4"/><text x="320.0" y="194.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">filled</text><line x1="384.0" y1="111.0" x2="384.0" y2="167.0" style="stroke:var(--muted)" stroke-width="1.2"/><line x1="380.0" y1="111.0" x2="388.0" y2="111.0" style="stroke:var(--muted)" stroke-width="1.2"/><line x1="380.0" y1="167.0" x2="388.0" y2="167.0" style="stroke:var(--muted)" stroke-width="1.2"/><text x="378.0" y="143.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">1.1 eV</text><text x="320.0" y="288.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">semiconductor</text><rect x="454" y="66" width="152" height="42" style="fill:var(--a)" fill-opacity="0.08"/><rect x="454" y="66" width="152" height="42" fill="none" style="stroke:var(--line)" stroke-width="1.4"/><text x="530.0" y="92.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">empty</text><rect x="454" y="226" width="152" height="38" style="fill:var(--a)" fill-opacity="0.38"/><rect x="454" y="226" width="152" height="38" fill="none" style="stroke:var(--line)" stroke-width="1.4"/><text x="530.0" y="250.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">filled</text><line x1="594.0" y1="111.0" x2="594.0" y2="223.0" style="stroke:var(--muted)" stroke-width="1.2"/><line x1="590.0" y1="111.0" x2="598.0" y2="111.0" style="stroke:var(--muted)" stroke-width="1.2"/><line x1="590.0" y1="223.0" x2="598.0" y2="223.0" style="stroke:var(--muted)" stroke-width="1.2"/><text x="588.0" y="171.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">5 eV</text><text x="530.0" y="288.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">insulator</text><text x="320.0" y="320.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">The gap, not the bands, decides the class</text></svg><figcaption><b>The same band picture for three classes of solid.</b> The valence band is filled and the conduction band empty in all three; what differs is the gap between them. A metal has no gap at all, because the bands overlap. A semiconductor gap is small enough that thermal energy promotes a measurable number of electrons, which is why its conductivity rises with temperature. An insulator gap is so wide that the promotion is negligible at ordinary temperatures.</figcaption></figure>
+
+<p>The figure shows the three cases side by side. Notice that the difference between a semiconductor and an
+insulator is only the size of the gap, not the existence of one. A rough rule is that a gap below about
+3&nbsp;eV gives a semiconductor at room temperature and a gap above about 4&nbsp;eV gives an insulator.</p>
+
+<h4>Direct and indirect gaps</h4>
+
+<p>The gap has a shape as well as a size. Plot energy against crystal momentum and the top of the valence band
+and the bottom of the conduction band may sit at the same momentum (a <b>direct</b> gap) or at different
+momenta (an <b>indirect</b> gap). An electron can only absorb a photon by jumping vertically, because the
+photon carries almost no momentum. A direct-gap material therefore absorbs and emits light efficiently, which
+is why GaAs and the nitrides are used for LEDs and lasers. Silicon has an indirect gap, so it absorbs weakly
+near the edge and is a poor light emitter, which is why silicon photonics is difficult.</p>
+
+<div class="eq">direct gap:   photon alone suffices
+indirect gap: photon + phonon needed
+GaAs direct, Si and Ge indirect</div>
+
+<h4>Doping shifts the Fermi level</h4>
+
+<p>Adding a donor with one more valence electron than the host puts a filled level just below the conduction
+band. The electron is easily promoted, so the Fermi level moves up towards the conduction band and the material
+becomes n-type. Adding an acceptor with one fewer electron leaves a hole just above the valence band, the Fermi
+level moves down, and the material becomes p-type. The gap itself is almost unchanged; what changes is where
+the Fermi level sits inside it.</p>
+
+<p>This is why doping is the central technique of the semiconductor industry. A part per million of phosphorus
+in silicon changes the conductivity by orders of magnitude without changing the crystal structure, and it is
+the basis of every transistor, diode and solar cell.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Explain why a band forms when many atoms are brought together.</p></div><div class="tier"><b>5 marks</b><p>Use band theory to explain the difference between a conductor, a semiconductor and an insulator.</p></div><div class="tier"><b>10 marks</b><p>Explain, with a diagram, how doping silicon with phosphorus and with boron changes its conductivity, and why the band gap itself barely changes.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For the band, say that N overlapping orbitals give N levels so close that they form a continuum, and that the width grows with overlap.</li><li>For the three classes, place the Fermi level in each case: inside a band, in a small gap, in a large gap.</li><li>State that conduction needs empty states just above the Fermi level; this is the criterion behind all three.</li><li>For doping, describe the donor level below the conduction band and the acceptor level above the valence band.</li><li>Say that the dopant concentration is tiny, so the bands themselves move very little; only the Fermi level shifts.</li></ol><p class="plan-note">A common error is to say a semiconductor has no gap. It has a gap; the gap is just small enough for thermal promotion to produce carriers.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is GaAs a better LED material than silicon? <em>4 marks</em></li><li>Sketch the band diagram of an n-type semiconductor and mark the donor level. <em>4 marks</em></li><li>Explain why a full band cannot carry a current. <em>3 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="semi"><header><span class="tag">S6 &middot; Lecture</span><h2>Semi&shy;conductor materials</h2></header><div>
+<p>A semiconductor is a solid whose conductivity sits between a metal and an insulator, and whose conductivity
+can be controlled over many orders of magnitude by adding tiny amounts of impurity. That controllability, not
+the conductivity itself, is what makes semiconductors useful. This section covers intrinsic and extrinsic
+conduction, the p&ndash;n junction and the devices built from it.</p>
+
+<h4>Intrinsic conduction</h4>
+
+<p>In a pure crystal, the only carriers are the electron&ndash;hole pairs created when thermal energy promotes
+an electron across the gap. Each promotion creates one electron in the conduction band and one hole in the
+valence band, so the two concentrations are equal:</p>
+
+<div class="eq">n = p = ni
+ni proportional to exp(-Eg / 2kT)
+mass action: n p = ni^2</div>
+
+<p>The exponential is steep. For silicon, with a gap of 1.1&nbsp;eV, n<sub>i</sub> is about
+1&nbsp;&times;&nbsp;10<sup>10</sup>&nbsp;cm<sup>&minus;3</sup> at 300&nbsp;K, which sounds large until it is
+compared with the 5&nbsp;&times;&nbsp;10<sup>22</sup> atoms per cm<sup>3</sup>. Only one atom in
+5&nbsp;&times;&nbsp;10<sup>12</sup> is ionised. Warming the crystal increases n<sub>i</sub> sharply, which is
+why a thermistor is made of a semiconductor.</p>
+
+<h4>Extrinsic conduction and doping</h4>
+
+<p>A <b>donor</b> is an atom with one more valence electron than the host: phosphorus, arsenic or antimony in
+silicon. Four of its electrons form bonds with neighbouring silicons and the fifth is loosely bound, with an
+ionisation energy of only about 0.045&nbsp;eV. At room temperature essentially all donors are ionised, so each
+contributes one free electron and the material becomes <b>n-type</b>.</p>
+
+<p>An <b>acceptor</b> has one fewer valence electron: boron, aluminium or gallium in silicon. It completes
+three bonds and leaves a hole that is easily filled from the valence band, so each acceptor contributes one
+mobile hole and the material becomes <b>p-type</b>. The majority carrier is named by the type; the minority
+carrier is the other one, and it is far less numerous.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 290" role="img" aria-label="Band diagram of a p-n junction with a depletion zone and built-in field" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="60" width="270" height="120" rx="4" style="fill:var(--a)" fill-opacity="0.08"/><rect x="340" y="60" width="270" height="120" rx="4" style="fill:var(--a)" fill-opacity="0.08"/><line x1="300.0" y1="60.0" x2="300.0" y2="180.0" style="stroke:var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="340.0" y1="60.0" x2="340.0" y2="180.0" style="stroke:var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/><rect x="300" y="60" width="40" height="120" style="fill:var(--paper)" fill-opacity="0.06"/><line x1="45.0" y1="96.0" x2="285.0" y2="96.0" style="stroke:var(--a)" stroke-width="1.6"/><line x1="355.0" y1="96.0" x2="595.0" y2="96.0" style="stroke:var(--a)" stroke-width="1.6"/><line x1="45.0" y1="150.0" x2="285.0" y2="150.0" style="stroke:var(--a)" stroke-width="1.6"/><line x1="355.0" y1="150.0" x2="595.0" y2="150.0" style="stroke:var(--a)" stroke-width="1.6"/><circle cx="70" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="103" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="136" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="169" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="202" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="235" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="268" cy="96" r="3.2" style="fill:var(--a)"/><circle cx="370" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><circle cx="403" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><circle cx="436" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><circle cx="469" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><circle cx="502" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><circle cx="535" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><circle cx="568" cy="150" r="4.2" fill="var(--panel)" style="stroke:var(--paper)" stroke-width="1.6"/><text x="165.0" y="84.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">conduction band</text><text x="475.0" y="84.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">conduction band</text><text x="165.0" y="170.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">valence band</text><text x="475.0" y="170.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">valence band</text><circle cx="320" cy="128" r="3.6" style="fill:var(--a)"/><text x="320.0" y="210.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">depletion zone</text><text x="320.0" y="224.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">no free carriers</text><line x1="300.0" y1="236.0" x2="340.0" y2="236.0" style="stroke:var(--a)" stroke-width="1.8"/><path d="M340 236 l-6 -3 l0 6 z" style="fill:var(--a)"/><text x="320.0" y="254.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">built-in field</text><text x="165.0" y="40.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">n-type: donors give electrons</text><text x="475.0" y="40.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">p-type: acceptors take electrons</text><text x="165.0" y="268.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">majority carriers: electrons</text><text x="475.0" y="268.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">majority carriers: holes</text></svg><figcaption><b>A p&ndash;n junction at equilibrium.</b> Donor levels sit just below the conduction band and acceptor levels just above the valence band, so each side has a ready supply of one carrier. Where the two meet, electrons and holes recombine and leave a depletion zone with fixed ionic charge, which produces the built-in field. That field is the diode: it stops further diffusion until a forward bias cancels it.</figcaption></figure>
+
+<h4>Conduct&shy;ivity and mobility</h4>
+
+<p>Conductivity is the sum of the contributions of both carriers, each the product of its concentration, its
+charge and its mobility:</p>
+
+<div class="eq">sigma = e (n mu_e + p mu_h)
+mu = drift speed per unit field
+dopant ~ 1 ppm -> sigma up 10^3</div>
+
+<p>Mobility measures how fast a carrier drifts in a field, and it falls as temperature rises because phonon
+scattering becomes stronger. In a doped semiconductor the carrier concentration is almost fixed by the dopant,
+so the temperature dependence of the conductivity is dominated by mobility and is weak. In an intrinsic
+semiconductor the concentration is exponential in temperature and dominates. That difference produces the two
+opposite slopes in the next figure.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 380" role="img" aria-label="Log conductivity against inverse temperature for a semiconductor and a metal" xmlns="http://www.w3.org/2000/svg"><line x1="54.0" y1="326.0" x2="599.3" y2="326.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="54.0" y1="326.0" x2="54.0" y2="54.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="120.5" y1="326.0" x2="120.5" y2="325.9" style="stroke:var(--paper)" stroke-width="1.3"/><text x="120.5" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2.5</text><line x1="253.5" y1="326.0" x2="253.5" y2="325.9" style="stroke:var(--paper)" stroke-width="1.3"/><text x="253.5" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">3.5</text><line x1="386.5" y1="326.0" x2="386.5" y2="325.9" style="stroke:var(--paper)" stroke-width="1.3"/><text x="386.5" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">4.5</text><line x1="519.5" y1="326.0" x2="519.5" y2="325.9" style="stroke:var(--paper)" stroke-width="1.3"/><text x="519.5" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">5.5</text><text x="45.0" y="330.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-6</text><text x="45.0" y="262.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-4</text><text x="45.0" y="194.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-2</text><text x="45.0" y="126.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0</text><text x="45.0" y="58.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">2</text><text x="326.6" y="360.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">1000 / T   (K-1)</text><text x="12.0" y="190.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 12.0 190.0)">log conductivity</text><path d="M54.0 225.7L56.7 227.1L59.3 228.5L62.0 229.9L64.6 231.3L67.3 232.7L70.0 234.1L72.6 235.5L75.3 236.9L77.9 238.2L80.6 239.6L83.3 241.0L85.9 242.4L88.6 243.8L91.2 245.2L93.9 246.6L96.6 248.0L99.2 249.4L101.9 250.8L104.5 252.2L107.2 253.6L109.9 255.0L112.5 256.4L115.2 257.8L117.8 259.2L120.5 260.6L123.2 261.9L125.8 263.3L128.5 264.7L131.1 266.1L133.8 267.5L136.5 268.9L139.1 270.3L141.8 271.7L144.4 273.1L147.1 274.5L149.8 275.9L152.4 277.3L155.1 278.7L157.7 280.1L160.4 281.5L163.1 282.9L165.7 284.2L168.4 285.6L171.0 287.0L173.7 288.4L176.4 289.8L179.0 291.2L181.7 292.6L184.3 294.0L187.0 295.4L189.7 296.8L192.3 298.2L195.0 299.6L197.6 301.0L200.3 302.4L203.0 303.8L205.6 305.2L208.3 306.6L210.9 307.9L213.6 309.3L216.3 310.7L218.9 312.1L221.6 313.5L224.2 314.9L226.9 316.3L229.6 317.7L232.2 319.1L234.9 320.5L237.5 321.9L240.2 323.3L242.9 324.7" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="80.6" y="179.8" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">semiconductor</text><text x="80.6" y="193.4" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">slope = -Ea / 2.3k</text><path d="M107.2 140.7L559.4 133.9" fill="none" fill-opacity="1.0" style="stroke:var(--paper)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/><text x="359.9" y="127.1" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="start" font-weight="400">metal</text><line x1="187.0" y1="326.0" x2="187.0" y2="295.4" style="stroke:var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="195.0" y="298.8" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">Ea from the slope</text></svg><figcaption><b>Conductivity against reciprocal temperature.</b> A semiconductor plots as a straight line, because the number of carriers is thermally activated: ln&nbsp;sigma is linear in 1/T with a slope of &minus;E<sub>a</sub>/2k. A metal plots almost flat and slightly falling, because its carrier concentration is fixed and only the mobility changes, and phonon scattering makes it worse as the metal warms. The sign of the slope is the quickest experimental test of which kind of conductor a sample is.</figcaption></figure>
+
+<p>Plot the logarithm of conductivity against reciprocal temperature and a semiconductor gives a straight line
+whose slope is &minus;E<sub>a</sub>/2k, where E<sub>a</sub> is the activation energy, close to the gap. A metal
+gives a nearly flat line that falls slightly as it warms. The sign of the slope is therefore a one-measurement
+test of which kind of conductor a sample is, and the slope of the extrinsic region gives the dopant ionisation
+energy while the intrinsic region gives the gap.</p>
+
+<h4>The p&ndash;n junction</h4>
+
+<p>Join p-type and n-type silicon and the carriers diffuse across the boundary and recombine. What is left is a
+<b>depletion zone</b> containing fixed ionised dopants, positive on the n side and negative on the p side,
+which produces a built-in electric field pointing from n to p. The field opposes further diffusion, and
+equilibrium is reached when the drift and diffusion currents balance.</p>
+
+<div class="eq">diffusion -> depletion zone
+fixed ions -> built-in field
+equilibrium: drift = diffusion</div>
+
+<p>Apply a forward bias (p positive) and the field is reduced, the barrier lowers, and current flows easily.
+Reverse the bias and the barrier grows, so only a tiny leakage current flows. That asymmetry is the diode. A
+light-emitting diode is the same junction run forward, with the recombination energy appearing as a photon
+whose energy is close to the gap. A photodiode runs the junction reverse-biased and collects the pairs
+created by absorbed light, which is the solar cell.</p>
+
+<div class="tw"><table><caption>Common semiconductors</caption><thead><tr><th>Material</th><th>Gap / eV</th><th>Type</th><th>Main use</th></tr></thead><tbody><tr><td>Si</td><td>1.12</td><td>indirect</td><td>logic, power devices, solar cells</td></tr><tr><td>Ge</td><td>0.67</td><td>indirect</td><td>infrared detectors, early transistors</td></tr><tr><td>GaAs</td><td>1.42</td><td>direct</td><td>LEDs, lasers, microwave</td></tr><tr><td>GaN</td><td>3.4</td><td>direct</td><td>blue LEDs, power electronics</td></tr><tr><td>CdTe</td><td>1.5</td><td>direct</td><td>thin-film solar</td></tr><tr><td>SiC</td><td>3.2</td><td>indirect</td><td>high-temperature, high-voltage</td></tr></tbody></table></div>
+<p>Notice that every direct-gap material in the table is used for light, and every indirect one is used for
+electronics or detection. The gap also sets the colour: GaN at 3.4&nbsp;eV emits in the ultraviolet, and the
+blue LED that won the 2014 Nobel prize is an indium gallium nitride alloy tuned to about 2.7&nbsp;eV.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Distinguish an intrinsic from an extrinsic semiconductor.</p></div><div class="tier"><b>5 marks</b><p>Explain how doping silicon with phosphorus produces n-type conduction, and why the dopant level lies just below the conduction band.</p></div><div class="tier"><b>10 marks</b><p>Explain the formation of the depletion zone in a p&ndash;n junction and use it to account for the one-way conduction of a diode.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For intrinsic, say n = p = ni and that carriers come only from thermal promotion across the gap.</li><li>For extrinsic, say the dopant concentration is fixed and much larger than ni, so the majority carrier is set by doping.</li><li>For phosphorus, describe the fifth electron as loosely bound, with an ionisation energy of about 0.045&nbsp;eV, so it is free at room temperature.</li><li>For the junction, describe diffusion, recombination, the fixed ionised dopants and the resulting field.</li><li>For the diode, say forward bias lowers the barrier and reverse bias raises it, so current flows one way.</li></ol><p class="plan-note">Do not say the depletion zone has no charge. It has no free carriers, but it has fixed ionised dopant charge, and that charge is what makes the field.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does the conductivity of an intrinsic semiconductor rise steeply with temperature? <em>4 marks</em></li><li>Calculate the majority carrier concentration if silicon is doped with 1&nbsp;&times;&nbsp;10<sup>16</sup> cm<sup>&minus;3</sup> donors. <em>3 marks</em></li><li>Explain why a photodiode is operated in reverse bias. <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nano"><header><span class="tag">S7 &middot; Lecture</span><h2>Introduc&shy;tion to nano&shy;materials</h2></header><div>
+<p>A nanomaterial is a material with at least one dimension between roughly one and one hundred nanometres.
+That definition sounds arbitrary until you notice that it is the range in which the size of the object becomes
+comparable to the size of the physical effects inside it: the wavelength of an electron, the width of a domain,
+the distance over which a surface influences its neighbours. At that point the properties stop being those of
+the bulk solid and start depending on the size.</p>
+
+<h4>Why the length scale matters</h4>
+
+<p>One nanometre is ten atomic diameters. A cube of side 10&nbsp;nm contains only about 30&nbsp;000 atoms, and
+a large fraction of them sit on the surface. The figure below shows the fraction, which falls as 1/d because
+the surface area grows as d&sup2; while the volume grows as d&sup3;.</p>
+
+<figure class="fig narrow"><svg viewBox="0 0 330 300" role="img" aria-label="Curve of surface atom percentage against particle diameter" xmlns="http://www.w3.org/2000/svg"><line x1="52.0" y1="248.0" x2="285.5" y2="248.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="52.0" y1="248.0" x2="52.0" y2="52.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="52.0" y1="248.0" x2="52.0" y2="246.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="52.0" y="264.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0</text><line x1="127.3" y1="248.0" x2="127.3" y2="246.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="127.3" y="264.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">20</text><line x1="202.7" y1="248.0" x2="202.7" y2="246.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="202.7" y="264.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">40</text><line x1="278.0" y1="248.0" x2="278.0" y2="246.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="278.0" y="264.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">60</text><text x="44.0" y="252.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0</text><text x="44.0" y="203.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">25</text><text x="44.0" y="154.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">50</text><text x="44.0" y="105.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">75</text><text x="44.0" y="56.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">100</text><text x="165.0" y="282.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">diameter / nm</text><text x="14.0" y="150.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 14.0 150.0)">surface atoms / %</text><path d="M59.5 71.6L63.3 130.4L67.1 159.8L70.8 177.4L74.6 189.2L78.4 197.6L82.1 203.9L85.9 208.8L89.7 212.7L93.4 215.9L97.2 218.6L101.0 220.9L104.7 222.8L108.5 224.5L112.3 225.9L116.0 227.2L119.8 228.4L123.6 229.4L127.3 230.4L131.1 231.2L134.9 232.0L138.6 232.7L142.4 233.3L146.2 233.9L149.9 234.4L153.7 234.9L157.5 235.4L161.2 235.8L165.0 236.2L168.8 236.6L172.5 237.0L176.3 237.3L180.1 237.6L183.8 237.9L187.6 238.2L191.4 238.5L195.1 238.7L198.9 239.0L202.7 239.2L206.4 239.4L210.2 239.6L214.0 239.8L217.7 240.0L221.5 240.2L225.3 240.3L229.0 240.5L232.8 240.7L236.6 240.8L240.3 240.9L244.1 241.1L247.9 241.2L251.6 241.3L255.4 241.5L259.2 241.6L262.9 241.7L266.7 241.8L270.5 241.9L274.2 242.0L278.0 242.1" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="104.7" y="134.3" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">falls as 1 / d</text></svg><figcaption><b>The surface fraction decides which physics matters.</b> For a sphere the fraction of atoms on the surface scales as 1/d, so a 2&nbsp;nm particle has more than half its atoms at the surface while a 60&nbsp;nm particle has almost none. Surface atoms have fewer neighbours, dangling bonds and higher energy, which is why nanoparticles sinter at lower temperatures, catalyse more strongly and dissolve faster than the bulk solid.</figcaption></figure>
+
+<p>A 2&nbsp;nm particle has roughly nine atoms in ten at the surface; a 60&nbsp;nm particle has only a few per
+cent. Surface atoms have fewer neighbours, unsatisfied bonds and higher energy, so a nanomaterial is
+chemically more reactive, melts at a lower temperature and sinters more easily than the same substance in
+bulk. None of these changes requires a new chemical composition, which is the central point of the subject:
+<b>size is a variable</b> in its own right.</p>
+
+<h4>Two kinds of con&shy;finement</h4>
+
+<p>The second reason size matters is quantum confinement. An electron in a small crystallite is confined in
+all three directions, so its allowed energies become discrete, like a particle in a box. When the box is
+smaller than the natural size of the electron's wavefunction (the exciton radius, a few nanometres for most
+semiconductors), the confinement energy becomes significant and the effective gap grows as 1/d&sup2;. This is
+the effect behind the quantum dot, treated later in this unit.</p>
+
+<div class="eq">confinement energy ~ h^2 / (8 m d^2)
+smaller d -> larger gap -> blue shift</div>
+
+<p>Metals behave differently: their electrons are delocalised over many nanometres, so confinement matters
+only below about 2&nbsp;nm. What dominates in a metal nanoparticle is the surface plasmon, a collective
+oscillation of the conduction electrons whose frequency depends on size, shape and the surrounding medium.
+That is why gold nanoparticles are red or purple rather than the yellow of bulk gold, and why the colour
+changes with aggregation &mdash; the basis of the home pregnancy test.</p>
+
+<h4>The scale, in context</h4>
+
+<div class="tw"><table><caption>Lengths on the nanoscale</caption><thead><tr><th>Object</th><th>Size</th><th>Note</th></tr></thead><tbody><tr><td>atom</td><td>0.1&ndash;0.3 nm</td><td>the building block</td></tr><tr><td>DNA width</td><td>2 nm</td><td>a natural nanowire</td></tr><tr><td>protein</td><td>5&ndash;10 nm</td><td>nature already works here</td></tr><tr><td>quantum dot</td><td>2&ndash;10 nm</td><td>tunable emission</td></tr><tr><td>carbon nanotube</td><td>1&ndash;50 nm wide</td><td>microns long</td></tr><tr><td>virus</td><td>20&ndash;300 nm</td><td>a natural nanoparticle</td></tr><tr><td>red blood cell</td><td>7000 nm</td><td>a hundred times too big</td></tr></tbody></table></div>
+<p>The table makes the scale concrete: a nanoparticle is closer in size to a protein than to a grain of sand,
+which is why the same chemistry that makes a pigment also makes a drug carrier.</p>
+
+<h4>Top-down and bottom-up</h4>
+
+<p>There are two ways to make a nanomaterial. <b>Top-down</b> methods carve a larger solid down to size:
+lithography, ball milling, laser ablation. They are precise in position but leave rough edges and a spread of
+sizes. <b>Bottom-up</b> methods assemble atoms into the desired structure: precipitation from solution,
+chemical vapour deposition, self-assembly. They give narrow size distributions and smooth surfaces but are
+harder to position. Most commercial nanomaterials are made bottom-up, because the properties depend on the size
+distribution more than on the position of any one particle.</p>
+
+<p>The dependence on distribution is worth spelling out. A sample described as &ldquo;5&nbsp;nm&rdquo; is
+really a distribution, and because the emission energy varies as 1/d&sup2;, a &plusmn;10% spread in diameter
+broadens an emission line by more than the linewidth of a single dot. Controlling the distribution is
+therefore the main difficulty in making a good quantum-dot phosphor.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define a nanomaterial and state the size range.</p></div><div class="tier"><b>5 marks</b><p>Explain, using the surface-to-volume ratio, why a 2&nbsp;nm particle is more reactive than the same substance in bulk.</p></div><div class="tier"><b>10 marks</b><p>Explain why the properties of a material change when its dimensions fall below about 100&nbsp;nm, using examples of at least two different properties.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>State 1&ndash;100&nbsp;nm and say that at least one dimension lies in that range.</li><li>For surface fraction, say it scales as 1/d, so the fraction of atoms at the surface rises sharply as the particle shrinks.</li><li>Link surface atoms to unsatisfied bonds and higher energy, then to lower melting point, higher catalytic activity and faster dissolution.</li><li>For the second property, use quantum confinement (gap grows as 1/d&sup2;) or the surface plasmon.</li><li>Finish by saying that size becomes a control variable independent of composition.</li></ol><p class="plan-note">Do not say nanoparticles have a different chemical formula. They have the same composition; the change is in the fraction of surface atoms and in the confinement.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does a gold nanoparticle look red when bulk gold is yellow? <em>4 marks</em></li><li>Calculate the surface-to-volume ratio for spheres of 5&nbsp;nm and 50&nbsp;nm. <em>4 marks</em></li><li>Distinguish top-down from bottom-up synthesis. <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nanoprops"><header><span class="tag">S8 &middot; Tutorial</span><h2>Properties of nano&shy;materials</h2></header><div>
+<p>The previous section said that size changes properties. This tutorial makes that concrete by going through
+the properties one at a time: thermal, mechanical, optical, magnetic and chemical. In every case the cause is
+either the surface fraction or the confinement of electrons, and in every case the effect is large enough to
+measure.</p>
+
+<h4>Thermal: melting point depression</h4>
+
+<p>A small particle melts below the bulk melting point because the surface is already disordered and needs less
+energy to become liquid. The Gibbs&ndash;Thomson relation makes the shift quantitative:</p>
+
+<div class="eq">dT / T = -2 V gamma / (r dHfus)
+r = radius, gamma = surface energy</div>
+
+<p>For a 5&nbsp;nm gold particle the melting point falls by several hundred kelvin, and particles below about
+2&nbsp;nm melt close to room temperature. The same effect lowers the sintering temperature, which is why
+nanoparticle inks can be printed and then heated gently to form a conducting film, instead of needing the
+high temperature that bulk metal requires.</p>
+
+<h4>Mechanical: strength and the Hall&ndash;Petch limit</h4>
+
+<p>Normal metals strengthen as their grains shrink, because a grain boundary blocks the motion of
+dislocations. That is the Hall&ndash;Petch relation, and it holds down to grain sizes of a few tens of
+nanometres. Below that the boundaries themselves begin to slide, and the material can become weaker, a
+reversal known as the inverse Hall&ndash;Petch effect. The practical result is that nanocrystalline metals are
+very strong but can be brittle, and that the strengthening is not unlimited.</p>
+
+<div class="eq">Hall-Petch: sigma_y ~ sigma0 + k d^-1/2
+valid down to about 10-20 nm
+below that, boundaries slide</div>
+
+<h4>Optical: plasmons and con&shy;finement</h4>
+
+<p>Two distinct optical effects appear at the nanoscale. In a metal, the surface plasmon resonance frequency
+depends on the electron density and the particle shape, so gold and silver nanoparticles absorb strongly at a
+wavelength that shifts with size and with the refractive index of the surroundings. That shift is the whole
+principle of a colourimetric sensor: the colour changes when the analyte binds and the particles aggregate.</p>
+
+<p>In a semiconductor, confinement raises the transition energy, so the absorption edge and the emission move
+to shorter wavelength as the particle shrinks. The two effects are different in origin &mdash; a collective
+oscillation in the metal, a single-particle energy level in the semiconductor &mdash; but both make colour a
+function of size.</p>
+
+<h4>Magnetic: superparamag&shy;netism</h4>
+
+<p>A ferromagnetic particle below about 20&nbsp;nm is a single domain, and its moment can flip with thermal
+energy. The sample then behaves like a paramagnet with a very large moment: it responds strongly to a field
+but has no remanence once the field is removed. This is <b>superparamagnetism</b>, and it is why magnetic
+nanoparticles can be used as contrast agents and for magnetic separation &mdash; they are attracted by a
+magnet but do not clump permanently when it is removed.</p>
+
+<div class="eq">single-domain particle: one moment
+thermal flip -> no remanence
+used for separation and imaging</div>
+
+<h4>Chemical: catalysis and reactivity</h4>
+
+<p>The surface is where reactions happen, so a catalyst benefits directly from the surface fraction. A
+nanoparticle catalyst has most of its atoms accessible, and its activity per gram can be orders of magnitude
+higher than the bulk metal. The same high surface energy makes nanoparticles unstable: they agglomerate to
+reduce surface area, which is why real catalysts are dispersed on a support such as alumina or carbon. The
+support keeps the particles apart and stops the activity decaying in the first hour.</p>
+
+<div class="tw"><table><caption>Property changes at the nanoscale</caption><thead><tr><th>Property</th><th>Bulk value</th><th>Nanoscale change</th><th>Cause</th></tr></thead><tbody><tr><td>melting point</td><td>1064 &deg;C for gold</td><td>falls by hundreds of K</td><td>surface energy</td></tr><tr><td>hardness</td><td>soft annealed metal</td><td>much harder</td><td>grain boundaries</td></tr><tr><td>colour</td><td>yellow gold</td><td>red or purple</td><td>surface plasmon</td></tr><tr><td>emission</td><td>fixed gap</td><td>tunable with size</td><td>quantum confinement</td></tr><tr><td>magnetism</td><td>permanent magnet</td><td>superparamagnetic</td><td>single domain</td></tr><tr><td>catalysis</td><td>modest</td><td>very high per gram</td><td>surface fraction</td></tr></tbody></table></div>
+<p>The table is worth memorising as a set of cause-and-effect pairs, because exam questions usually name the
+property and ask for the reason. In every row the reason is either &ldquo;more surface&rdquo; or &ldquo;smaller
+box&rdquo;.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State two properties that change when a solid is reduced to nanoparticles.</p></div><div class="tier"><b>5 marks</b><p>Explain why the melting point of a nanoparticle is lower than that of the bulk solid.</p></div><div class="tier"><b>10 marks</b><p>Explain superparamagnetism and why it makes magnetic nanoparticles useful for separation and imaging.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Name the properties precisely: melting point, colour, hardness, magnetism, catalytic activity.</li><li>For melting, start from the higher surface energy of the small particle and say that the surface is already partly disordered.</li><li>Quote the Gibbs&ndash;Thomson form, dT/T proportional to 1/r, and say the shift grows as the particle shrinks.</li><li>For superparamagnetism, say the particle is a single domain and its moment flips thermally.</li><li>For the application, say the particles respond to a field but have no remanence, so they redisperse when the field is removed.</li></ol><p class="plan-note">Superparamagnetism is not paramagnetism. The moment is huge, not one electron; what is lost is the remanence, not the response.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why do nanoparticles sinter at a lower temperature than bulk powder? <em>4 marks</em></li><li>Explain the Hall&ndash;Petch relation and its low-size limit. <em>5 marks</em></li><li>Why must a nanoparticle catalyst be supported? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nanotypes"><header><span class="tag">S11 &middot; Lecture</span><h2>Types of nano&shy;materials</h2></header><div>
+<p>Nanomaterials are classified by how many of their dimensions lie in the nanoscale. The classification is
+useful because the dimensionality controls the physics: an electron confined in three directions has discrete
+levels, confined in two has a band that disperses along the wire, and confined in one has the full band
+structure of a sheet.</p>
+
+<h4>The four classes</h4>
+
+<div class="tw"><table><caption>Dimensional classification of nanomaterials</caption><thead><tr><th>Class</th><th>Confined dimensions</th><th>Example</th><th>Consequence</th></tr></thead><tbody><tr><td>0D</td><td>three</td><td>quantum dot, C<sub>60</sub></td><td>discrete energy levels</td></tr><tr><td>1D</td><td>two</td><td>nanotube, nanowire</td><td>disperses along the axis</td></tr><tr><td>2D</td><td>one</td><td>graphene, clay sheet</td><td>high surface, quantum Hall</td></tr><tr><td>3D</td><td>none</td><td>nanocomposite, porous solid</td><td>bulk-like, but nano-structured</td></tr></tbody></table></div>
+<p>The naming is geometric. A quantum dot is a box, a nanowire is a line, a sheet is a plane, and a
+nanocomposite is a bulk material with nanoscale structure inside it. Each class has its own signature
+property, and the rest of this section takes them in turn.</p>
+
+<h4>Zero-dimensional: fullerenes and dots</h4>
+
+<p>C<sub>60</sub> is a cage of sixty carbon atoms arranged as a truncated icosahedron, the shape of a football.
+It is a molecule rather than a crystal, and it is a semiconductor with a gap of about 1.6&nbsp;eV. Its
+derivatives are used in organic solar cells because the cage accepts electrons readily. A quantum dot is the
+inorganic counterpart: a semiconductor crystal a few nanometres across, with discrete levels set by its size
+rather than its composition.</p>
+
+<h4>One-dimensional: nanotubes and nanowires</h4>
+
+<p>A carbon nanotube is a graphene sheet rolled into a cylinder. Depending on the roll angle it is either
+metallic or semiconducting, and the two can be present in the same batch, which is the main obstacle to using
+nanotubes as transistors. Its mechanical properties are extraordinary: a tensile strength of about
+100&nbsp;GPa, roughly fifty times that of steel at one sixth of the density, and a thermal conductivity
+comparable to diamond. Nanowires of silicon, ZnO and GaN are grown by vapour&ndash;liquid&ndash;solid methods
+and are used as sensors, as laser cavities and as the building blocks of vertical devices.</p>
+
+<div class="eq">nanotube: rolled graphene sheet
+chirality -> metallic or semiconducting
+strength ~ 100 GPa, density low</div>
+
+<h4>Two-dimensional: graphene and layered solids</h4>
+
+<p>Graphene is a single sheet of carbon atoms in a honeycomb lattice. Its electrons behave as massless
+particles near the Dirac point, so its mobility is very high and its band structure has no gap. That makes it
+an excellent conductor and a poor transistor channel, because a transistor needs to be switched off. Opening a
+gap by patterning it into ribbons or by chemical functionalisation is an active research area. Other 2D
+materials &mdash; hexagonal boron nitride, molybdenum disulfide, the MXenes &mdash; cover the range from
+insulator to semiconductor and are stacked into van der Waals heterostructures.</p>
+
+<h4>Three-dimensional: nano&shy;composites and porous solids</h4>
+
+<p>A nanocomposite is a bulk material containing a nanoscale filler. The filler can be layered clay in a
+polymer, carbon nanotubes in an epoxy, or silver nanoparticles in a wound dressing. The composite is
+three-dimensional in the sense that it is not confined, but its properties are set by the filler's high
+surface area and by the interfaces between filler and matrix. A small loading &mdash; a few per cent by weight
+&mdash; can change the mechanical, electrical or barrier properties substantially, which is why nanocomposites
+are the most commercially successful class.</p>
+
+<p>Porous solids such as zeolites and metal&ndash;organic frameworks belong here too. They are not
+nanoparticles, but their internal pore structure is on the nanoscale, and that structure gives them enormous
+internal surface area, which is why they are used as molecular sieves and as gas-storage materials.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Classify a quantum dot, a nanotube and graphene by dimensionality.</p></div><div class="tier"><b>5 marks</b><p>Explain why a carbon nanotube can be either metallic or semiconducting, and why this is a problem for device manufacture.</p></div><div class="tier"><b>10 marks</b><p>Compare 0D, 1D and 2D nanomaterials in terms of confinement and one property that follows from it, giving an example of each.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Count the confined dimensions, not the extended ones: a dot confines three, a wire two, a sheet one.</li><li>For the nanotube, say the roll angle (chirality) sets the band structure, so different tubes in one batch have different behaviour.</li><li>For the device problem, say that separating metallic from semiconducting tubes is difficult and limits reproducibility.</li><li>In the comparison, link confinement to discrete levels (0D), one-dimensional dispersion (1D) and massless Dirac electrons (2D).</li><li>Give a concrete property for each: tunable emission, high strength, high mobility.</li></ol><p class="plan-note">A 3D nanomaterial is not a bulk material with no nanoscale feature. It is a bulk material whose structure is nanoscale, such as a nanocomposite or a porous solid.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is graphene a poor material for a transistor channel? <em>4 marks</em></li><li>Give one application of C<sub>60</sub> and the property that enables it. <em>3 marks</em></li><li>Explain why a few per cent of clay can change a polymer's properties so much. <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="qd"><header><span class="tag">S12 &middot; Lecture</span><h2>Quantum dots</h2></header><div>
+<p>A quantum dot is a semiconductor crystal so small that its electrons are confined in all three directions.
+The confinement quantises the energy levels, and because the spacing of those levels depends on the size of the
+box, the colour of light the dot emits can be tuned by changing its diameter alone. A single chemical
+composition, CdSe, can therefore produce the whole visible spectrum.</p>
+
+<h4>The particle in a box</h4>
+
+<p>The simplest model treats the electron and the hole as a single particle of reduced mass moving in a sphere
+of diameter d. Solving the Schr&ouml;dinger equation gives a lowest energy that increases as 1/d&sup2; above
+the bulk gap:</p>
+
+<div class="eq">E = Eg + h^2 / (8 mu d^2)
+mu = reduced mass of electron + hole
+d smaller -> E larger -> blue shift</div>
+
+<p>The term is the confinement energy, and it is the reason a 2&nbsp;nm CdSe dot emits blue while a 6&nbsp;nm
+dot of the same material emits red. The bulk gap of CdSe is 1.74&nbsp;eV, which corresponds to 713&nbsp;nm in
+the deep red and is barely visible; confinement adds enough energy to move the emission across the visible
+range.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 380" role="img" aria-label="Curve of quantum dot emission wavelength falling as diameter increases, with coloured dots" xmlns="http://www.w3.org/2000/svg"><line x1="54.0" y1="326.0" x2="593.6" y2="326.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="54.0" y1="326.0" x2="54.0" y2="54.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="92.0" y1="326.0" x2="92.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="92.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2</text><line x1="168.0" y1="326.0" x2="168.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="168.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">3</text><line x1="244.0" y1="326.0" x2="244.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="244.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">4</text><line x1="320.0" y1="326.0" x2="320.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="320.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">5</text><line x1="396.0" y1="326.0" x2="396.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="396.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">6</text><line x1="472.0" y1="326.0" x2="472.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="472.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">7</text><line x1="548.0" y1="326.0" x2="548.0" y2="321.0" style="stroke:var(--paper)" stroke-width="1.3"/><text x="548.0" y="342.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">8</text><line x1="54.0" y1="305.1" x2="53.9" y2="305.1" style="stroke:var(--paper)" stroke-width="1.3"/><text x="45.0" y="309.1" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">450</text><line x1="54.0" y1="252.8" x2="53.9" y2="252.8" style="stroke:var(--paper)" stroke-width="1.3"/><text x="45.0" y="256.8" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">500</text><line x1="54.0" y1="200.5" x2="53.9" y2="200.5" style="stroke:var(--paper)" stroke-width="1.3"/><text x="45.0" y="204.5" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">550</text><line x1="54.0" y1="148.2" x2="53.9" y2="148.2" style="stroke:var(--paper)" stroke-width="1.3"/><text x="45.0" y="152.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">600</text><line x1="54.0" y1="95.8" x2="53.9" y2="95.8" style="stroke:var(--paper)" stroke-width="1.3"/><text x="45.0" y="99.8" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">650</text><text x="320.0" y="360.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">diameter / nm</text><text x="12.0" y="190.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 12.0 190.0)">emission / nm</text><path d="M92.0 294.6L130.0 231.8L168.0 190.0L244.0 148.2L320.0 122.0L396.0 106.3L548.0 85.4" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="92.0" cy="294.6" r="6" style="fill:#4f7bff;stroke:var(--paper)" stroke-opacity="0.25"/><circle cx="130.0" cy="231.8" r="6" style="fill:#6fcf3f;stroke:var(--paper)" stroke-opacity="0.25"/><circle cx="168.0" cy="190.0" r="6" style="fill:#6fcf3f;stroke:var(--paper)" stroke-opacity="0.25"/><circle cx="244.0" cy="148.2" r="6" style="fill:#ff9f3a;stroke:var(--paper)" stroke-opacity="0.25"/><circle cx="320.0" cy="122.0" r="6" style="fill:#ff9f3a;stroke:var(--paper)" stroke-opacity="0.25"/><circle cx="396.0" cy="106.3" r="6" style="fill:#ff5a4a;stroke:var(--paper)" stroke-opacity="0.25"/><circle cx="548.0" cy="85.4" r="6" style="fill:#ff5a4a;stroke:var(--paper)" stroke-opacity="0.25"/><text x="107.2" y="247.5" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">small dot: wide gap,</text><text x="107.2" y="261.1" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">blue emission</text><text x="578.4" y="56.1" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">large dot: narrow gap,</text><text x="578.4" y="69.7" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">red emission</text></svg><figcaption><b>Emission wavelength against quantum-dot diameter for CdSe.</b> The bulk band gap is 1.74&nbsp;eV, which corresponds to 713&nbsp;nm and is invisible. Confinement adds h&sup2;/8&mu;d&sup2; to the transition energy, and because that term grows as the square of the inverse diameter, a change from 6&nbsp;nm to 2&nbsp;nm moves the emission from red to violet. The same chemical composition therefore gives a whole palette, which is why quantum dots are used as tunable phosphors.</figcaption></figure>
+
+<h4>Why the size distrib&shy;ution matters</h4>
+
+<p>Because the energy depends on 1/d&sup2;, a small spread in diameter produces a larger spread in emission
+energy. A batch with a 5% size distribution has an emission line several times broader than a single dot. Good
+synthesis therefore aims at a narrow distribution, and the standard method &mdash; hot injection of precursors
+into a coordinating solvent &mdash; does exactly that by separating nucleation from growth. The particles are
+then size-selected by precipitation.</p>
+
+<div class="eq">emission energy ~ 1 / d^2
+5% size spread -> broad emission
+nucleation and growth separated</div>
+
+<h4>Surface passiv&shy;ation</h4>
+
+<p>A 3&nbsp;nm dot has a large fraction of its atoms at the surface, and a dangling bond there creates a trap
+state that kills the emission. The standard fix is a <b>core&ndash;shell</b> structure: a CdSe core with a
+wider-gap ZnS shell, so the electron and hole are confined to the core and the surface traps are physically
+removed from them. The shell also protects the core from oxidation. A good core&ndash;shell dot has a
+photoluminescence quantum yield above 80%, compared with a few per cent for a bare core.</p>
+
+<h4>Blinking and toxicity</h4>
+
+<p>Two problems limit real applications. A single dot under continuous illumination <b>blinks</b>, switching
+between bright and dark states, which is awkward for single-molecule tracking. And the best dots contain
+cadmium, which is toxic, so commercial displays and biological labels are moving to indium phosphide and
+cadmium-free compositions. The trade-off is that InP dots are harder to make monodisperse and need a more
+careful shell.</p>
+
+<h4>Applic&shy;ations</h4>
+
+<p>The largest use is in displays, where a quantum-dot film converts the blue light of an LED into pure red and
+green, widening the colour gamut. In biology, dots are brighter and more photostable than organic dyes, so they
+are used for long-term imaging of cells. In energy, they are the absorber in some thin-film solar cells and
+the emitter in quantum-dot LEDs. Each application exploits the same property: a colour set by size rather than
+by composition.</p>
+
+<div class="tw"><table><caption>Quantum dot sizes and emission</caption><thead><tr><th>Diameter / nm</th><th>Emission / nm</th><th>Colour</th></tr></thead><tbody><tr><td>2.0</td><td>460</td><td>blue</td></tr><tr><td>2.5</td><td>520</td><td>green</td></tr><tr><td>3.0</td><td>560</td><td>yellow-green</td></tr><tr><td>4.0</td><td>600</td><td>orange</td></tr><tr><td>5.0</td><td>625</td><td>red</td></tr><tr><td>6.0</td><td>640</td><td>deep red</td></tr><tr><td>8.0</td><td>660</td><td>far red</td></tr></tbody></table></div>
+<p>The table is the numerical form of the figure. It is also the specification sheet of a display: a
+manufacturer buys dots at these diameters to hit the primary colours.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define a quantum dot and state why its emission depends on size.</p></div><div class="tier"><b>5 marks</b><p>Explain, using the particle-in-a-box model, why the emission of a quantum dot shifts to shorter wavelength as the dot shrinks.</p></div><div class="tier"><b>10 marks</b><p>Explain why a core&ndash;shell quantum dot has a much higher quantum yield than a bare core, and discuss one application that depends on the tunable emission.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Define it as a semiconductor crystal with all three dimensions below the exciton radius.</li><li>Write the confinement term as proportional to 1/d&sup2; and say it adds to the bulk gap.</li><li>State that a larger confinement energy means a larger photon energy, hence a shorter wavelength.</li><li>For the shell, describe surface traps, the wider-gap shell, and the confinement of the carriers to the core.</li><li>For the application, choose displays or bioimaging and link it to size-tunable, narrow emission.</li></ol><p class="plan-note">The bulk gap does not change with size; the confinement energy does. Answers that say the gap changes are half right at best, and should say the <em>effective</em> gap changes.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate the confinement energy of a 3&nbsp;nm CdSe dot if &mu; = 0.1 m<sub>e</sub>. <em>5 marks</em></li><li>Why does a broad size distribution broaden the emission line? <em>4 marks</em></li><li>Why are cadmium-free quantum dots desirable? <em>3 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nanoapps"><header><span class="tag">S13 &middot; Tutorial</span><h2>Applic&shy;ations of nano&shy;materials</h2></header><div>
+<p>Nanomaterials are already in products people use every day, and the reason is always one of the properties
+from the last two sections: a high surface area, a size-tunable colour, or a confinement effect. This tutorial
+groups the applications by the property they exploit, so that each example can be justified rather than
+memorised.</p>
+
+<h4>Catalysis and the environ&shy;ment</h4>
+
+<p>A catalyst works at its surface, so a nanoparticle catalyst makes more of its atoms available. Cerium oxide
+nanoparticles in diesel fuel additives burn soot at a lower temperature; titanium dioxide nanoparticles
+photocatalytically destroy organic pollutants in water; iron nanoparticles injected into groundwater reduce
+chlorinated solvents in situ. In each case the gain is activity per gram, and the difficulty is the same:
+keeping the particles dispersed so that the surface stays accessible, and recovering them afterwards.</p>
+
+<div class="eq">activity per gram ~ surface area
+support or coat to stop agglomeration
+recovery is the engineering problem</div>
+
+<h4>Medicine: delivery and imaging</h4>
+
+<p>A drug carried inside a nanoparticle can be shielded from degradation, delivered to a target and released
+slowly. Liposomes and polymer micelles are the established carriers; gold nanoshells add a photothermal route,
+because they absorb near-infrared light and release the energy as heat. Magnetic nanoparticles do double duty:
+they concentrate at a tumour under a magnet and then heat when an alternating field is applied.</p>
+
+<p>For imaging, quantum dots give bright, photostable fluorescence for long-term cell tracking, and
+superparamagnetic iron oxide particles shorten the relaxation time in an MRI, acting as a contrast agent. The
+common requirement is biocompatibility: a bare inorganic particle is recognised by the immune system, so it is
+coated with polyethylene glycol or silica to make it invisible to it.</p>
+
+<h4>Energy</h4>
+
+<p>Nanostructuring improves every part of a solar cell. A thin absorber reduces material cost, a textured
+surface traps light, and quantum dots tune the absorption edge. In batteries, nanoparticles shorten the
+diffusion path for lithium ions, which allows faster charging, at the cost of a larger surface for unwanted
+side reactions. In hydrogen production, nanostructured catalysts lower the overpotential for water splitting,
+and the same surface-area argument applies.</p>
+
+<h4>Sensors</h4>
+
+<p>A sensor needs a large response from a small amount of analyte, which is exactly what a high surface area
+provides. Gold nanoparticle assays change colour when particles aggregate, so a binding event is visible to the
+eye. Nanowire field-effect sensors detect a single bound molecule as a change in conductance. Metal-oxide
+nanoparticles detect gases because the depletion layer at the surface changes with adsorbed oxygen.</p>
+
+<h4>Materials</h4>
+
+<p>Nanocomposites improve stiffness, barrier properties and flame retardancy at low filler loading. Nano-silica
+and nano-alumina harden coatings and adhesives. Silver nanoparticles give antibacterial surfaces, which is why
+they appear in wound dressings and in some textiles. The unifying point is that a small amount of a nanoscale
+filler has a disproportionate effect because the interface area is so large.</p>
+
+<div class="tw"><table><caption>Applications by the property exploited</caption><thead><tr><th>Application</th><th>Property</th><th>Example</th></tr></thead><tbody><tr><td>catalysis</td><td>surface area</td><td>CeO<sub>2</sub> soot oxidation</td></tr><tr><td>water treatment</td><td>surface area, redox</td><td>zero-valent iron</td></tr><tr><td>drug delivery</td><td>surface functionalisation</td><td>liposome, micelle</td></tr><tr><td>imaging</td><td>tunable emission</td><td>quantum dot, iron oxide MRI</td></tr><tr><td>solar</td><td>confinement, thin film</td><td>quantum-dot solar cell</td></tr><tr><td>batteries</td><td>short diffusion path</td><td>nano-LiFePO<sub>4</sub></td></tr><tr><td>sensing</td><td>surface depletion</td><td>ZnO nanowire gas sensor</td></tr><tr><td>coatings</td><td>hardness, interface</td><td>nano-silica lacquer</td></tr></tbody></table></div>
+<h4>Risks and regulation</h4>
+
+<p>The same properties that make nanomaterials useful make them a hazard. A high surface area means high
+reactivity, and a particle small enough to enter the bloodstream can reach organs that a larger particle
+cannot. The precautionary principle applies: the toxicity of a nanomaterial is not predicted by the toxicity of
+the bulk substance, and the regulatory framework is still developing. The responsible approach in a report is
+to state both the benefit and the uncertainty, and to say what data would settle it.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Give one application of a nanomaterial and the property it exploits.</p></div><div class="tier"><b>5 marks</b><p>Explain why a nanoparticle catalyst has a higher activity per gram than the bulk metal, and why it must be supported.</p></div><div class="tier"><b>10 marks</b><p>Discuss one medical application of nanomaterials, covering the property exploited, the delivery or imaging mechanism, and one risk.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Name the application and the property together, so the mark is earned by the link, not the name.</li><li>For catalysis, say the surface fraction rises as 1/d and that reactions occur at the surface.</li><li>For the support, say that nanoparticles agglomerate to reduce surface energy and the support keeps them apart.</li><li>For the medical example, describe targeting, release or contrast, and name the material.</li><li>For the risk, mention size-dependent toxicity, accumulation, or the lack of long-term data, and say what would resolve it.</li></ol><p class="plan-note">Do not list applications without a property. A list of products earns little; a property-to-product argument earns the marks.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does nanostructuring improve battery charging rate? <em>4 marks</em></li><li>Explain how a gold nanoparticle assay gives a colour change. <em>4 marks</em></li><li>State two reasons a nanomaterial may be more toxic than the bulk solid. <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="ph"><header><span class="tag">S4&ndash;S5 &middot; Practice</span><h2>Practical: strength of an acid with a pH meter</h2></header><div>
+<p>This practical measures the strength of a weak acid by following the pH as it is titrated with sodium
+hydroxide. A pH meter replaces the indicator, so the whole curve is recorded rather than a single colour
+change, and the dissociation constant can be read from the curve without any additional measurement.</p>
+
+<h4>Why a glass electrode responds to pH</h4>
+
+<p>A pH electrode is a thin glass membrane that separates the sample from a fixed internal buffer. Hydrogen
+ions exchange across the membrane, producing a potential that follows the Nernst equation:</p>
+
+<div class="eq">E = constant - 0.0592 pH   (298 K)
+~59 mV per pH unit
+meter calibrated with two buffers</div>
+
+<p>The reference electrode completes the circuit and provides a stable potential. The meter measures the
+difference, converts it to pH using a calibration line, and displays it. Because the electrode measures
+activity rather than concentration, the reading is &ldquo;pH&rdquo; and not &ldquo;&minus;log
+[H<sup>+</sup>]&rdquo;, although the two agree closely in dilute solution.</p>
+
+<h4>Calibr&shy;ation</h4>
+
+<p>Two buffers bracket the expected pH: usually pH&nbsp;4.00 (potassium hydrogen phthalate) and pH&nbsp;7.00
+(phosphate). The meter is adjusted so that it reads each buffer correctly, which sets both the slope and the
+offset. A third buffer at pH&nbsp;10 is added if the sample is alkaline. Calibration must be repeated at the
+temperature of the experiment, because the slope changes by about 0.2% per kelvin.</p>
+
+<h4>Procedure</h4>
+
+<ol class="steps">
+  <li>Pipette 25.0&nbsp;cm&sup3; of the weak acid into a beaker and add a magnetic stirrer bar. Record the
+  initial pH.</li>
+  <li>Fill the burette with standard sodium hydroxide and record the concentration.</li>
+  <li>Titrate in 1&nbsp;cm&sup3; portions, recording the pH after each addition and allowing the reading to
+  stabilise.</li>
+  <li>Near the equivalence point, add 0.1&nbsp;cm&sup3; portions, because the pH changes fastest there.</li>
+  <li>Continue for 5&nbsp;cm&sup3; past the equivalence point, then plot pH against volume.</li>
+</ol>
+
+<h4>The half-equivalence point</h4>
+
+<p>The most useful feature of the curve is not the equivalence point but the half-equivalence point. There the
+concentrations of the acid and its conjugate base are equal, so the Henderson&ndash;Hasselbalch equation
+collapses:</p>
+
+<div class="eq">pH = pKa + log([A-]/[HA])
+at half-equivalence [A-] = [HA]
+so pH = pKa</div>
+
+<p>Read the volume at the steepest part of the curve, halve it, and read the pH at that volume. That pH is the
+pK<sub>a</sub> of the acid. For acetic acid it should come out near 4.76 at 25&nbsp;&deg;C. The equivalence
+point itself gives the concentration, because the moles of base equal the moles of acid there.</p>
+
+<div class="tw"><table><caption>Measurements from the titration curve</caption><thead><tr><th>Quantity</th><th>How to read it</th><th>Use</th></tr></thead><tbody><tr><td>equivalence volume</td><td>steepest part of the curve</td><td>concentration of the acid</td></tr><tr><td>half-equivalence pH</td><td>pH at half that volume</td><td>pK<sub>a</sub> of the acid</td></tr><tr><td>initial pH</td><td>pH before any base</td><td>check the weak-acid approximation</td></tr><tr><td>buffer region</td><td>flat part before equivalence</td><td>ratio [A<sup>&minus;</sup>]/[HA]</td></tr></tbody></table></div>
+<h4>Sources of error</h4>
+
+<p>The electrode is the main source. It must be calibrated immediately before use, stored wet, and allowed to
+equilibrate in each solution; a drifting reading is usually a dry junction or a blocked reference. Carbon
+dioxide from the air dissolves in the alkaline part of the titration and lowers the pH, so the later points
+should be read quickly. Temperature affects both the electrode slope and the acid dissociation constant, so the
+value of pK<sub>a</sub> must be quoted with its temperature.</p>
+
+<div class="eq">pKa depends on T; quote it
+CO2 lowers pH in alkaline region
+calibrate at the working temperature</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the pH range over which a pH meter is usually calibrated and why two buffers are used.</p></div><div class="tier"><b>5 marks</b><p>Explain why the pH at the half-equivalence point equals the pK<sub>a</sub> of the weak acid.</p></div><div class="tier"><b>10 marks</b><p>Describe how you would use a pH titration to find the concentration and the pK<sub>a</sub> of an unknown weak acid, and discuss two sources of error.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For calibration, name pH 4 and pH 7 buffers and say they set slope and offset.</li><li>For half-equivalence, write Henderson&ndash;Hasselbalch and set the ratio to one, so the log term is zero.</li><li>In the method, give the pipette volume, the burette concentration, the small additions near the end point, and the plot.</li><li>Read the equivalence volume from the steepest slope and halve it for the half-equivalence volume.</li><li>For the errors, name electrode drift and carbon dioxide absorption, and say which direction each pushes the result.</li></ol><p class="plan-note">The equivalence point pH is not 7 for a weak acid. It is alkaline because the conjugate base hydrolyses; the pK<sub>a</sub> comes from the half-equivalence point, not the equivalence point.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is the equivalence point of acetic acid above pH 7? <em>4 marks</em></li><li>A pH meter reads 0.05 low in both buffers. What does that suggest? <em>3 marks</em></li><li>Calculate the pK<sub>a</sub> if the half-equivalence pH is 4.82. <em>2 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="bg"><header><span class="tag">S9&ndash;S10 &middot; Practice</span><h2>Practical: band gap of a semi&shy;conductor</h2></header><div>
+<p>The band gap of a semiconductor can be measured optically, without any electrical contact, by shining light
+of increasing energy on it and finding the point at which absorption begins. That onset is the absorption edge,
+and its energy is the gap. The Tauc plot turns the edge into a straight line whose intercept is the gap.</p>
+
+<h4>Absorption near the edge</h4>
+
+<p>Below the gap the crystal is transparent; above it, photons are absorbed and create electron&ndash;hole
+pairs. The absorption coefficient rises steeply at the edge, and its shape depends on whether the gap is direct
+or indirect:</p>
+
+<div class="eq">direct:   (alpha hv)^2 ~ (hv - Eg)
+indirect: (alpha hv)^1/2 ~ (hv - Eg)
+alpha = absorbance / thickness</div>
+
+<p>Plot the appropriate power of &alpha;h&nu; against h&nu; and the linear part extrapolates to the gap on the
+energy axis. The power to use is decided by the material: GaAs and CdSe are direct, so square the product; Si
+and Ge are indirect, so take the square root. Using the wrong power gives a curved plot and a wrong
+intercept.</p>
+
+<h4>Tauc plot</h4>
+
+<p>The Tauc relation is the standard way to present the data. The quantity on the y axis is (&alpha;h&nu;)<sup>2</sup>
+for a direct gap, and the x axis is photon energy in electronvolts. Fit a straight line to the steepest part of
+the rising edge and extrapolate to y = 0. The intercept is E<sub>g</sub>.</p>
+
+<div class="eq">y = (alpha hv)^2,  x = hv
+linear region -> extrapolate to y = 0
+intercept = Eg   (direct gap)</div>
+
+<h4>Procedure</h4>
+
+<ol class="steps">
+  <li>Disperse the semiconductor (or use a thin film) so that it is optically thin and uniform.</li>
+  <li>Record the absorbance spectrum from 300 to 800&nbsp;nm against a blank.</li>
+  <li>Convert wavelength to photon energy with E = 1240/&lambda; (E in eV, &lambda; in nm).</li>
+  <li>Compute &alpha; from absorbance and thickness, then form the Tauc quantity.</li>
+  <li>Plot, fit the linear region, and read the intercept.</li>
+</ol>
+
+<h4>Worked example</h4>
+
+<p>A film of CdSe absorbs strongly below 690&nbsp;nm. Converting, 1240/690 = 1.80&nbsp;eV. The bulk gap of CdSe
+is 1.74&nbsp;eV, so the measured value is slightly high, which is expected for a nanocrystalline film because
+confinement adds a little energy. Reporting the difference between the measured and literature values, with an
+explanation, is worth more marks than quoting one number.</p>
+
+<div class="eq">E (eV) = 1240 / lambda (nm)
+690 nm -> 1.80 eV
+bulk CdSe 1.74 eV, nano slightly high</div>
+
+<div class="tw"><table><caption>Common errors in a band-gap measurement</caption><thead><tr><th>Error</th><th>Effect on Eg</th><th>Remedy</th></tr></thead><tbody><tr><td>wrong Tauc power</td><td>curved plot, wrong intercept</td><td>match direct or indirect</td></tr><tr><td>film too thick</td><td>saturated absorbance</td><td>use a thinner film</td></tr><tr><td>scattering baseline</td><td>absorbance offset high</td><td>subtract a blank</td></tr><tr><td>linear region chosen badly</td><td>intercept too high or low</td><td>fit the steepest part</td></tr><tr><td>wavelength not converted</td><td>Eg in the wrong units</td><td>use 1240/&lambda;</td></tr></tbody></table></div>
+<h4>Direct against indirect</h4>
+
+<p>The difference is not cosmetic. A direct-gap material absorbs strongly at the edge, so a film a few hundred
+nanometres thick is enough and the Tauc plot is clean. An indirect-gap material absorbs weakly, because the
+transition needs a phonon to conserve momentum, so the edge is gradual and the extrapolation is less certain.
+Silicon, the most important semiconductor, is indirect, which is why its absorption edge is soft and why it is
+a poor light emitter.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the relation between photon energy and wavelength used in the calculation.</p></div><div class="tier"><b>5 marks</b><p>Explain how a Tauc plot is constructed and how the band gap is read from it.</p></div><div class="tier"><b>10 marks</b><p>A semiconductor film shows an absorption onset at 620&nbsp;nm. Calculate the band gap, state whether the Tauc plot should use a square or a square root, and discuss one source of error.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Quote E = 1240/&lambda; with &lambda; in nm and E in eV.</li><li>For the Tauc plot, give the axes, the power of &alpha;h&nu;, and the extrapolation to the intercept.</li><li>Calculate 1240/620 = 2.0&nbsp;eV and state the unit.</li><li>Say that a direct gap uses (&alpha;h&nu;)<sup>2</sup> and an indirect gap uses the square root; choose according to the material.</li><li>For the error, name film thickness or scattering, and say which direction it pushes the intercept.</li></ol><p class="plan-note">The absorbance is not &alpha;. Divide by the thickness to get the absorption coefficient before forming the Tauc quantity; omitting the division changes only the slope, not the intercept, but it is still a method error.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does an indirect-gap material have a gradual absorption edge? <em>4 marks</em></li><li>Calculate the photon energy of 500&nbsp;nm light. <em>2 marks</em></li><li>Why does a nanocrystalline film give a slightly larger gap than the bulk? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="cond"><header><span class="tag">S14&ndash;S15 &middot; Practice</span><h2>Practical: HCl and acetic acid mixture by conducto&shy;metry</h2></header><div>
+<p>Conductometry follows a titration by measuring the electrical conductivity of the solution. It needs no
+indicator, works in coloured or turbid solutions, and can resolve two acids in a mixture that a single
+indicator would blur into one end point. This practical uses it to determine hydrochloric acid and acetic acid
+in the same sample.</p>
+
+<h4>Conduct&shy;ivity and the cell constant</h4>
+
+<p>The conductance G of a solution depends on the geometry of the electrodes as well as on the solution, so it
+is converted to conductivity &kappa; using the cell constant:</p>
+
+<div class="eq">kappa = G x (l / A)
+l/A = cell constant, cm^-1
+calibrate with 0.1 M KCl</div>
+
+<p>Conductivity is the sum of the contributions of every ion, each proportional to its concentration and its
+molar conductivity. Hydrogen and hydroxide ions are exceptional: their molar conductivities are several times
+those of other ions because they move by a hopping mechanism through the hydrogen-bond network, not by
+physical migration. That single fact explains the shape of every acid&ndash;base conductometric curve.</p>
+
+<div class="eq">H+ and OH-: very high mobility
+kappa = sum(ci x lambda_i)
+replace H+ by Na+ -> kappa falls</div>
+
+<h4>Why the curve has two breaks</h4>
+
+<p>Titrate the mixture with sodium hydroxide. The strong acid reacts first, and each hydrogen ion removed is
+replaced by a sodium ion of much lower mobility, so the conductivity falls steeply to a minimum at the first
+equivalence point. The weak acid then reacts, but it is only partly dissociated, so the conductivity stays low
+and changes little. Once all the acid is neutralised, excess hydroxide ions appear and the conductivity rises
+sharply. The two breaks mark the two end points.</p>
+
+<div class="eq">region 1: HCl + NaOH -> NaCl
+  falling, H+ replaced by Na+
+region 2: CH3COOH + NaOH -> NaCH3COO
+  flat, weak acid buffers
+region 3: excess OH-
+  rising sharply</div>
+
+<h4>Procedure</h4>
+
+<ol class="steps">
+  <li>Calibrate the conductivity cell with 0.100&nbsp;M potassium chloride at the working temperature.</li>
+  <li>Pipette 25.0&nbsp;cm&sup3; of the acid mixture into a beaker and immerse the cell.</li>
+  <li>Titrate with standard sodium hydroxide, stirring, and record the conductivity after each addition.</li>
+  <li>Add in 1&nbsp;cm&sup3; portions, reducing to 0.2&nbsp;cm&sup3; near each break.</li>
+  <li>Plot conductivity against volume and locate the two intersections of the straight segments.</li>
+</ol>
+
+<h4>Calculation</h4>
+
+<p>The first break gives the strong acid, the second gives the total acid, and the difference is the weak acid.
+For a 25.0&nbsp;cm&sup3; sample titrated with 0.100&nbsp;M sodium hydroxide, suppose the first break is at
+10.0&nbsp;cm&sup3; and the second at 18.0&nbsp;cm&sup3;:</p>
+
+<div class="eq">mol HCl = 0.0100 x 0.100 = 1.00e-3
+[HCl] = 1.00e-3 / 0.0250 = 0.0400 M
+mol total acid = 0.0180 x 0.100 = 1.80e-3
+mol acetic = 1.80e-3 - 1.00e-3 = 8.00e-4
+[acetic] = 8.00e-4 / 0.0250 = 0.0320 M</div>
+
+<div class="tw"><table><caption>Interferences in conductometric titration</caption><thead><tr><th>Effect</th><th>Cause</th><th>Symptom</th><th>Remedy</th></tr></thead><tbody><tr><td>drift</td><td>temperature change</td><td>baseline moves</td><td>thermostat the cell</td></tr><tr><td>noisy reading</td><td>bubbles on electrodes</td><td>unstable conductance</td><td>tap the cell, stir gently</td></tr><tr><td>wrong cell constant</td><td>calibration omitted</td><td>all values scaled</td><td>calibrate with KCl</td></tr><tr><td>CO<sub>2</sub> absorption</td><td>alkaline region</td><td>extra curvature</td><td>titrate promptly</td></tr><tr><td>high ionic strength</td><td>activity effects</td><td>curved segments</td><td>dilute the sample</td></tr></tbody></table></div>
+<h4>Why conducto&shy;metry suits a mixture</h4>
+
+<p>A pH titration of this mixture shows one broad buffer region and a single steep rise, because the weak acid
+begins to buffer as soon as the strong acid is gone. The conductometric curve separates them because it
+responds to the identity of the ions, not only to the pH. That is the general advantage of the method: it
+distinguishes species whose acid&ndash;base behaviour overlaps.</p>
+
+<div class="check"><b>Check yourself.</b> Why does the conductivity rise after the second equivalence point?
+<b>Answer:</b> excess sodium hydroxide adds hydroxide ions, whose molar conductivity is very high, so the
+conductivity climbs steeply.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State why the conductivity falls during the titration of hydrochloric acid with sodium hydroxide.</p></div><div class="tier"><b>5 marks</b><p>Sketch the conductometric titration curve for a mixture of hydrochloric acid and acetic acid, and explain the shape of each region.</p></div><div class="tier"><b>10 marks</b><p>25.0&nbsp;cm&sup3; of a mixture is titrated with 0.100&nbsp;M sodium hydroxide. The breaks are at 10.0 and 18.0&nbsp;cm&sup3;. Calculate the concentration of each acid and explain why conductometry resolves the mixture when a pH titration does not.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For the fall, say hydrogen ions are replaced by sodium ions of much lower mobility.</li><li>On the sketch, label the steep fall, the flat weak-acid region and the steep rise, with both breaks marked.</li><li>In the calculation, use moles = concentration &times; volume for each break, and subtract for the weak acid.</li><li>Convert the pipette volume to dm<sup>3</sup> before dividing.</li><li>For the resolution, say conductivity responds to ion identity and mobility, while pH responds only to hydrogen ion activity.</li></ol><p class="plan-note">The second break is the total acid, not the weak acid alone. Subtracting the first from the second is the step that is most often missed.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why are hydrogen and hydroxide ions so much more conducting than sodium or chloride? <em>4 marks</em></li><li>Calculate the concentration of strong acid if the first break is at 8.0&nbsp;cm&sup3; of 0.050&nbsp;M base in 20.0&nbsp;cm&sup3;. <em>4 marks</em></li><li>Why must the cell constant be calibrated before use? <em>3 marks</em></li></ul></div></div></div></section>
+<nav class="nav wrap" aria-label="Next unit"><a href="thermo.html">← Thermodynamics & Electrochemistry</a><a href="spectro.html">Spectroscopic Analysis →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>

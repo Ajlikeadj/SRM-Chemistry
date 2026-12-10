@@ -1,34 +1,752 @@
 <!-- © 2026 Ajlikeadj · https://github.com/ajlikeadj · All rights reserved. Copying, editing or redistributing without written permission is not allowed. -->
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spectroscopic Analysis — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-spectro"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html">Periodic Properties & Cheminformatics</a><a href="thermo.html">Thermodynamics & Electrochemistry</a><a href="materials.html">Materials Chemistry</a><a href="spectro.html" class=on>Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 5 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Spectroscopic <em>Analysis</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><svg viewBox="0 0 400 320" role="img" aria-label="A prism splitting white light into a spectrum"><line x1="0" y1="232" x2="96" y2="200" style="stroke:#fff;stroke-width:4;stroke-linecap:round"/><polygon points="150,100 260,260 60,260" style="fill:#ffffff12;stroke:#ffffff88;stroke-width:2"/><line x1="211" y1="190" x2="400" y2="100" style="stroke:#ff4d4d;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="132" style="stroke:#ff9f43;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="164" style="stroke:#ffe14d;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="196" style="stroke:#4cd964;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="228" style="stroke:#33c8ff;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="260" style="stroke:#5b6bff;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="292" style="stroke:#b06bff;stroke-width:4;stroke-linecap:round"/></svg></div></section><nav class="sub wrap" hidden><a href="#emr">Electromagnetic radiation</a><a href="#trans">Vibrational and electronic transitions</a><a href="#bo">The Born–Oppenheimer approximation</a><a href="#uv">UV–visible spectroscopy</a><a href="#ir">Infrared spectroscopy</a><a href="#tauc">Band gap from UV–visible spectra (Tauc plot)</a><a href="#nmr1">Nuclear magnetic resonance: introduction</a><a href="#nmr2">NMR explained: chemical shift, integration and splitting</a><a href="#nmr3">Applications of NMR, with a worked problem</a><a href="#hooke">Practical: Hooke’s-law IR spectra simulation</a><a href="#excite">Practical: excitation energy of an organic molecule</a><a href="#viva">Viva: questions and answers</a></nav><section class="sec wrap rev" id="emr"><header><span class="tag">S1 · Lecture</span><h2>Electromagnetic radiation</h2></header><div><p><b>Spectroscopy</b> studies how matter absorbs, emits or scatters electromagnetic radiation. Radiation is an oscillating electric and magnetic field travelling at c = 3.00×10⁸ m/s. It is described by wavelength λ (distance between peaks), frequency ν (oscillations per second), and wavenumber ν̃ = 1/λ (waves per cm, the unit used in IR). It is also made of photons, each of energy E = hν.</p><div class="eq">c = λν      E = hν = hc/λ      ν̃ = 1/λ      E(eV) ≈ 1240/λ(nm)</div><p>Example, green light of 500 nm: ν = 3.00×10⁸ / 5.00×10⁻⁷ = 6.0×10¹⁴ Hz; E = (6.626×10⁻³⁴)(6.0×10¹⁴) = 3.98×10⁻¹⁹ J = 2.48 eV = 239 kJ/mol, comparable to the energy of a chemical bond. This is why light can drive chemistry.</p><h4>Regions of the spectrum and what each does to a molecule</h4><div class="eq">Radio waves    (60–900 MHz)     flip nuclear spins                    → NMR
-Microwave                         change molecular rotation             → microwave spectroscopy
-Infrared       (4000–400 cm⁻¹)   change bond vibration                 → IR
-Visible/UV     (700–200 nm)      excite valence electrons              → UV–Vis
-X-ray          (< 10 nm)         excite or remove inner-shell electrons → XPS, X-ray</div><p>Higher frequency means higher energy. In an experiment, a spectrum is a plot of how much radiation is absorbed (absorbance) against wavelength, frequency or wavenumber. A molecule absorbs only when the photon energy matches an energy gap in the molecule exactly (ΔE = hν), so the spectrum is a fingerprint of its energy levels. Transmittance T = I/I₀ and absorbance A = −log₁₀T are the two ways of reporting it.</p></div></section><section class="sec wrap rev" id="trans"><header><span class="tag">S2 · Lecture</span><h2>Vibrational and electronic transitions</h2></header><div><p>A molecule’s energy is quantized in three ways, with very different sizes:</p><div class="eq">E_total ≈ E_electronic + E_vibrational + E_rotational
-electronic  ≈ 1–10 eV      (UV–Vis)
-vibrational ≈ 0.05–0.5 eV (IR, 400–4000 cm⁻¹)
-rotational  ≈ 0.001 eV    (microwave)</div><h4>Vibrational levels</h4><p>A bond behaves like a spring with levels E_v = (v + ½)hν, v = 0, 1, 2, … The lowest level has the zero-point energy ½hν. At room temperature kT = 0.0259 eV ≈ 208 cm⁻¹, so the fraction of C=O bonds (1700 cm⁻¹) in v = 1 is e^(−1700/208) ≈ 3×10⁻⁴: almost every molecule starts in v = 0, and the main IR absorption is v = 0 → 1.</p><h4>Electronic levels</h4><p>Absorbing a UV or visible photon moves an electron from an occupied orbital (usually the HOMO) to an empty one (LUMO). Each electronic state has its own set of vibrational levels, so a UV band is broad: electronic change plus vibrational changes at once.</p><h4>Selection rules</h4><p>Not every energy match leads to absorption. <b>IR</b>: the vibration must change the molecule’s dipole moment (HCl yes; N₂ and O₂ no). <b>Electronic</b>: spin must not change (ΔS = 0), and transitions that are symmetry-forbidden (such as n → π* in carbonyls) are weak. <b>NMR</b>: only nuclei with spin ≠ 0. Selection rules explain why some absorptions are strong, others weak, and others missing.</p></div></section><section class="sec wrap rev" id="bo"><header><span class="tag">S3 · Tutorial</span><h2>The Born–Oppenheimer approximation</h2></header><div><p>The full Schrödinger equation for a molecule has electrons and nuclei all moving and interacting, which is impossible to solve exactly except for the simplest cases. The Born–Oppenheimer (BO) approximation simplifies it using one fact: a proton is about 1836 times heavier than an electron (and other nuclei are heavier still).</p><ol class="steps"><li><b>Compare speeds.</b>Nuclei move slowly; electrons move so fast that they adjust immediately to any change in the nuclear positions. Compare a heavy truck with a swarm of bees around it.</li><li><b>Freeze the nuclei.</b>Treat the nuclear positions R as fixed numbers and solve the electronic Schrödinger equation (electron kinetic energy, electron–nucleus attraction, electron–electron repulsion, plus the fixed nuclear repulsion):<div class="eq">Ĥ_el ψ_el(r; R) = E_el(R) ψ_el(r; R)</div></li><li><b>Repeat for many geometries.</b>Plotting E_el(R) against the nuclear separation gives a <b>potential energy curve</b> (surface for bigger molecules), with a minimum at the equilibrium bond length.</li><li><b>Let the nuclei move on that curve.</b>E_el(R) acts as the potential energy in a second, nuclear Schrödinger equation, whose solutions are the vibrational and rotational levels.</li><li><b>Result.</b><div class="eq">ψ_total ≈ ψ_el(r; R) × ψ_nuclear(R)
-E_total = E_el + E_vib + E_rot</div></li></ol><p><b>Consequences.</b> (1) Energy separates into electronic, vibrational and rotational parts, which is what lets spectroscopy treat each separately. (2) The concept of a molecule having a shape and a bond length exists because of the potential energy surface. (3) Computational chemistry (Unit 2 tools) calculates E_el(R) to optimize geometries.</p><h4>The Franck–Condon principle</h4><p>Absorption of a photon takes about 10⁻¹⁵ s, far shorter than a vibration (10⁻¹³ s). The nuclei have no time to move, so the transition is “vertical” on the potential energy diagram. The upper-state vibrational level reached is the one whose wavefunction overlaps best with the ground state, which creates the vibrational fine structure in UV spectra.</p><h4>Where it fails</h4><p>When two electronic surfaces come close or cross (photochemistry, conical intersections), electron and nuclear motion are coupled. It is also less accurate for very light nuclei (hydrogen tunnelling).</p></div></section><section class="sec wrap rev" id="uv"><header><span class="tag">S6 · Lecture</span><h2>UV–visible spectroscopy</h2></header><div><h4>Beer–Lambert law, derived</h4><ol class="steps"><li><b>Light is absorbed layer by layer.</b>A thin slice dl of solution of concentration c absorbs a fraction of the light proportional to c·dl:<div class="eq">dI/I = −k c dl</div></li><li><b>Integrate from 0 to l.</b><div class="eq">ln(I₀/I) = k c l   →   log₁₀(I₀/I) = (k/2.303) c l</div></li><li><b>Name the terms.</b><div class="eq">A = ε c l</div>A is absorbance, ε the molar absorptivity (L mol⁻¹ cm⁻¹), c concentration (mol/L), l path length (cm).</li></ol><p>Example: A = 0.45 at λmax for ε = 15 000, cell 1.00 cm: c = 0.45/(15 000 × 1) = 3.0×10⁻⁵ M. Transmittance T = 10^(−0.45) = 35.5 %. The law holds for dilute solutions (A below about 1) and a single absorbing species.</p><h4>Electronic transitions in molecules</h4><div class="eq">σ → σ*  < 200 nm    alkanes (far UV, not seen)
-n → σ*  ~ 180–250   O, N, S lone pairs (alcohols, amines)
-π → π*  170–250+    alkenes, aromatics; strong (ε 10³–10⁵); moves to longer λ as conjugation grows
-n → π*  270–300     C=O, N=O; weak (ε 10–100), symmetry-forbidden</div><p><b>Chromophore</b>: the part of a molecule that absorbs (C=C, C=O, benzene ring). <b>Auxochrome</b>: a group (–OH, –NH₂) that shifts and intensifies absorption. Shifts: <b>bathochromic</b> (red, to longer λ), <b>hypsochromic</b> (blue), <b>hyperchromic</b> (more intense), <b>hypochromic</b> (less).</p><h4>Why conjugation lowers the energy (particle-in-a-box check)</h4><p>Model the π electrons of a polyene as N electrons in a 1-D box of length L (Unit 1). The HOMO is n = N/2 and LUMO n = N/2 + 1, so</p><div class="eq">ΔE = (N + 1) h² / 8mL²
-Butadiene: N = 4, L ≈ 5.6 Å:
-ΔE = 5(6.626×10⁻³⁴)² / [8(9.109×10⁻³¹)(5.6×10⁻¹⁰)²] = 9.6×10⁻¹⁹ J = 6.0 eV
-λ = 1240 / 6.0 ≈ 207 nm     (observed 217 nm)</div><p>As the chain lengthens, L grows and N grows, but L² grows faster, so ΔE falls, and λ shifts to the red: ethylene 165 nm, butadiene 217, hexatriene 258, octatetraene 290, β-carotene (11 C=C) about 450 nm, so it absorbs blue and looks orange. The colour we see is the complement of the colour absorbed.</p><h4>Solvent and instrument</h4><p>Polar solvents stabilize the n-orbital, so n → π* shifts to shorter λ (blue), while π → π* usually moves slightly red. Instrument path: lamp (deuterium for UV, tungsten for visible) → monochromator → sample cuvette (quartz for UV) → detector. Always record a blank of the solvent first.</p></div></section><section class="sec wrap rev" id="ir"><header><span class="tag">S7 · Lecture</span><h2>Infrared spectroscopy</h2></header><div><h4>Hooke’s law: vibrational frequency of a bond</h4><ol class="steps"><li><b>Model.</b>Two atoms joined by a spring of force constant k (N/m). The restoring force is F = −kx.</li><li><b>Equation of motion.</b>For two masses, replace them by the reduced mass μ = m₁m₂/(m₁ + m₂). Newton’s law μ d²x/dt² = −kx has oscillating solutions with<div class="eq">ν = (1/2π)√(k/μ)      ν̃ = (1/2πc)√(k/μ)      ν̃(cm⁻¹) = 130.3 √(k(N/m) / μ(amu))</div></li><li><b>Meaning.</b>Stiffer bonds (large k) and lighter atoms (small μ) vibrate faster.</li></ol><div class="eq">HCl: k = 516 N/m, μ = (1×35)/36 = 0.972 amu → ν̃ = 130.3√(516/0.972) = 3002 cm⁻¹ (observed fundamental 2886)
-DCl: μ = 1.892 amu → 130.3√(516/1.892) = 2152 cm⁻¹ (isotope shift, ratio √(0.972/1.892) = 0.72)
-C–C 450, C=C 960, C≡C 1560 N/m with μ = 6 → 1128, 1648, 2101 cm⁻¹</div><p>Higher bond order means a higher frequency. Real bonds are slightly anharmonic: levels crowd together at high v and the bond can dissociate; this allows weak overtones (Δv = ±2) and makes the observed fundamental lower than the harmonic value.</p><h4>Which vibrations appear?</h4><p>Dipole must change. A non-linear molecule has 3N − 6 vibrational modes (H₂O: 3: symmetric stretch, asymmetric stretch, bend); a linear one has 3N − 5 (CO₂: 4). The symmetric stretch of CO₂ gives no dipole change and is IR-inactive, while its asymmetric stretch (2349 cm⁻¹) is strongly active, which is how CO₂ traps heat in the atmosphere.</p><h4>Group frequencies (cm⁻¹)</h4><div class="eq">O–H alcohol          3200–3600 broad       O–H acid         2500–3300 very broad
-N–H amine           3300–3500             C–H sp³          2850–3000
-C–H sp² / aromatic  3000–3100             C≡C or C≡N       2100–2260
-C=O ketone, aldehyde 1700–1730 strong     C=O ester        1735–1750
-C=C                 1620–1680             C–O              1050–1300
-Below 1500: fingerprint region, unique to each molecule</div><h4>How to read a spectrum</h4><ol class="steps"><li><b>Look at 3600–2500.</b>Broad band = O–H; two spikes = NH₂; 3000 vs 2900 separates sp² from sp³ C–H.</li><li><b>Check 2300–2000</b>for triple bonds.</li><li><b>Check 1800–1650</b>for a strong C=O. Position tells the type.</li><li><b>Use the fingerprint region</b>to confirm by matching with a reference.</li></ol><p>Examples: acetone shows one strong peak near 1715 cm⁻¹; ethanol shows a broad 3300 and a C–O near 1050; a carboxylic acid combines a very broad 2500–3300 with 1710. <b>Practical</b>: FTIR with a KBr pellet, a thin liquid film, or ATR (a crystal pressed against the sample, minimal preparation).</p></div></section><section class="sec wrap rev" id="tauc"><header><span class="tag">S8 · Tutorial</span><h2>Band gap from UV–visible spectra (Tauc plot)</h2></header><div><p>For semiconductors and nanoparticles (Unit 4), UV–Vis gives the band gap. Absorption begins when photon energy exceeds E_g, because an electron is promoted from VB to CB. The Tauc relation describes the absorption edge:</p><div class="eq">(α h ν)^(1/γ) = B (h ν − E_g)
-γ = 1/2 for direct allowed gaps (plot (αhν)²),  γ = 2 for indirect gaps (plot (αhν)^½)</div><ol class="steps"><li><b>Record the spectrum</b>of the sample (a thin film, or a dispersion with a solvent blank).</li><li><b>Convert wavelength to energy.</b><div class="eq">hν (eV) = 1240 / λ (nm)</div></li><li><b>Convert absorbance to absorption coefficient.</b><div class="eq">α = 2.303 A / t      (t = film thickness or cell path)</div>For a dispersion, A itself can be used for a qualitative edge.</li><li><b>Plot (αhν)² against hν.</b>The curve rises steeply above the edge and has a straight section.</li><li><b>Extrapolate the straight section to (αhν)² = 0.</b>The intercept on the energy axis is E_g.</li></ol><p>Example: ZnO nanoparticles with an absorption edge near 380 nm: E_g ≈ 1240/380 = 3.26 eV (bulk ZnO is about 3.3 eV, direct). Smaller particles show an edge at shorter wavelength, which shows the quantum-confinement blue shift of Unit 4.</p></div></section><section class="sec wrap rev" id="nmr1"><header><span class="tag">S11 · Lecture</span><h2>Nuclear magnetic resonance: introduction</h2></header><div><p>Many nuclei have spin, so they behave as tiny magnets. ¹H, ¹³C, ¹⁹F and ³¹P have spin I = ½ (two states, m = +½ and −½). ¹²C and ¹⁶O have I = 0 and are silent. Without a field the two states have equal energy; in a strong magnetic field B₀ they split:</p><div class="eq">ΔE = γħB₀ = hν      Larmor frequency ν = γB₀/2π
-¹H: γ = 2.675×10⁸ rad s⁻¹ T⁻¹.   At B₀ = 7.05 T: ν = (2.675×10⁸)(7.05)/2π = 3.0×10⁸ Hz = 300 MHz</div><p><b>Resonance</b>: a radio-frequency pulse with exactly this frequency flips nuclei from the lower (aligned) state to the upper. Magnets are labelled by their ¹H frequency (300, 400, 600 MHz). Population difference: ΔN/N ≈ hν/2kT = (6.626×10⁻³⁴)(3×10⁸)/(2 × 1.381×10⁻²³ × 298) ≈ 2.4×10⁻⁵, only about 24 per million, so NMR is a low-sensitivity technique and needs many scans or strong magnets.</p><h4>How a modern spectrometer works</h4><ol class="steps"><li><b>Place the sample in a strong superconducting magnet.</b>(Unit 4: a Nb–Ti solenoid, cooled by liquid helium.)</li><li><b>Send a short radio pulse</b>that excites all nuclei at once.</li><li><b>Record the decaying signal</b>from the nuclei as they relax (the free-induction decay, FID).</li><li><b>Fourier-transform the FID</b>into a spectrum of intensity against frequency.</li></ol><p>Samples are dissolved in deuterated solvents (CDCl₃, D₂O) so that the solvent gives no ¹H signal. Tetramethylsilane (TMS) is the reference.</p></div></section><section class="sec wrap rev" id="nmr2"><header><span class="tag">S12 · Lecture</span><h2>NMR explained: chemical shift, integration and splitting</h2></header><div><h4>1. Chemical shift: what kind of environment?</h4><p>Electrons around a nucleus circulate in the field and create a small opposing field, so the nucleus feels B_eff = B₀(1 − σ), where σ is the shielding. Nuclei with more electron density are more shielded and resonate at lower frequency. To make the scale independent of magnet strength, shifts are reported relative to TMS:</p><div class="eq">δ (ppm) = (ν_sample − ν_TMS) / ν_spectrometer × 10⁶      TMS: δ = 0</div><p>Example: a peak 1500 Hz from TMS on a 300 MHz instrument has δ = 1500/300 = 5.0 ppm (on a 600 MHz one it would be 3000 Hz but still 5.0 ppm). Electronegative neighbours remove electrons (deshielding) and increase δ.</p><div class="eq">¹H:  R–CH₃ 0.9   –CH₂– 1.3   C=C–CH₃ 1.7   CH₃–C=O 2.1   N–CH 2.3–3   O–CH 3.3–4.5
-     alkene C–H 4.6–6   aromatic 6.5–8   aldehyde 9–10   carboxylic acid 10–12</div><h4>2. Integration: how many hydrogens?</h4><p>The area under each signal is proportional to the number of hydrogens giving it. Ratios, such as 3 : 2 : 3, are read directly.</p><h4>3. Splitting (spin–spin coupling): what are the neighbours?</h4><p>A hydrogen feels the small magnetic fields of H atoms on adjacent carbons (three bonds away), which splits its signal into n + 1 lines when there are n equivalent neighbours. Intensities follow Pascal’s triangle. The spacing is the coupling constant J (Hz), the same for the two coupled partners.</p><div class="eq">0 neighbours: singlet (s)   1: doublet 1:1   2: triplet 1:2:1   3: quartet 1:3:3:1   4: quintet</div><p>Equivalent hydrogens do not split each other, and O–H protons usually appear as a broad singlet because they exchange rapidly.</p><h4>Examples</h4><div class="eq">Ethanol CH₃CH₂OH:  CH₃  δ 1.2  triplet, 3H  (two CH₂ neighbours)
-                    CH₂  δ 3.7  quartet, 2H  (three CH₃ neighbours)
-                    OH   δ ~2.6 broad singlet, 1H
-Ethyl acetate: CH₃C=O δ 2.0 s 3H;  OCH₂ δ 4.1 q 2H;  CH₃ δ 1.25 t 3H</div><h4>¹³C NMR</h4><p>Only 1.1 % of carbon is ¹³C, so the signals are weak, but the spectra are simple: with proton decoupling, every different carbon gives one line. The number of lines equals the number of distinct carbon environments (ethanol 2; benzene 1). Shifts: alkyl 10–50, C–O 50–90, alkene and aromatic 110–150, C=O 160–220 ppm.</p></div></section><section class="sec wrap rev" id="nmr3"><header><span class="tag">S13 · Tutorial</span><h2>Applications of NMR, with a worked problem</h2></header><div><h4>Solving a structure: C₄H₈O₂</h4><ol class="steps"><li><b>Degrees of unsaturation.</b>(2C + 2 − H)/2 = (10 − 8)/2 = 1, so there is one C=O or one ring.</li><li><b>Read the ¹H spectrum.</b>Signals: δ 1.25 (triplet, 3H), δ 2.0 (singlet, 3H), δ 4.1 (quartet, 2H). Total 8H matches the formula.</li><li><b>Assign.</b>A triplet 3H next to a quartet 2H is an ethyl group, CH₃–CH₂–. The quartet at 4.1 is far downfield, so the CH₂ is attached to oxygen: –O–CH₂CH₃. The 3H singlet at 2.0 has no neighbours and sits at the value for CH₃–C=O.</li><li><b>Assemble.</b>CH₃C(=O)–O–CH₂CH₃, ethyl acetate. Confirm with IR (strong C=O near 1740 cm⁻¹, no O–H).</li></ol><h4>Wider uses</h4><p><b>Structure determination</b> in organic and natural-product chemistry; <b>purity and quantification</b> (peak area is directly proportional to the number of nuclei); <b>reaction monitoring</b>; <b>pharmaceuticals</b> and drug screening; <b>protein and nucleic-acid structure</b> with multi-dimensional NMR; <b>metabolomics</b>. <b>MRI</b> is NMR of water protons: magnetic field gradients label position, and relaxation times differ among tissues, giving images without ionizing radiation.</p><h4>How the three techniques complement each other</h4><div class="eq">UV–Vis: conjugation and concentration       IR: functional groups
-NMR: complete carbon–hydrogen skeleton    (together they identify an unknown)</div></div></section><section class="sec wrap rev" id="hooke"><header><span class="tag">S4–S5 · Practice</span><h2>Practical: Hooke’s-law IR spectra simulation</h2></header><div><p>Aim: predict the IR frequency of diatomic bonds from k and μ, and draw a simulated spectrum.</p><ol class="steps"><li><b>Collect data.</b><div class="eq">k (N/m):  HF 966   HCl 516   HBr 412   CO 1857   C–H ~500</div></li><li><b>Compute μ in amu,</b>then ν̃ = 130.3 √(k/μ). Examples: HF (μ = 0.957) gives 4140; CO (μ = 6.857) gives 2145 cm⁻¹ (observed 2143).</li><li><b>Isotope effect.</b>Replace H with D: μ almost doubles, so ν̃ falls by about 1/√2 (HCl 3002 → DCl 2152).</li><li><b>Plot.</b>Draw each absorption as a Lorentzian peak:<div class="eq">import numpy as np, matplotlib.pyplot as plt
-x = np.linspace(500, 4500, 4000)
-peaks = [130.3*np.sqrt(k/mu) for k, mu in [(966,.957),(516,.972),(1857,6.857)]]
-y = sum(1/(1+((x-p)/15)**2) for p in peaks)
-plt.plot(x, y); plt.gca().invert_xaxis()   # IR spectra are plotted high→low</div></li><li><b>Compare.</b>Harmonic values overestimate real frequencies by a few percent because of anharmonicity.</li></ol></div></section><section class="sec wrap rev" id="excite"><header><span class="tag">S9–S10 · Practice</span><h2>Practical: excitation energy of an organic molecule</h2></header><div><p>Aim: compute the first electronic excitation energy of a dye or conjugated molecule and compare with its colour.</p><ol class="steps"><li><b>Build and optimize.</b>Draw the molecule (Avogadro, RDKit) and optimize the geometry with a quantum method (for example B3LYP/def2-SVP in ORCA or Psi4).</li><li><b>Run a TD-DFT calculation</b>for the lowest 5–10 excited states.</li><li><b>Read the output.</b>For each state: excitation energy E (eV), oscillator strength f (intensity; ignore f ≈ 0 states), and which orbitals are involved (usually HOMO → LUMO).</li><li><b>Convert.</b><div class="eq">λ (nm) = 1240 / E (eV)</div></li><li><b>Compare with experiment</b>and with the colour seen: a molecule absorbing 450 nm (blue) appears yellow-orange.</li><li><b>Study a trend.</b>Do ethylene → butadiene → hexatriene → octatetraene and watch λ increase (165, 217, 258, 290 nm), as the box model predicts.</li></ol><p>Note: the HOMO–LUMO gap is only a rough guide; true excitation energies also include the attraction between the excited electron and the hole it leaves, so they differ from orbital-energy gaps. Calculated λ often differs from experiment by 10–30 nm.</p></div></section><section class="sec wrap rev" id="viva"><header><span class="tag">S14–S15 · Practice</span><h2>Viva: questions and answers</h2></header><div><ol class="steps"><li><b>Why must photon energy equal the energy gap?</b>Energy levels are quantized, so only ΔE = hν is absorbed.</li><li><b>Which transition does IR cause, and which UV–Vis?</b>IR: vibrational (v = 0 → 1). UV–Vis: electronic (HOMO → LUMO).</li><li><b>Why is N₂ IR-inactive?</b>Its stretching vibration does not change the dipole moment (zero before and after).</li><li><b>What does the Born–Oppenheimer approximation assume?</b>Nuclei are far heavier and slower, so electronic and nuclear motion can be separated.</li><li><b>State the Beer–Lambert law.</b>A = εcl: absorbance is proportional to concentration and path length.</li><li><b>Why do longer conjugated systems absorb at longer wavelength?</b>The HOMO–LUMO gap shrinks (box length grows).</li><li><b>In Hooke’s law, what happens to ν̃ when the bond is stiffer, or atoms heavier?</b>Stiffer: increases. Heavier: decreases (μ in the denominator).</li><li><b>Why use TMS in NMR?</b>Single sharp signal at δ 0, inert, volatile, and its protons are highly shielded.</li><li><b>What is the n + 1 rule?</b>A signal coupled to n equivalent neighbouring H splits into n + 1 lines.</li><li><b>Why is NMR less sensitive than UV–Vis?</b>The energy gap is tiny, so the population difference between spin states is only ~ 10⁻⁵.</li><li><b>How do you find a band gap from UV–Vis?</b>Tauc plot: (αhν)² against hν; extrapolate the straight part to the energy axis.</li><li><b>How does an ethyl group appear in ¹H NMR?</b>A triplet (3H) and a quartet (2H).</li></ol></div></section><nav class="nav wrap" aria-label="Next unit"><a href="materials.html">← Materials Chemistry</a><a href="quantum.html">Quantum Chemistry →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spectroscopic Analysis — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-spectro"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html">Periodic Properties & Cheminformatics</a><a href="thermo.html">Thermodynamics & Electrochemistry</a><a href="materials.html">Materials Chemistry</a><a href="spectro.html" class=on>Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 5 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Spectroscopic <em>Analysis</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><svg viewBox="0 0 400 320" role="img" aria-label="A prism splitting white light into a spectrum"><line x1="0" y1="232" x2="96" y2="200" style="stroke:#fff;stroke-width:4;stroke-linecap:round"/><polygon points="150,100 260,260 60,260" style="fill:#ffffff12;stroke:#ffffff88;stroke-width:2"/><line x1="211" y1="190" x2="400" y2="100" style="stroke:#ff4d4d;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="132" style="stroke:#ff9f43;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="164" style="stroke:#ffe14d;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="196" style="stroke:#4cd964;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="228" style="stroke:#33c8ff;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="260" style="stroke:#5b6bff;stroke-width:4;stroke-linecap:round"/><line x1="211" y1="190" x2="400" y2="292" style="stroke:#b06bff;stroke-width:4;stroke-linecap:round"/></svg></div></section><nav class="sub wrap" hidden><a href="#emr">Electromagnetic radiation</a><a href="#trans">Vibrational and electronic transitions</a><a href="#bo">The Born&ndash;Oppenheimer approximation</a><a href="#uv">UV&ndash;visible spectroscopy</a><a href="#ir">Infrared spectroscopy</a><a href="#tauc">Band gap from UV&ndash;visible spectra</a><a href="#nmr1">NMR: introduction</a><a href="#nmr2">NMR: shift, integration, splitting</a><a href="#nmr3">Applications of NMR</a><a href="#hooke">Hooke's-law IR simulation</a><a href="#excite">Excitation energy of a molecule</a><a href="#viva">Viva: questions and answers</a></nav><section class="sec wrap rev" id="emr"><header><span class="tag">S1 &middot; Lecture</span><h2>Electro&shy;magnetic radiation</h2></header><div>
+<p>Spectroscopy is the study of matter through the light it absorbs, emits or scatters. Every technique in this
+unit rests on one idea: molecules have discrete energy levels, and a photon is absorbed only when its energy
+matches the gap between two of them. The spectrum is therefore a map of the energy levels, and reading it is
+the skill this unit teaches.</p>
+
+<h4>Light as a wave and as a particle</h4>
+
+<p>Electromagnetic radiation is a travelling oscillation of electric and magnetic fields. Its speed in vacuum
+is fixed, so wavelength and frequency are locked together:</p>
+
+<div class="eq">c = lambda x nu
+c = 2.998 x 10^8 m/s
+E = h nu = h c / lambda</div>
+
+<p>The second relation is the bridge between the wave picture and the photon picture. A short wavelength means
+a high frequency and a high photon energy, which is why ultraviolet light can break bonds that infrared light
+only bends. Wavenumber is the third common unit, used almost universally in infrared work because it is
+proportional to energy and convenient in size:</p>
+
+<div class="eq">wavenumber = 1 / lambda   (cm^-1)
+E = h c x wavenumber
+1 eV = 96.5 kJ/mol</div>
+
+<h4>The spectrum and what each region does</h4>
+
+<figure class="fig"><svg viewBox="0 0 640 270" role="img" aria-label="Electromagnetic spectrum from gamma rays to radio waves with transition types marked" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vis" x1="0" x2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="0.25" stop-color="#3d6bff"/><stop offset="0.5" stop-color="#35d07a"/><stop offset="0.75" stop-color="#ffd23d"/><stop offset="1" stop-color="#ff4d4d"/></linearGradient></defs><rect x="18" y="112" width="56" height="42" style="fill:var(--a)" fill-opacity="0.16"/><line x1="18.0" y1="112.0" x2="18.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="46.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">gamma</text><rect x="74" y="112" width="64" height="42" style="fill:var(--a)" fill-opacity="0.22"/><line x1="74.0" y1="112.0" x2="74.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="106.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">X-ray</text><rect x="138" y="112" width="112" height="42" style="fill:var(--a)" fill-opacity="0.34"/><line x1="138.0" y1="112.0" x2="138.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="194.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">UV</text><rect x="250" y="112" width="80" height="42" fill="url(#vis)"/><line x1="250.0" y1="112.0" x2="250.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="290.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">visible</text><rect x="330" y="112" width="156" height="42" style="fill:var(--a)" fill-opacity="0.28"/><line x1="330.0" y1="112.0" x2="330.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="408.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">IR</text><rect x="486" y="112" width="80" height="42" style="fill:var(--a)" fill-opacity="0.2"/><line x1="486.0" y1="112.0" x2="486.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="526.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">microwave</text><rect x="566" y="112" width="56" height="42" style="fill:var(--a)" fill-opacity="0.12"/><line x1="566.0" y1="112.0" x2="566.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><text x="594.0" y="172.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">radio</text><line x1="622.0" y1="112.0" x2="622.0" y2="154.0" style="stroke:var(--line)" stroke-width="1.1"/><line x1="560.0" y1="82.0" x2="128.0" y2="82.0" style="stroke:var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M128 82 l10 -4 l0 8 z" style="fill:var(--muted)"/><text x="322.0" y="66.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">energy increases this way</text><line x1="138.0" y1="212.0" x2="330.0" y2="212.0" style="stroke:var(--a)" stroke-width="1.4"/><line x1="138.0" y1="212.0" x2="138.0" y2="206.0" style="stroke:var(--a)" stroke-width="1.4"/><line x1="330.0" y1="212.0" x2="330.0" y2="206.0" style="stroke:var(--a)" stroke-width="1.4"/><text x="234.0" y="228.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">electronic</text><text x="234.0" y="243.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">UV and visible</text><line x1="330.0" y1="212.0" x2="486.0" y2="212.0" style="stroke:var(--a)" stroke-width="1.4"/><line x1="330.0" y1="212.0" x2="330.0" y2="206.0" style="stroke:var(--a)" stroke-width="1.4"/><line x1="486.0" y1="212.0" x2="486.0" y2="206.0" style="stroke:var(--a)" stroke-width="1.4"/><text x="408.0" y="228.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">vibrational</text><text x="408.0" y="243.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">infrared</text><line x1="486.0" y1="212.0" x2="566.0" y2="212.0" style="stroke:var(--a)" stroke-width="1.4"/><line x1="486.0" y1="212.0" x2="486.0" y2="206.0" style="stroke:var(--a)" stroke-width="1.4"/><line x1="566.0" y1="212.0" x2="566.0" y2="206.0" style="stroke:var(--a)" stroke-width="1.4"/><text x="526.0" y="228.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">rotational</text><text x="526.0" y="243.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">microwave</text><text x="320.0" y="196.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">wavelength increases to the right</text></svg><figcaption><b>The electromagnetic spectrum and the transitions it drives.</b> Energy rises to the left, because E = hc/&lambda;. Each region matches a different kind of molecular motion: the microwave region flips rotations, the infrared stretches bonds, and the ultraviolet and visible region moves electrons between orbitals. The visible strip is the narrow window between about 400 and 700&nbsp;nm, which is why colour is such a small part of the whole spectrum.</figcaption></figure>
+
+<p>The figure is worth learning as a single table. The radio and microwave regions have photon energies far
+below the thermal energy at room temperature, so they flip nuclear spins and rotate whole molecules. The
+infrared region matches the energy of a bond vibration. The visible and ultraviolet region matches the energy
+gaps between electronic orbitals, which is why those photons can promote an electron and change the colour of
+a substance.</p>
+
+<div class="tw"><table><caption>Regions of the spectrum and the transitions they excite</caption><thead><tr><th>Region</th><th>Wavelength</th><th>Energy / kJ mol<sup>&minus;1</sup></th><th>Transition</th></tr></thead><tbody><tr><td>radio</td><td>&gt; 1 m</td><td>&lt; 10<sup>&minus;4</sup></td><td>nuclear spin flip (NMR)</td></tr><tr><td>microwave</td><td>1 mm&ndash;1 m</td><td>0.1&ndash;0.001</td><td>molecular rotation</td></tr><tr><td>infrared</td><td>700 nm&ndash;1 mm</td><td>1&ndash;170</td><td>bond vibration</td></tr><tr><td>visible</td><td>400&ndash;700 nm</td><td>170&ndash;300</td><td>valence electron</td></tr><tr><td>ultraviolet</td><td>10&ndash;400 nm</td><td>300&ndash;10<sup>4</sup></td><td>valence electron</td></tr><tr><td>X-ray</td><td>0.01&ndash;10 nm</td><td>10<sup>4</sup>&ndash;10<sup>7</sup></td><td>core electron</td></tr></tbody></table></div>
+<h4>Worked: photon energy</h4>
+
+<p>A photon of 500&nbsp;nm, in the middle of the visible, has an energy of</p>
+
+<div class="eq">E = hc/lambda
+  = (6.626e-34 x 3.0e8) / 500e-9
+  = 3.98e-19 J = 2.49 eV
+per mole: 2.49 x 96.5 = 240 kJ/mol</div>
+
+<p>That number is the scale of a chemical bond. A C&ndash;C single bond has a bond enthalpy of about
+350&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>, so a visible photon carries roughly two thirds of the energy needed to
+break it. Ultraviolet photons carry more, which is why sunlight damages DNA and why ozone absorbs the
+short-wavelength part of the solar spectrum.</p>
+
+<h4>Absorption, emission and scattering</h4>
+
+<p>Three processes produce a spectrum. In <b>absorption</b> the sample removes photons and the instrument
+records the missing intensity against wavelength. In <b>emission</b> the sample is excited and the light it
+gives out is recorded. In <b>scattering</b> the light changes direction or wavelength, as in Raman
+spectroscopy. Absorption is the simplest and by far the commonest in a teaching laboratory, because it needs
+only a lamp, a sample and a detector.</p>
+
+<div class="check"><b>Check yourself.</b> Which has the higher photon energy, a 3&nbsp;&micro;m infrared photon
+or a 300&nbsp;nm ultraviolet photon? <b>Answer:</b> the ultraviolet one, by a factor of ten, because energy is
+inversely proportional to wavelength.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the relationship between photon energy, frequency and wavelength.</p></div><div class="tier"><b>5 marks</b><p>Calculate the energy of a 250&nbsp;nm photon in kJ&nbsp;mol<sup>&minus;1</sup> and say which kind of transition it could excite.</p></div><div class="tier"><b>10 marks</b><p>Explain why different regions of the electromagnetic spectrum probe different molecular motions, using photon energy as the unifying idea.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write E = h&nu; = hc/&lambda; and give the value of hc in a convenient unit.</li><li>Convert the wavelength to metres before substituting, then convert joules per photon to kJ per mole.</li><li>For 250&nbsp;nm, E = 4.8&nbsp;eV and about 460&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>, enough for an electronic transition and for breaking a weak bond.</li><li>Link each region to the energy gap it matches: spin flip, rotation, vibration, electronic.</li><li>Finish with the selection idea: absorption occurs only when the photon energy equals a gap.</li></ol><p class="plan-note">Do not mix nanometres with metres. A factor of 10<sup>9</sup> is the commonest arithmetic error in this calculation; write the conversion as a separate line.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate the wavenumber of 10&nbsp;&micro;m radiation in cm<sup>&minus;1</sup>. <em>3 marks</em></li><li>Why is wavenumber used instead of wavelength in infrared spectroscopy? <em>4 marks</em></li><li>Which region would you use to study bond vibrations, and why? <em>3 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="trans"><header><span class="tag">S2 &middot; Lecture</span><h2>Vibrational and electronic trans&shy;itions</h2></header><div>
+<p>A molecule can store energy in three separate ways: its electrons can occupy higher orbitals, its bonds can
+stretch and bend, and the whole molecule can rotate. Each kind of motion has its own set of allowed energies,
+and each set is probed by a different region of the spectrum. The key word is <b>allowed</b>: the energies are
+quantised, so a molecule absorbs only photons whose energy exactly matches a gap.</p>
+
+<h4>Quantisation</h4>
+
+<p>Confine a particle and its energy becomes discrete. For a diatomic molecule the rotational and vibrational
+energies are approximately</p>
+
+<div class="eq">rotation:  E = h^2 J(J+1) / (8 pi^2 I)
+vibration: E = (v + 1/2) h nu
+nu = (1/2pi) sqrt(k / mu)</div>
+
+<p>The vibrational frequency depends on the force constant k of the bond and the reduced mass &mu; of the two
+atoms. A stiff bond vibrates fast, a heavy pair vibrates slowly, and both facts are used in the practical
+later in this unit. The rotational energy depends on the moment of inertia, so microwave spectroscopy measures
+bond lengths directly.</p>
+
+<h4>Selection rules</h4>
+
+<p>A transition is allowed only if it changes the appropriate quantum number by one and if the interaction
+with light is non-zero. For the simplest cases:</p>
+
+<div class="eq">vibration: delta v = +/-1 (harmonic)
+rotation:  delta J = +/-1
+IR active: dipole moment must change</div>
+
+<p>The last rule explains why nitrogen and oxygen are invisible in the infrared: they are homonuclear, so
+stretching them does not change the dipole moment. Carbon dioxide is visible, but only in the asymmetric
+stretch and the bend, because the symmetric stretch leaves the dipole unchanged. That asymmetry is the whole
+reason the greenhouse effect works.</p>
+
+<h4>Absorption against emission</h4>
+
+<p>An absorption spectrum is measured by passing light through the sample and recording what is missing. An
+emission spectrum is measured after exciting the sample and recording the light it gives out. The two are
+related but not identical: emission usually occurs from the lowest excited state and at longer wavelength than
+absorption, because some energy is lost to vibrations first. That shift is the Stokes shift, and it is why
+fluorescent materials glow in a colour different from the one that excites them.</p>
+
+<h4>The Beer&ndash;Lambert law</h4>
+
+<p>The intensity of absorbed light follows a simple exponential law, and its logarithmic form is the working
+equation of quantitative spectroscopy:</p>
+
+<div class="eq">A = -log10(I / I0) = epsilon c l
+A = absorbance (dimensionless)
+epsilon = molar absorptivity, c = mol/dm3</div>
+
+<p>The absorbance is linear in concentration, which is what makes a colorimetric assay possible: measure the
+absorbance of a series of standards, plot a calibration line, and read the unknown from the line. The law
+fails at high concentration, where molecules interact, and when the sample scatters, so a calibration is only
+valid over the range where it is straight.</p>
+
+<div class="tw"><table><caption>The three kinds of molecular spectroscopy</caption><thead><tr><th>Technique</th><th>Region</th><th>What changes</th><th>Information</th></tr></thead><tbody><tr><td>UV&ndash;visible</td><td>200&ndash;800 nm</td><td>electronic state</td><td>chromophores, conjugation, gap</td></tr><tr><td>infrared</td><td>4000&ndash;400 cm<sup>&minus;1</sup></td><td>bond vibration</td><td>functional groups, bonding</td></tr><tr><td>microwave</td><td>cm waves</td><td>rotation</td><td>bond lengths, moments</td></tr><tr><td>NMR</td><td>radio</td><td>nuclear spin</td><td>connectivity, environment</td></tr><tr><td>Raman</td><td>visible laser</td><td>polarisability</td><td>symmetric bonds, solids</td></tr></tbody></table></div>
+<h4>Why bands are broad</h4>
+
+<p>Each electronic transition is accompanied by many vibrational and rotational changes, so a single electronic
+jump appears as a band of closely spaced lines rather than a sharp line. In solution the solvent also shifts
+each molecule's levels slightly, which smears the band further. The width is not a defect: it is information
+about the vibrational structure, and in a cold solid it resolves into the vibronic progression predicted by the
+Franck&ndash;Condon principle.</p>
+
+<div class="check"><b>Check yourself.</b> Why is CO<sub>2</sub> infrared active while N<sub>2</sub> is not?
+<b>Answer:</b> the asymmetric stretch and the bend of CO<sub>2</sub> change its dipole moment; N<sub>2</sub> is
+symmetric, so no vibration changes the dipole.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the selection rule for an infrared-active vibration.</p></div><div class="tier"><b>5 marks</b><p>Explain why N<sub>2</sub> and O<sub>2</sub> do not absorb infrared radiation while CO<sub>2</sub> does.</p></div><div class="tier"><b>10 marks</b><p>Explain the difference between absorption and emission spectra, and account for the Stokes shift in terms of vibrational relaxation.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For the selection rule, say the vibration must change the dipole moment, and for the harmonic case &Delta;v = &plusmn;1.</li><li>For the diatomic gases, say a homonuclear bond has no dipole and stretching it keeps the dipole at zero.</li><li>For CO<sub>2</sub>, name the asymmetric stretch and the bend as the modes that change the dipole.</li><li>For absorption versus emission, say absorption starts from the ground state and emission from the lowest excited state.</li><li>Explain the Stokes shift as energy lost to vibrational relaxation before emission.</li></ol><p class="plan-note">A molecule can absorb without being 'IR active' in the sense of a strong band; the rule is about the change in dipole, not the size of the dipole. Water has a large dipole and strong bands; CO<sub>2</sub> has no net dipole but still absorbs.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Explain why the vibrational frequency rises when the bond becomes stiffer. <em>4 marks</em></li><li>Calculate the absorbance if 90% of the light is transmitted. <em>3 marks</em></li><li>Why does a concentrated solution deviate from Beer&ndash;Lambert? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="bo"><header><span class="tag">S3 &middot; Tutorial</span><h2>The Born&ndash;Oppenheimer approx&shy;imation</h2></header><div>
+<p>The Born&ndash;Oppenheimer approximation is the reason chemists can draw a potential-energy curve with
+vibrational levels on it and treat the electrons and nuclei separately. It is not exact, but it is so good that
+almost every model in spectroscopy depends on it.</p>
+
+<h4>The separation</h4>
+
+<p>A proton is about 1836 times heavier than an electron. When the nuclei move a little, the electrons adjust
+almost instantly, so to a good approximation the electrons see the nuclei as fixed and the nuclei move in the
+potential created by the electrons. That lets the wavefunction be written as a product:</p>
+
+<div class="eq">psi = psi_electron x psi_nuclei
+electrons follow nuclei instantly
+m_nucleus / m_electron ~ 1836</div>
+
+<p>The approximation fails where two electronic states come close in energy, because then the electrons cannot
+adjust fast enough and the states mix. Those crossings and avoided crossings are exactly where photochemistry
+becomes interesting: they provide the non-radiative route by which an excited molecule can return to the ground
+state without emitting a photon.</p>
+
+<h4>The potential-energy surface</h4>
+
+<figure class="fig"><svg viewBox="0 0 640 390" role="img" aria-label="Two potential energy curves with vibrational levels and a vertical electronic transition" xmlns="http://www.w3.org/2000/svg"><line x1="52.0" y1="338.0" x2="588.0" y2="338.0" style="stroke:var(--paper)" stroke-width="1.7"/><path d="M52.0 -1096.3L55.3 -979.1L58.7 -870.8L62.1 -770.7L65.4 -678.2L68.8 -592.7L72.1 -513.9L75.4 -441.1L78.8 -374.0L82.2 -312.1L85.5 -255.1L88.8 -202.6L92.2 -154.3L95.6 -109.9L98.9 -69.1L102.2 -31.7L105.6 2.7L109.0 34.2L112.3 63.1L115.6 89.5L119.0 113.6L122.4 135.7L125.7 155.8L129.1 174.1L132.4 190.7L135.8 205.8L139.1 219.5L142.4 231.9L145.8 243.1L149.1 253.2L152.5 262.2L155.9 270.3L159.2 277.6L162.6 284.0L165.9 289.7L169.2 294.8L172.6 299.2L175.9 303.0L179.3 306.4L182.6 309.2L186.0 311.7L189.4 313.7L192.7 315.4L196.1 316.7L199.4 317.8L202.8 318.5L206.1 319.0L209.4 319.3L212.8 319.4L216.1 319.3L219.5 319.1L222.9 318.7L226.2 318.2L229.6 317.5L232.9 316.8L236.2 315.9L239.6 315.0L242.9 314.0L246.3 313.0L249.6 311.8L253.0 310.7L256.4 309.5L259.7 308.3L263.1 307.0L266.4 305.8L269.8 304.5L273.1 303.2L276.4 301.9L279.8 300.6L283.1 299.3L286.5 298.0L289.9 296.7L293.2 295.4L296.5 294.2L299.9 292.9L303.2 291.7L306.6 290.4L310.0 289.2L313.3 288.0L316.6 286.9L320.0 285.7L323.4 284.6L326.7 283.5L330.0 282.4L333.4 281.3L336.8 280.3L340.1 279.2L343.5 278.2L346.8 277.3L350.1 276.3L353.5 275.4L356.9 274.5L360.2 273.6L363.5 272.7L366.9 271.9L370.2 271.1L373.6 270.3L377.0 269.5L380.3 268.7L383.6 268.0L387.0 267.3L390.4 266.6L393.7 265.9L397.0 265.2L400.4 264.6L403.8 264.0L407.1 263.4L410.5 262.8L413.8 262.2L417.1 261.7L420.5 261.1L423.9 260.6L427.2 260.1L430.5 259.6L433.9 259.2L437.2 258.7L440.6 258.3L444.0 257.8L447.3 257.4L450.6 257.0L454.0 256.6L457.4 256.2L460.7 255.9L464.0 255.5L467.4 255.2L470.8 254.8L474.1 254.5L477.5 254.2L480.8 253.9L484.1 253.6L487.5 253.3L490.9 253.1L494.2 252.8L497.5 252.5L500.9 252.3L504.2 252.0L507.6 251.8L511.0 251.6L514.3 251.4L517.6 251.2L521.0 251.0L524.4 250.8L527.7 250.6L531.0 250.4L534.4 250.2L537.8 250.0L541.1 249.9L544.5 249.7L547.8 249.6L551.1 249.4L554.5 249.3L557.9 249.1L561.2 249.0L564.5 248.9L567.9 248.7L571.2 248.6L574.6 248.5L578.0 248.4L581.3 248.3L584.6 248.2L588.0 248.1" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52.0 -4722.8L55.3 -4400.6L58.7 -4098.5L62.1 -3815.5L65.4 -3550.2L68.8 -3301.7L72.1 -3068.8L75.4 -2850.7L78.8 -2646.5L82.2 -2455.2L85.5 -2276.1L88.8 -2108.5L92.2 -1951.6L95.6 -1804.8L98.9 -1667.4L102.2 -1538.9L105.6 -1418.7L109.0 -1306.4L112.3 -1201.3L115.6 -1103.2L119.0 -1011.4L122.4 -925.7L125.7 -845.7L129.1 -771.0L132.4 -701.2L135.8 -636.2L139.1 -575.5L142.4 -518.8L145.8 -466.1L149.1 -416.9L152.5 -371.1L155.9 -328.5L159.2 -288.8L162.6 -251.9L165.9 -217.5L169.2 -185.6L172.6 -156.0L175.9 -128.5L179.3 -102.9L182.6 -79.3L186.0 -57.3L189.4 -37.0L192.7 -18.2L196.1 -0.8L199.4 15.2L202.8 30.1L206.1 43.7L209.4 56.3L212.8 67.9L216.1 78.5L219.5 88.3L222.9 97.2L226.2 105.4L229.6 112.9L232.9 119.7L236.2 125.9L239.6 131.6L242.9 136.7L246.3 141.3L249.6 145.4L253.0 149.2L256.4 152.5L259.7 155.5L263.1 158.1L266.4 160.4L269.8 162.4L273.1 164.2L276.4 165.7L279.8 167.0L283.1 168.0L286.5 168.9L289.9 169.6L293.2 170.1L296.5 170.5L299.9 170.7L303.2 170.8L306.6 170.8L310.0 170.7L313.3 170.5L316.6 170.2L320.0 169.8L323.4 169.4L326.7 168.9L330.0 168.3L333.4 167.7L336.8 167.0L340.1 166.3L343.5 165.6L346.8 164.8L350.1 164.0L353.5 163.2L356.9 162.3L360.2 161.4L363.5 160.6L366.9 159.7L370.2 158.8L373.6 157.9L377.0 157.0L380.3 156.1L383.6 155.1L387.0 154.2L390.4 153.3L393.7 152.4L397.0 151.5L400.4 150.6L403.8 149.8L407.1 148.9L410.5 148.0L413.8 147.2L417.1 146.3L420.5 145.5L423.9 144.7L427.2 143.9L430.5 143.1L433.9 142.3L437.2 141.5L440.6 140.8L444.0 140.0L447.3 139.3L450.6 138.6L454.0 137.9L457.4 137.2L460.7 136.5L464.0 135.9L467.4 135.2L470.8 134.6L474.1 134.0L477.5 133.4L480.8 132.8L484.1 132.2L487.5 131.7L490.9 131.1L494.2 130.6L497.5 130.1L500.9 129.6L504.2 129.1L507.6 128.6L511.0 128.1L514.3 127.6L517.6 127.2L521.0 126.7L524.4 126.3L527.7 125.9L531.0 125.5L534.4 125.1L537.8 124.7L541.1 124.3L544.5 124.0L547.8 123.6L551.1 123.3L554.5 122.9L557.9 122.6L561.2 122.3L564.5 122.0L567.9 121.7L571.2 121.4L574.6 121.1L578.0 120.8L581.3 120.5L584.6 120.3L588.0 120.0" fill="none" fill-opacity="1.0" style="stroke:var(--muted)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><line x1="185.4" y1="311.3" x2="251.4" y2="311.3" style="stroke:var(--a)" stroke-width="1.6"/><line x1="169.4" y1="294.9" x2="294.6" y2="294.9" style="stroke:var(--a)" stroke-width="1.6"/><line x1="159.7" y1="278.6" x2="342.3" y2="278.6" style="stroke:var(--a)" stroke-width="1.6"/><line x1="152.5" y1="262.2" x2="413.8" y2="262.2" style="stroke:var(--a)" stroke-width="1.6"/><line x1="271.6" y1="163.4" x2="352.4" y2="163.4" style="stroke:var(--muted)" stroke-width="1.6"/><line x1="252.4" y1="148.6" x2="408.4" y2="148.6" style="stroke:var(--muted)" stroke-width="1.6"/><line x1="241.0" y1="133.7" x2="475.7" y2="133.7" style="stroke:var(--muted)" stroke-width="1.6"/><line x1="212.8" y1="311.3" x2="212.8" y2="111.4" style="stroke:var(--a)" stroke-width="2.2"/><path d="M212.8 111.4 l-9 -3.4 l0 6.8 z" style="fill:var(--a)" transform="rotate(-90.0 212.8 111.4)"/><text x="220.5" y="211.7" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">h nu</text><text x="350.6" y="326.9" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">ground state</text><text x="350.6" y="84.7" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">excited state</text><text x="223.5" y="132.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">vertical transition</text><text x="18.0" y="193.1" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 18.0 193.1)">energy</text><text x="320.0" y="364.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">internuclear distance</text></svg><figcaption><b>Born&ndash;Oppenheimer potential-energy curves.</b> The electrons respond instantly to the nuclei, so for each electronic state there is a potential well for the nuclei, and the nuclei then vibrate in the levels drawn inside that well. The lower curve is the ground state and the upper is an excited state. An electronic transition is drawn vertical because the nuclei do not move during the few femtoseconds the photon takes; that is the Franck&ndash;Condon principle, and it is why an electronic band is broad.</figcaption></figure>
+
+<p>For each electronic state there is a potential-energy curve for the nuclei, and the nuclei then vibrate in
+the levels inside that curve. The figure shows a ground state and an excited state with their vibrational
+ladders. The equilibrium bond length is longer in the excited state, which is typical: promoting an electron
+from a bonding to an antibonding orbital weakens the bond and lengthens it.</p>
+
+<h4>Vertical trans&shy;itions and the Franck&ndash;Condon principle</h4>
+
+<p>An electronic transition takes about 10<sup>&minus;15</sup>&nbsp;s, while a vibration takes about
+10<sup>&minus;13</sup>&nbsp;s. The nuclei are therefore effectively frozen during the jump, so the transition
+is drawn as a vertical line on the diagram. The intensity of each vibronic line depends on how well the
+vibrational wavefunctions of the two states overlap; that overlap is the Franck&ndash;Condon factor.</p>
+
+<div class="eq">transition is vertical (nuclei fixed)
+intensity ~ overlap of vibrational
+wavefunctions (Franck-Condon factor)</div>
+
+<p>Because the excited state has a different bond length, the most intense transition is usually not the one
+from the bottom of the ground well to the bottom of the excited well. It is the one whose upper vibrational
+level has the best overlap, which is why an electronic band has a vibrational progression rather than a single
+line. The envelope of that progression is the shape of the absorption band.</p>
+
+<h4>Conse&shy;quences for spectra</h4>
+
+<p>Three practical results follow. First, electronic spectra are broad, because many vibrational levels are
+populated and many are accessible. Second, the band shape carries information about the change in geometry on
+excitation: a long progression means a large change in bond length. Third, in a solid at low temperature the
+progression sharpens into discrete lines, which is how the vibrational frequencies of an excited state are
+measured.</p>
+
+<div class="check"><b>Check yourself.</b> Why is an electronic transition drawn vertically on a
+potential-energy diagram? <b>Answer:</b> because the nuclei are much heavier than the electron and do not have
+time to move during the transition.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the Born&ndash;Oppenheimer approximation in one sentence.</p></div><div class="tier"><b>5 marks</b><p>Explain why an electronic absorption band has a vibrational progression rather than a single sharp line.</p></div><div class="tier"><b>10 marks</b><p>Use a potential-energy diagram to explain the Franck&ndash;Condon principle, and predict how the band shape changes if the excited state has a much longer bond length.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Say that the electrons adjust instantly to the nuclear positions because the nuclei are far heavier.</li><li>For the progression, say each electronic transition is accompanied by a change in vibrational level.</li><li>Draw the two curves with the excited one displaced to longer bond length.</li><li>State that the transition is vertical because the nuclei do not move during the electronic jump.</li><li>For a much longer excited bond, predict a longer and more intense progression, because the vertical transition lands on a high vibrational level.</li></ol><p class="plan-note">The Franck&ndash;Condon principle is about nuclear positions, not about energy conservation. Energy is conserved by the photon; the point is that the nuclei stay put during the jump.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is the excited-state bond usually longer than the ground-state bond? <em>4 marks</em></li><li>What is an avoided crossing and why does it matter? <em>5 marks</em></li><li>Why do electronic spectra broaden in solution? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="uv"><header><span class="tag">S6 &middot; Lecture</span><h2>UV&ndash;visible spectro&shy;scopy</h2></header><div>
+<p>Ultraviolet and visible spectroscopy measures the absorption of light by electrons moving between molecular
+orbitals. It is the simplest electronic technique, needs only a lamp and a detector, and is the basis of
+quantitative assays from DNA concentration to water quality. Its weakness is that the bands are broad, so it
+identifies classes of compound rather than individual molecules.</p>
+
+<h4>The trans&shy;itions</h4>
+
+<p>Four kinds of electronic transition are common in organic molecules, and they differ enormously in
+intensity.</p>
+
+<div class="tw"><table><caption>Electronic transitions in organic molecules</caption><thead><tr><th>Transition</th><th>Typical &lambda;</th><th>Molar absorptivity</th><th>Example</th></tr></thead><tbody><tr><td>&sigma;&rarr;&sigma;*</td><td>&lt; 150 nm</td><td>high</td><td>alkanes, vacuum UV</td></tr><tr><td>n&rarr;&sigma;*</td><td>150&ndash;250 nm</td><td>10<sup>2</sup>&ndash;10<sup>3</sup></td><td>alcohols, amines</td></tr><tr><td>&pi;&rarr;&pi;*</td><td>200&ndash;700 nm</td><td>10<sup>3</sup>&ndash;10<sup>5</sup></td><td>alkenes, aromatics</td></tr><tr><td>n&rarr;&pi;*</td><td>250&ndash;600 nm</td><td>10&ndash;10<sup>2</sup></td><td>carbonyls</td></tr></tbody></table></div>
+<p>The pattern is easy to remember. A &sigma;&rarr;&sigma;* transition needs so much energy that it lies in the
+vacuum ultraviolet, below the range of ordinary instruments. A &pi;&rarr;&pi;* transition is fully allowed and
+therefore intense, which is why conjugated dyes are strongly coloured. An n&rarr;&pi;* transition is formally
+forbidden because the orbitals are orthogonal, so it is weak; the pale yellow of a ketone is an
+n&rarr;&pi;* band.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="Absorption spectrum with a strong UV band at 272 nm and a weak visible tail" xmlns="http://www.w3.org/2000/svg"><line x1="52.0" y1="278.0" x2="596.9" y2="278.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="52.0" y1="278.0" x2="52.0" y2="52.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="52.0" y1="278.0" x2="52.0" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="52.0" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">200</text><line x1="141.3" y1="278.0" x2="141.3" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="141.3" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">300</text><line x1="230.7" y1="278.0" x2="230.7" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="230.7" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">400</text><line x1="320.0" y1="278.0" x2="320.0" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="320.0" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">500</text><line x1="409.3" y1="278.0" x2="409.3" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="409.3" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">600</text><line x1="498.7" y1="278.0" x2="498.7" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="498.7" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">700</text><line x1="588.0" y1="278.0" x2="588.0" y2="274.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="588.0" y="294.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">800</text><text x="43.0" y="209.1" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0.5</text><text x="43.0" y="136.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">1.0</text><text x="43.0" y="63.3" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">1.5</text><text x="320.0" y="312.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">wavelength / nm</text><text x="12.0" y="161.4" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 12.0 161.4)">absorbance</text><path d="M52.0 275.9L55.3 274.6L58.7 272.8L62.1 270.2L65.4 266.6L68.8 261.7L72.1 255.2L75.5 247.0L78.8 236.8L82.2 224.5L85.5 210.3L88.8 194.3L92.2 177.1L95.6 159.2L98.9 141.6L102.2 125.1L105.6 110.7L109.0 99.3L112.3 91.7L115.7 88.5L119.0 89.9L122.3 95.8L125.7 105.7L129.1 119.0L132.4 134.8L135.8 152.1L139.1 170.0L142.5 187.5L145.8 204.1L149.2 219.0L152.5 232.0L155.8 243.0L159.2 252.0L162.5 259.1L165.9 264.5L169.3 268.5L172.6 271.3L176.0 273.3L179.3 274.5L182.7 275.3L186.0 275.6L189.3 275.6L192.7 275.4L196.0 275.0L199.4 274.4L202.8 273.7L206.1 272.8L209.5 271.8L212.8 270.5L216.2 269.2L219.5 267.6L222.8 265.8L226.2 263.8L229.5 261.7L232.9 259.3L236.3 256.7L239.6 254.0L243.0 251.1L246.3 248.1L249.7 245.0L253.0 241.8L256.4 238.7L259.7 235.5L263.0 232.5L266.4 229.5L269.8 226.8L273.1 224.3L276.5 222.1L279.8 220.2L283.1 218.7L286.5 217.7L289.9 217.0L293.2 216.8L296.5 217.0L299.9 217.7L303.2 218.7L306.6 220.2L310.0 222.1L313.3 224.3L316.6 226.8L320.0 229.5L323.4 232.5L326.7 235.5L330.0 238.7L333.4 241.8L336.8 245.0L340.1 248.1L343.5 251.1L346.8 254.0L350.1 256.7L353.5 259.3L356.9 261.7L360.2 263.8L363.5 265.8L366.9 267.6L370.2 269.2L373.6 270.6L377.0 271.8L380.3 272.8L383.6 273.7L387.0 274.5L390.4 275.2L393.7 275.7L397.1 276.2L400.4 276.6L403.8 276.9L407.1 277.1L410.5 277.3L413.8 277.5L417.1 277.6L420.5 277.7L423.9 277.8L427.2 277.8L430.6 277.9L433.9 277.9L437.2 277.9L440.6 277.9L444.0 278.0L447.3 278.0L450.6 278.0L454.0 278.0L457.4 278.0L460.7 278.0L464.1 278.0L467.4 278.0L470.8 278.0L474.1 278.0L477.5 278.0L480.8 278.0L484.1 278.0L487.5 278.0L490.9 278.0L494.2 278.0L497.6 278.0L500.9 278.0L504.2 278.0L507.6 278.0L511.0 278.0L514.3 278.0L517.6 278.0L521.0 278.0L524.4 278.0L527.7 278.0L531.1 278.0L534.4 278.0L537.8 278.0L541.1 278.0L544.5 278.0L547.8 278.0L551.1 278.0L554.5 278.0L557.9 278.0L561.2 278.0L564.6 278.0L567.9 278.0L571.2 278.0L574.6 278.0L578.0 278.0L581.3 278.0L584.6 278.0L588.0 278.0" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><line x1="116.3" y1="278.0" x2="116.3" y2="88.5" style="stroke:var(--muted)" stroke-width="1.3" stroke-dasharray="4 4"/><text x="127.0" y="68.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">lambda max 272 nm</text><text x="373.6" y="187.6" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">weak visible tail</text><text x="64.5" y="227.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--paper);opacity:1.0" text-anchor="start" font-weight="400">A = epsilon c l</text></svg><figcaption><b>A UV&ndash;visible absorption spectrum.</b> The strong band at 272&nbsp;nm is a &pi;&rarr;&pi;* transition; its wavelength fixes the energy gap between the orbitals involved. The weak tail in the visible is a forbidden transition of much lower intensity. The height is not a fixed property of the molecule: it depends on concentration and path length through the Beer&ndash;Lambert law, which is why the wavelength, not the absorbance, identifies the compound.</figcaption></figure>
+
+<h4>Chromo&shy;phores and conjug&shy;ation</h4>
+
+<p>The part of a molecule responsible for absorption is the <b>chromophore</b>: a double bond, an aromatic
+ring, a carbonyl, or a metal complex. Extending conjugation lowers the gap, because the electrons are
+delocalised over a longer region and the energy levels crowd together. That is why ethene absorbs at
+170&nbsp;nm, butadiene at 217&nbsp;nm, and &beta;-carotene, with eleven conjugated double bonds, at about
+450&nbsp;nm and is orange.</p>
+
+<div class="eq">more conjugation -> smaller gap
+-> longer wavelength absorbed
+ethene 170, butadiene 217, carotene 450 nm</div>
+
+<p>The same logic explains the colours of indicators and dyes. Protonating or deprotonating a group changes the
+conjugation, which moves the absorption band and therefore the colour. A pH indicator is a chromophore whose
+spectrum is switched by a chemical change.</p>
+
+<h4>The Beer&ndash;Lambert law in practice</h4>
+
+<p>The absorbance is proportional to concentration, so a UV&ndash;visible measurement is quantitative once the
+molar absorptivity is known:</p>
+
+<div class="eq">A = epsilon c l
+c = A / (epsilon l)
+epsilon from a standard of known c</div>
+
+<p>For DNA, the absorbance at 260&nbsp;nm is used to measure concentration, and the ratio A<sub>260</sub>/
+A<sub>280</sub> reports purity: pure DNA is about 1.8. For a protein, the absorbance at 280&nbsp;nm comes
+mainly from tryptophan and tyrosine. These are routine measurements in every molecular biology laboratory.</p>
+
+<h4>Limits and artefacts</h4>
+
+<p>The law is linear only in dilute solution. At high concentration the molecules interact, the refractive
+index changes, and the calibration curves downwards. Scattering by particles adds an apparent absorbance that
+does not follow the law, so a turbid sample must be clarified or corrected. And the solvent must be transparent
+in the region of interest: water is usable down to about 190&nbsp;nm, but acetone is not, because it absorbs
+strongly below 330&nbsp;nm.</p>
+
+<div class="check"><b>Check yourself.</b> A solution of concentration 2.0&nbsp;&times;&nbsp;10<sup>&minus;5</sup>
+mol&nbsp;dm<sup>&minus;3</sup> in a 1&nbsp;cm cell has an absorbance of 0.60. What is the molar absorptivity?
+<b>Answer:</b> &epsilon; = A/(cl) = 0.60/(2.0&nbsp;&times;&nbsp;10<sup>&minus;5</sup>) =
+3.0&nbsp;&times;&nbsp;10<sup>4</sup>&nbsp;dm<sup>3</sup>&nbsp;mol<sup>&minus;1</sup>&nbsp;cm<sup>&minus;1</sup>.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the Beer&ndash;Lambert law and define each symbol.</p></div><div class="tier"><b>5 marks</b><p>Explain why conjugation shifts an absorption band to longer wavelength.</p></div><div class="tier"><b>10 marks</b><p>A compound shows a strong band at 260&nbsp;nm and a weak band at 320&nbsp;nm. Assign the transitions and explain the difference in intensity, then outline how you would use the 260&nbsp;nm band to measure concentration.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write A = &epsilon;cl and say A is absorbance, &epsilon; the molar absorptivity, c concentration and l path length.</li><li>For conjugation, say the delocalised electrons occupy a longer box, so the gap between the highest occupied and lowest empty orbital falls.</li><li>Assign the strong 260&nbsp;nm band to &pi;&rarr;&pi;* and the weak 320&nbsp;nm band to n&rarr;&pi;*, which is symmetry-forbidden.</li><li>For the assay, prepare standards, measure A, plot A against c, and read the unknown.</li><li>Mention that the measurement must be in the linear range and corrected for a blank.</li></ol><p class="plan-note">Intensity is not the same as energy. The weak band is at longer wavelength (lower energy) but weaker because the transition is forbidden, not because it is lower in energy.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is the n&rarr;&pi;* transition weak? <em>4 marks</em></li><li>Calculate the concentration if A = 0.45, &epsilon; = 1.5&nbsp;&times;&nbsp;10<sup>4</sup> and l = 1&nbsp;cm. <em>3 marks</em></li><li>Why does &beta;-carotene absorb in the visible while ethene does not? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="ir"><header><span class="tag">S7 &middot; Lecture</span><h2>Infrared spectro&shy;scopy</h2></header><div>
+<p>Infrared spectroscopy measures the vibrations of bonds. It is the workhorse of structure determination in
+organic chemistry, because every functional group has a characteristic absorption frequency and the pattern
+below 1500&nbsp;cm<sup>&minus;1</sup> is a fingerprint of the whole molecule.</p>
+
+<h4>What a vibration is</h4>
+
+<p>Two atoms joined by a bond behave, to a first approximation, like two masses on a spring. The frequency of
+the oscillation follows from Hooke's law:</p>
+
+<div class="eq">nu = (1 / 2 pi) sqrt(k / mu)
+mu = m1 m2 / (m1 + m2)
+wavenumber = nu / c   (cm^-1)</div>
+
+<p>The force constant k measures bond stiffness and the reduced mass &mu; measures how heavy the two atoms are.
+A stiffer bond vibrates faster, and a heavier pair vibrates more slowly. That is why a C&ndash;H stretch is near
+3000&nbsp;cm<sup>&minus;1</sup> while a C&ndash;D stretch is near 2200&nbsp;cm<sup>&minus;1</sup>: deuterium is
+twice as heavy, so the reduced mass rises and the frequency falls by about the square root of two.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 360" role="img" aria-label="Harmonic parabola with evenly spaced levels and an anharmonic curve with converging levels" xmlns="http://www.w3.org/2000/svg"><line x1="52.0" y1="308.0" x2="591.6" y2="308.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="52.0" y1="308.0" x2="52.0" y2="56.0" style="stroke:var(--paper)" stroke-width="1.7"/><path d="M52.0 137.0L55.4 141.2L58.7 145.4L62.0 149.6L65.4 153.7L68.8 157.7L72.1 161.7L75.4 165.6L78.8 169.5L82.1 173.3L85.5 177.1L88.9 180.8L92.2 184.5L95.5 188.1L98.9 191.6L102.2 195.1L105.6 198.6L109.0 202.0L112.3 205.3L115.6 208.6L119.0 211.8L122.4 215.0L125.7 218.1L129.1 221.2L132.4 224.2L135.8 227.2L139.1 230.1L142.4 232.9L145.8 235.8L149.1 238.5L152.5 241.2L155.9 243.8L159.2 246.4L162.5 249.0L165.9 251.5L169.2 253.9L172.6 256.3L175.9 258.6L179.3 260.9L182.6 263.1L186.0 265.2L189.4 267.4L192.7 269.4L196.0 271.4L199.4 273.4L202.8 275.3L206.1 277.1L209.4 278.9L212.8 280.6L216.1 282.3L219.5 284.0L222.9 285.5L226.2 287.1L229.6 288.5L232.9 289.9L236.2 291.3L239.6 292.6L243.0 293.9L246.3 295.1L249.6 296.2L253.0 297.3L256.4 298.4L259.7 299.3L263.1 300.3L266.4 301.2L269.8 302.0L273.1 302.8L276.5 303.5L279.8 304.2L283.1 304.8L286.5 305.3L289.9 305.8L293.2 306.3L296.6 306.7L299.9 307.0L303.2 307.3L306.6 307.6L309.9 307.8L313.3 307.9L316.6 308.0L320.0 308.0L323.3 308.0L326.7 307.9L330.1 307.8L333.4 307.6L336.8 307.3L340.1 307.0L343.4 306.7L346.8 306.3L350.2 305.8L353.5 305.3L356.8 304.8L360.2 304.2L363.5 303.5L366.9 302.8L370.2 302.0L373.6 301.2L376.9 300.3L380.3 299.3L383.7 298.4L387.0 297.3L390.3 296.2L393.7 295.1L397.0 293.9L400.4 292.6L403.8 291.3L407.1 289.9L410.4 288.5L413.8 287.1L417.2 285.5L420.5 284.0L423.8 282.3L427.2 280.6L430.5 278.9L433.9 277.1L437.2 275.3L440.6 273.4L443.9 271.4L447.3 269.4L450.7 267.4L454.0 265.2L457.3 263.1L460.7 260.9L464.0 258.6L467.4 256.3L470.8 253.9L474.1 251.5L477.4 249.0L480.8 246.4L484.2 243.8L487.5 241.2L490.8 238.5L494.2 235.8L497.6 232.9L500.9 230.1L504.2 227.2L507.6 224.2L510.9 221.2L514.3 218.1L517.6 215.0L521.0 211.8L524.3 208.6L527.7 205.3L531.0 202.0L534.4 198.6L537.7 195.1L541.1 191.6L544.4 188.1L547.8 184.5L551.1 180.8L554.5 177.1L557.8 173.3L561.2 169.5L564.5 165.6L567.9 161.7L571.2 157.7L574.6 153.7L577.9 149.6L581.3 145.4L584.6 141.2L588.0 137.0" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M52.0 -2005.5L55.4 -1899.2L58.7 -1797.2L62.0 -1699.4L65.4 -1605.5L68.8 -1515.5L72.1 -1429.2L75.4 -1346.5L78.8 -1267.1L82.1 -1191.1L85.5 -1118.3L88.9 -1048.5L92.2 -981.6L95.5 -917.6L98.9 -856.3L102.2 -797.6L105.6 -741.4L109.0 -687.6L112.3 -636.2L115.6 -587.0L119.0 -539.9L122.4 -494.9L125.7 -451.9L129.1 -410.8L132.4 -371.6L135.8 -334.1L139.1 -298.3L142.4 -264.2L145.8 -231.6L149.1 -200.5L152.5 -170.8L155.9 -142.6L159.2 -115.7L162.5 -90.1L165.9 -65.7L169.2 -42.4L172.6 -20.4L175.9 0.6L179.3 20.6L182.6 39.5L186.0 57.5L189.4 74.6L192.7 90.7L196.0 106.1L199.4 120.6L202.8 134.3L206.1 147.3L209.4 159.5L212.8 171.1L216.1 182.0L219.5 192.2L222.9 201.9L226.2 211.0L229.6 219.5L232.9 227.5L236.2 235.0L239.6 242.0L243.0 248.5L246.3 254.6L249.6 260.3L253.0 265.5L256.4 270.4L259.7 274.9L263.1 279.0L266.4 282.8L269.8 286.2L273.1 289.4L276.5 292.2L279.8 294.8L283.1 297.1L286.5 299.2L289.9 301.0L293.2 302.6L296.6 303.9L299.9 305.0L303.2 306.0L306.6 306.7L309.9 307.3L313.3 307.7L316.6 307.9L320.0 308.0L323.3 307.9L326.7 307.7L330.1 307.4L333.4 306.9L336.8 306.3L340.1 305.6L343.4 304.8L346.8 303.9L350.2 302.9L353.5 301.8L356.8 300.7L360.2 299.4L363.5 298.1L366.9 296.7L370.2 295.2L373.6 293.7L376.9 292.2L380.3 290.5L383.7 288.9L387.0 287.2L390.3 285.4L393.7 283.6L397.0 281.8L400.4 279.9L403.8 278.0L407.1 276.1L410.4 274.2L413.8 272.2L417.2 270.2L420.5 268.2L423.8 266.2L427.2 264.2L430.5 262.2L433.9 260.1L437.2 258.1L440.6 256.0L443.9 254.0L447.3 251.9L450.7 249.8L454.0 247.8L457.3 245.7L460.7 243.6L464.0 241.6L467.4 239.5L470.8 237.5L474.1 235.4L477.4 233.4L480.8 231.4L484.2 229.4L487.5 227.4L490.8 225.4L494.2 223.4L497.6 221.4L500.9 219.4L504.2 217.5L507.6 215.6L510.9 213.7L514.3 211.7L517.6 209.9L521.0 208.0L524.3 206.1L527.7 204.3L531.0 202.5L534.4 200.7L537.7 198.9L541.1 197.1L544.4 195.3L547.8 193.6L551.1 191.9L554.5 190.2L557.8 188.5L561.2 186.8L564.5 185.2L567.9 183.6L571.2 182.0L574.6 180.4L577.9 178.8L581.3 177.2L584.6 175.7L588.0 174.2" fill="none" fill-opacity="1.0" style="stroke:var(--muted)" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/><line x1="219.6" y1="284.0" x2="420.4" y2="284.0" style="stroke:var(--a)" stroke-width="1.6"/><text x="417.4" y="279.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">v=0</text><line x1="146.1" y1="236.0" x2="493.9" y2="236.0" style="stroke:var(--a)" stroke-width="1.6"/><text x="490.9" y="231.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">v=1</text><line x1="95.5" y1="188.0" x2="544.5" y2="188.0" style="stroke:var(--a)" stroke-width="1.6"/><text x="541.5" y="183.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">v=2</text><line x1="55.6" y1="140.0" x2="584.4" y2="140.0" style="stroke:var(--a)" stroke-width="1.6"/><text x="581.4" y="135.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="end" font-weight="400">v=3</text><line x1="260.6" y1="276.0" x2="407.3" y2="276.0" style="stroke:var(--muted)" stroke-width="1.3"/><line x1="236.7" y1="236.0" x2="473.2" y2="236.0" style="stroke:var(--muted)" stroke-width="1.3"/><line x1="220.8" y1="196.0" x2="543.2" y2="196.0" style="stroke:var(--muted)" stroke-width="1.3"/><line x1="66.3" y1="74.4" x2="112.7" y2="74.4" style="stroke:var(--a)" stroke-width="2.4"/><text x="119.9" y="78.4" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">harmonic</text><line x1="66.3" y1="95.2" x2="112.7" y2="95.2" style="stroke:var(--muted)" stroke-width="1.8" stroke-dasharray="5 3"/><text x="119.9" y="99.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">anharmonic</text><text x="580.9" y="63.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">dissociation limit</text><text x="320.0" y="329.6" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">bond length</text><text x="18.0" y="180.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 18.0 180.0)">energy</text></svg><figcaption><b>Harmonic and anharmonic bond potentials.</b> Near the bottom of the well the potential is almost a parabola, and the energy levels of a parabola are evenly spaced: that is the harmonic oscillator behind the simplest infrared model. Real bonds are anharmonic, drawn dashed, and their levels crowd together as they approach the dissociation limit. The harmonic approximation is therefore good for the lowest few levels and poor near the top, which is why overtones are weaker than the fundamental.</figcaption></figure>
+
+<h4>The infrared selection rule</h4>
+
+<p>A vibration absorbs infrared radiation only if it changes the dipole moment of the molecule. This is why
+homonuclear diatomics are invisible, why the symmetric stretch of CO<sub>2</sub> is silent, and why water has
+such strong bands. The rule is about the <em>change</em> in dipole during the motion, not about the size of the
+permanent dipole.</p>
+
+<div class="eq">IR active: dipole changes
+symmetric stretch of CO2: inactive
+asymmetric stretch and bend: active</div>
+
+<h4>The two regions of an IR spectrum</h4>
+
+<p>The spectrum is conventionally divided at about 1500&nbsp;cm<sup>&minus;1</sup>. Above that, the
+<b>functional-group region</b>, a small number of bands can be assigned with confidence. Below it, the
+<b>fingerprint region</b>, the bands are numerous and overlapping, and the whole pattern is used for
+identification by comparison with a library.</p>
+
+<div class="tw"><table><caption>Characteristic infrared absorptions</caption><thead><tr><th>Group</th><th>Wavenumber / cm<sup>&minus;1</sup></th><th>Appearance</th><th>Note</th></tr></thead><tbody><tr><td>O&ndash;H (alcohol)</td><td>3200&ndash;3600</td><td>broad, strong</td><td>broadened by hydrogen bonding</td></tr><tr><td>O&ndash;H (acid)</td><td>2500&ndash;3300</td><td>very broad</td><td>the giveaway for a carboxylic acid</td></tr><tr><td>N&ndash;H</td><td>3300&ndash;3500</td><td>medium, sharp</td><td>one or two bands</td></tr><tr><td>C&ndash;H (alkane)</td><td>2850&ndash;2960</td><td>strong</td><td>almost always present</td></tr><tr><td>C&ndash;H (alkene)</td><td>3020&ndash;3100</td><td>medium</td><td>just above 3000</td></tr><tr><td>C&equiv;C</td><td>2100&ndash;2260</td><td>weak, sharp</td><td>often absent if symmetric</td></tr><tr><td>C=O</td><td>1650&ndash;1750</td><td>very strong</td><td>the most reliable band</td></tr><tr><td>C=C</td><td>1600&ndash;1680</td><td>medium</td><td>weak if symmetric</td></tr><tr><td>C&ndash;O</td><td>1000&ndash;1300</td><td>strong</td><td>ethers and esters</td></tr></tbody></table></div>
+<h4>Anharmo&shy;nicity and overtones</h4>
+
+<p>Real bonds are not perfect springs. The potential is steeper than a parabola on the compression side and
+flattens towards dissociation on the extension side, so the levels are not evenly spaced and the selection rule
+&Delta;v = &plusmn;1 is only approximate. Weak transitions with &Delta;v = 2 appear at roughly twice the
+fundamental frequency; these are the overtones. They are useful because they can fall in the visible and give a
+colour to a compound that has no electronic chromophore, as in the blue of a copper salt hydrate.</p>
+
+<div class="eq">harmonic: evenly spaced, delta v = 1
+anharmonic: levels converge, overtones
+overtone ~ 2 x fundamental</div>
+
+<h4>Infrared against Raman</h4>
+
+<p>Raman spectroscopy uses a visible laser and measures the light scattered with a changed wavelength. It is
+sensitive to a change in polarisability rather than a change in dipole, so it sees the symmetric vibrations that
+infrared misses. For a centrosymmetric molecule the two techniques are mutually exclusive: a vibration is
+active in one or the other, never both. Together they give a more complete picture than either alone, which is
+why modern instruments often combine them.</p>
+
+<div class="check"><b>Check yourself.</b> Why does a C=O stretch appear near 1700&nbsp;cm<sup>&minus;1</sup>
+while a C&ndash;O single bond appears near 1100&nbsp;cm<sup>&minus;1</sup>? <b>Answer:</b> the double bond has a
+much larger force constant, and the frequency rises as the square root of k.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the condition for a vibration to be infrared active.</p></div><div class="tier"><b>5 marks</b><p>Explain why the C&ndash;D stretch appears at a lower wavenumber than the C&ndash;H stretch.</p></div><div class="tier"><b>10 marks</b><p>Describe how you would use infrared spectroscopy to distinguish ethanol, ethanoic acid and ethyl ethanoate, naming the bands you would look for.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For the selection rule, say the dipole moment must change during the vibration.</li><li>For the isotope shift, write &nu; proportional to 1/&radic;&mu; and say deuterium roughly doubles the reduced mass of the C&ndash;H pair.</li><li>For ethanol, look for a broad O&ndash;H near 3300 and a C&ndash;O near 1050, with no C=O.</li><li>For ethanoic acid, look for the very broad acid O&ndash;H and a strong C=O near 1710.</li><li>For the ester, look for a strong C=O near 1740 and C&ndash;O near 1200, with no broad O&ndash;H.</li></ol><p class="plan-note">A strong C=O band does not by itself identify an acid; the acid is identified by the very broad O&ndash;H that overlaps the C&ndash;H region. Always quote the pair of bands, not one.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is the O&ndash;H band of a carboxylic acid so broad? <em>4 marks</em></li><li>Estimate the wavenumber of a C&ndash;H stretch if k = 500&nbsp;N&nbsp;m<sup>&minus;1</sup>. <em>5 marks</em></li><li>Explain why CO<sub>2</sub> has an IR-active asymmetric stretch but an inactive symmetric stretch. <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="tauc"><header><span class="tag">S8 &middot; Tutorial</span><h2>Band gap from UV&ndash;visible spectra (Tauc plot)</h2></header><div>
+<p>The band gap of a semiconductor can be read from its optical absorption spectrum. The method is quick,
+non-destructive and needs only a UV&ndash;visible spectrophotometer, which is why it is the standard way to
+characterise a new thin film or a nanoparticle sample.</p>
+
+<h4>The absorption edge</h4>
+
+<p>Below the gap the crystal is transparent; above it, photons create electron&ndash;hole pairs and the
+absorption rises steeply. The shape of that rise depends on whether the gap is direct or indirect, and the
+dependence is captured by the Tauc relation:</p>
+
+<div class="eq">alpha h nu = A (h nu - Eg)^n
+n = 1/2 for a direct gap
+n = 2 for an indirect gap</div>
+
+<p>Rearranging, a direct gap is found by plotting (&alpha;h&nu;)<sup>2</sup> against h&nu; and an indirect gap
+by plotting the square root. The linear part of the rise is extrapolated to the energy axis, and the intercept
+is the gap.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="Tauc plot of squared absorption against photon energy with the gap extrapolated to 2.02 eV" xmlns="http://www.w3.org/2000/svg"><line x1="52.0" y1="288.0" x2="594.0" y2="288.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="52.0" y1="288.0" x2="52.0" y2="52.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="81.8" y1="288.0" x2="81.8" y2="284.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="81.8" y="304.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">1.5</text><line x1="230.7" y1="288.0" x2="230.7" y2="284.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="230.7" y="304.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2.0</text><line x1="379.6" y1="288.0" x2="379.6" y2="284.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="379.6" y="304.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2.5</text><line x1="528.4" y1="288.0" x2="528.4" y2="284.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="528.4" y="304.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">3.0</text><text x="43.0" y="213.3" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">3</text><text x="43.0" y="134.7" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">6</text><text x="43.0" y="56.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">9</text><text x="320.0" y="322.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">photon energy h nu / eV</text><text x="12.0" y="170.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 12.0 170.0)">(alpha h nu)^2</text><path d="M236.6 288.0L238.8 286.9L241.0 285.7L243.2 284.5L245.4 283.2L247.6 281.9L249.8 280.6L252.0 279.2L254.2 277.9L256.4 276.5L258.6 275.1L260.8 273.7L263.0 272.3L265.2 270.9L267.4 269.5L269.6 268.1L271.8 266.6L274.0 265.2L276.2 263.7L278.3 262.3L280.5 260.8L282.7 259.3L284.9 257.8L287.1 256.4L289.3 254.9L291.5 253.4L293.7 251.9L295.9 250.4L298.1 248.9L300.3 247.4L302.5 245.8L304.7 244.3L306.9 242.8L309.1 241.3L311.3 239.7L313.5 238.2L315.7 236.7L317.9 235.1L320.1 233.6L322.3 232.0L324.5 230.5L326.7 228.9L328.9 227.4L331.1 225.8L333.3 224.2L335.4 222.7L337.6 221.1L339.8 219.5L342.0 218.0L344.2 216.4L346.4 214.8L348.6 213.2L350.8 211.6L353.0 210.0L355.2 208.4L357.4 206.9L359.6 205.3L361.8 203.7L364.0 202.1L366.2 200.5L368.4 198.9L370.6 197.3L372.8 195.6L375.0 194.0L377.2 192.4L379.4 190.8L381.6 189.2L383.8 187.6L386.0 186.0L388.2 184.3L390.3 182.7L392.5 181.1L394.7 179.5L396.9 177.8L399.1 176.2L401.3 174.6L403.5 172.9L405.7 171.3L407.9 169.7L410.1 168.0L412.3 166.4L414.5 164.7L416.7 163.1L418.9 161.4L421.1 159.8L423.3 158.2L425.5 156.5L427.7 154.8L429.9 153.2L432.1 151.5L434.3 149.9L436.5 148.2L438.7 146.6L440.9 144.9L443.1 143.2L445.3 141.6L447.4 139.9L449.6 138.2L451.8 136.6L454.0 134.9L456.2 133.2L458.4 131.6L460.6 129.9L462.8 128.2L465.0 126.5L467.2 124.9L469.4 123.2L471.6 121.5L473.8 119.8L476.0 118.1L478.2 116.5L480.4 114.8L482.6 113.1L484.8 111.4L487.0 109.7L489.2 108.0L491.4 106.3L493.6 104.6L495.8 102.9L498.0 101.3L500.2 99.6L502.4 97.9L504.5 96.2L506.7 94.5L508.9 92.8L511.1 91.1L513.3 89.4L515.5 87.7L517.7 86.0L519.9 84.2L522.1 82.5L524.3 80.8L526.5 79.1L528.7 77.4L530.9 75.7L533.1 74.0L535.3 72.3L537.5 70.6L539.7 68.9L541.9 67.1L544.1 65.4L546.3 63.7L548.5 62.0L550.7 60.3L552.9 58.5L555.1 56.8L557.3 55.1L559.5 53.4L561.6 51.7L563.8 49.9L566.0 48.2L568.2 46.5L570.4 44.7L572.6 43.0L574.8 41.3L577.0 39.6L579.2 37.8L581.4 36.1L583.6 34.4L585.8 32.6L588.0 30.9" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><line x1="236.6" y1="288.0" x2="543.3" y2="66.0" style="stroke:var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="236.6" cy="288.0" r="4.2" style="fill:var(--a)"/><text x="244.6" y="256.5" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">Eg = 2.02 eV</text><text x="394.4" y="73.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">linear fit, extrapolated</text></svg><figcaption><b>A Tauc plot for a direct-gap semiconductor.</b> The vertical axis is the square of &alpha;h&nu;, so a direct allowed transition gives a straight line. Extrapolating that line to zero absorbance gives the band gap on the energy axis, 2.02&nbsp;eV here. For an indirect gap the square root is plotted instead, and the line is less steep. The method is only as good as the choice of linear region.</figcaption></figure>
+
+<h4>Why the exponent differs</h4>
+
+<p>A direct transition conserves crystal momentum without help, so it is a one-photon process and the absorption
+rises as the square root of the excess energy. An indirect transition needs a phonon to supply the missing
+momentum, so it is a two-particle process and the absorption rises more slowly. The practical consequence is
+that a direct-gap material absorbs strongly at the edge and gives a clean, steep Tauc plot, while an indirect
+material absorbs weakly and gives a gradual edge that is harder to extrapolate.</p>
+
+<div class="eq">direct: photon only, steep edge
+indirect: photon + phonon, gradual edge
+GaAs direct, Si indirect</div>
+
+<h4>Procedure</h4>
+
+<ol class="steps">
+  <li>Prepare a film thin enough that the absorbance stays below about 1.5.</li>
+  <li>Record the absorbance from 300 to 800&nbsp;nm against a blank substrate.</li>
+  <li>Convert each wavelength to photon energy with E = 1240/&lambda;.</li>
+  <li>Divide the absorbance by the film thickness to obtain &alpha;.</li>
+  <li>Form the Tauc quantity, plot it, fit the linear region and extrapolate to zero.</li>
+</ol>
+
+<h4>Worked example</h4>
+
+<p>A film shows an onset near 620&nbsp;nm. The photon energy there is 1240/620 = 2.00&nbsp;eV, so the gap is
+about 2.0&nbsp;eV. If the material is known to be direct, the plot uses (&alpha;h&nu;)<sup>2</sup>; if indirect,
+the square root. Reporting the gap to two decimal places and stating the assumed transition type is what a mark
+scheme expects.</p>
+
+<div class="eq">E = 1240 / lambda(nm)   eV
+620 nm -> 2.00 eV
+quote the transition type assumed</div>
+
+<h4>Limit&shy;ations</h4>
+
+<p>The intercept depends on which part of the curve is called linear, so different analysts can get answers
+that differ by 0.05&nbsp;eV. Scattering by a rough film adds a background that shifts the apparent edge.
+Nanocrystalline samples show a larger gap than the bulk because of confinement, which is real but must not be
+mistaken for an error. And a very thin film may be dominated by the substrate, so the blank must be measured
+carefully.</p>
+
+<div class="tw"><table><caption>Checks before trusting a Tauc gap</caption><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>absorbance below 1.5</td><td>above that the detector is non-linear</td></tr><tr><td>straight baseline</td><td>scattering tilts the whole curve</td></tr><tr><td>correct exponent</td><td>wrong power gives a curved plot</td></tr><tr><td>linear region chosen</td><td>the intercept is sensitive to the fit range</td></tr><tr><td>thickness known</td><td>&alpha; needs an absolute path length</td></tr></tbody></table></div>
+<div class="check"><b>Check yourself.</b> A sample has an absorption onset at 1240&nbsp;nm. What is the gap?
+<b>Answer:</b> 1240/1240 = 1.00&nbsp;eV, in the near infrared.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the Tauc relation and the value of the exponent for a direct gap.</p></div><div class="tier"><b>5 marks</b><p>Explain how the band gap is obtained from a Tauc plot.</p></div><div class="tier"><b>10 marks</b><p>A film absorbs strongly below 550&nbsp;nm. Calculate the gap, decide whether the plot should use a square or a square root, and discuss why the extrapolated value has an uncertainty.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write the Tauc relation with n = 1/2 for direct and n = 2 for indirect.</li><li>For the plot, give the axes, the linear fit and the extrapolation to the intercept.</li><li>Calculate 1240/550 = 2.25&nbsp;eV and give the unit.</li><li>Say that a steep edge indicates a direct gap, so the square of &alpha;h&nu; is plotted.</li><li>For the uncertainty, name the choice of linear region, scattering, and thickness.</li></ol><p class="plan-note">Do not report the onset wavelength as the gap. The onset is where absorption becomes visible; the gap is the intercept of the extrapolated Tauc line, which is usually at slightly higher energy.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does an indirect gap need a phonon? <em>4 marks</em></li><li>Convert 3.1&nbsp;eV to a wavelength in nm. <em>2 marks</em></li><li>Why is a nanocrystalline film's gap larger than the bulk value? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nmr1"><header><span class="tag">S11 &middot; Lecture</span><h2>Nuclear magnetic resonance: introduc&shy;tion</h2></header><div>
+<p>Nuclear magnetic resonance is the most informative technique in organic chemistry, because it reports on the
+environment of individual nuclei rather than on the molecule as a whole. It works because some nuclei behave as
+tiny magnets, and those magnets can be made to flip in a strong magnetic field.</p>
+
+<h4>Nuclear spin</h4>
+
+<p>A nucleus with an odd number of protons or neutrons has a spin angular momentum and therefore a magnetic
+moment. The common ones in organic chemistry are hydrogen-1 and carbon-13, both with spin one half. A nucleus
+with an even number of both, such as carbon-12 or oxygen-16, has no spin and is invisible to NMR.</p>
+
+<div class="tw"><table><caption>Nuclei commonly studied by NMR</caption><thead><tr><th>Nucleus</th><th>Spin</th><th>Natural abundance</th><th>Note</th></tr></thead><tbody><tr><td><sup>1</sup>H</td><td>1/2</td><td>99.98%</td><td>the workhorse</td></tr><tr><td><sup>13</sup>C</td><td>1/2</td><td>1.1%</td><td>needs more scans</td></tr><tr><td><sup>19</sup>F</td><td>1/2</td><td>100%</td><td>very sensitive</td></tr><tr><td><sup>31</sup>P</td><td>1/2</td><td>100%</td><td>useful for phosphates</td></tr><tr><td><sup>14</sup>N</td><td>1</td><td>99.6%</td><td>quadrupolar, broad lines</td></tr></tbody></table></div>
+<h4>Precession and resonance</h4>
+
+<p>In a magnetic field B<sub>0</sub> the nuclear magnets precess at the Larmor frequency, which is proportional
+to the field. When a radio-frequency pulse matches that frequency, the nuclei absorb energy and flip. The
+condition is</p>
+
+<div class="eq">h nu = gamma B0 / 2 pi
+nu proportional to B0
+for 1H, gamma/2pi = 42.58 MHz/T</div>
+
+<p>A 9.4&nbsp;T magnet therefore has a proton frequency of about 400&nbsp;MHz, which is why an instrument is
+described as a 400&nbsp;MHz spectrometer. The field is produced by a superconducting solenoid kept at liquid
+helium temperature, and the homogeneity is maintained by shim coils.</p>
+
+<h4>Shielding and chemical shift</h4>
+
+<p>The field at a nucleus is not exactly B<sub>0</sub>, because the surrounding electrons circulate and produce
+a small opposing field. The nucleus is <b>shielded</b>, and the more electron density around it the more
+shielded it is. Because the resonance frequency depends on the local field, each chemically distinct nucleus
+appears at a slightly different frequency. The shift is expressed relative to tetramethylsilane, TMS, in parts
+per million:</p>
+
+<div class="eq">delta = (nu_sample - nu_TMS) / nu_0 x 10^6
+TMS defined as delta = 0
+more shielding -> smaller delta</div>
+
+<p>Using parts per million makes the scale independent of the magnet strength, which is why a spectrum recorded
+at 400&nbsp;MHz can be compared directly with one recorded at 600&nbsp;MHz. The absolute frequency differs, but
+the chemical shift does not.</p>
+
+<h4>What shifts a signal</h4>
+
+<p>Electronegative neighbours withdraw electron density and <b>deshield</b> a proton, moving it to a larger
+&delta;. A methyl group attached to oxygen appears near 3.5&nbsp;ppm, while the same group on a carbon appears
+near 0.9&nbsp;ppm. Aromatic and alkene protons appear at 6&ndash;8&nbsp;ppm because the circulating ring current
+adds to the applied field. Aldehyde protons are near 10&nbsp;ppm, and carboxylic acid protons are very variable
+because they exchange.</p>
+
+<div class="tw"><table><caption>Approximate proton chemical shifts</caption><thead><tr><th>Environment</th><th>&delta; / ppm</th></tr></thead><tbody><tr><td>alkane CH<sub>3</sub></td><td>0.9</td></tr><tr><td>CH<sub>2</sub> next to C=O</td><td>2.0&ndash;2.5</td></tr><tr><td>CH next to O</td><td>3.3&ndash;4.0</td></tr><tr><td>alkene CH</td><td>4.5&ndash;6.0</td></tr><tr><td>aromatic CH</td><td>6.5&ndash;8.0</td></tr><tr><td>aldehyde CHO</td><td>9&ndash;10</td></tr><tr><td>carboxylic acid COOH</td><td>10&ndash;13</td></tr></tbody></table></div>
+<h4>The instrument</h4>
+
+<p>Four parts matter: the superconducting magnet, the radio-frequency transmitter, the probe that holds the
+sample and the receiver. The sample is dissolved in a deuterated solvent, because ordinary solvent would give
+an enormous proton signal; CDCl<sub>3</sub> is the common choice. The deuterium also provides the lock signal
+that keeps the field stable during a long experiment.</p>
+
+<div class="check"><b>Check yourself.</b> Why is TMS used as the reference? <b>Answer:</b> its twelve equivalent
+protons give one sharp, strong signal, it is volatile and inert, and its protons are more shielded than almost
+any other, so it sits at the right-hand end of the scale.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State which nuclei are visible in NMR and why.</p></div><div class="tier"><b>5 marks</b><p>Explain why the resonance frequency of a proton depends on its chemical environment.</p></div><div class="tier"><b>10 marks</b><p>Explain what chemical shift is, why it is quoted in ppm rather than Hz, and how shielding accounts for the difference between a methyl and an aldehyde proton.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Say that a nucleus needs non-zero spin, which requires an odd number of protons or neutrons.</li><li>For the environment, describe the circulating electrons producing a shielding field that opposes B<sub>0</sub>.</li><li>Define &delta; relative to TMS and multiply by 10<sup>6</sup> to get ppm.</li><li>Explain that ppm removes the dependence on the spectrometer field.</li><li>For the aldehyde, say the carbonyl withdraws electron density and the nearby proton is deshielded, so it appears at larger &delta;.</li></ol><p class="plan-note">Shielding lowers the local field, so a shielded proton resonates at lower frequency and therefore at lower &delta;. Do not say it resonates at higher frequency.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is CDCl<sub>3</sub> used as a solvent rather than CHCl<sub>3</sub>? <em>4 marks</em></li><li>Calculate the chemical shift in ppm if a proton resonates 1200&nbsp;Hz from TMS at 400&nbsp;MHz. <em>3 marks</em></li><li>Why does the absolute frequency change with the magnet but the chemical shift does not? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nmr2"><header><span class="tag">S12 &middot; Lecture</span><h2>NMR explained: chemical shift, integr&shy;ation and splitting</h2></header><div>
+<p>A proton NMR spectrum contains three kinds of information, and reading a structure from it means extracting
+all three. The position of a signal gives the chemical environment, the area under it gives the number of
+protons, and the splitting gives the number of neighbouring protons. This section takes them in that order.</p>
+
+<h4>Chemical shift: where the signal is</h4>
+
+<p>The horizontal axis runs from about 0&nbsp;ppm at the right to 12&nbsp;ppm at the left, with TMS at zero.
+Moving left means less shielding and a higher frequency. The position identifies the functional group: alkyl
+near 1, next to oxygen near 3.5, alkene near 5, aromatic near 7, aldehyde near 10.</p>
+
+<h4>Integr&shy;ation: how many protons</h4>
+
+<p>The area under each signal is proportional to the number of equivalent protons. Modern software reports the
+area as an integer ratio, and that ratio is the proton count. A signal with integration 3 is a methyl group; 2
+is a methylene; 1 is a methine or an exchangeable proton. The ratio is what matters, not the absolute area,
+so a spectrum can be scaled freely.</p>
+
+<div class="eq">area proportional to number of H
+report the simplest integer ratio
+3 : 2 : 1 means CH3 : CH2 : CH</div>
+
+<h4>Splitting: how many neighbours</h4>
+
+<p>A proton couples to the protons on adjacent atoms through the bonds. If a proton has n equivalent
+neighbours, its signal is split into n+1 lines, and the intensities follow Pascal's triangle. The rule assumes
+that all n neighbours are equivalent and that the coupling constants are equal.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="Ethanol proton NMR spectrum with a triplet, a quartet and a singlet" xmlns="http://www.w3.org/2000/svg"><line x1="40.0" y1="240.0" x2="600.0" y2="240.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="600.0" y1="240.0" x2="600.0" y2="232.0" style="stroke:var(--paper)" stroke-width="1.7"/><line x1="600.0" y1="240.0" x2="600.0" y2="245.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="600.0" y="260.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0</text><line x1="475.6" y1="240.0" x2="475.6" y2="245.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="475.6" y="260.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">1</text><line x1="351.1" y1="240.0" x2="351.1" y2="245.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="351.1" y="260.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2</text><line x1="226.7" y1="240.0" x2="226.7" y2="245.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="226.7" y="260.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">3</text><line x1="102.2" y1="240.0" x2="102.2" y2="245.0" style="stroke:var(--paper)" stroke-width="1.2"/><text x="102.2" y="260.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">4</text><text x="320.0" y="280.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">chemical shift / ppm</text><text x="608.0" y="244.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">TMS</text><line x1="470.6" y1="240.0" x2="470.6" y2="194.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="450.7" y1="240.0" x2="450.7" y2="148.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="430.8" y1="240.0" x2="430.8" y2="194.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="158.2" y1="240.0" x2="158.2" y2="206.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="145.8" y1="240.0" x2="145.8" y2="138.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="133.3" y1="240.0" x2="133.3" y2="138.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="120.9" y1="240.0" x2="120.9" y2="206.0" style="stroke:var(--a)" stroke-width="3.0"/><line x1="283.9" y1="240.0" x2="283.9" y2="192.0" style="stroke:var(--muted)" stroke-width="2.4"/><line x1="293.9" y1="240.0" x2="293.9" y2="192.0" style="stroke:var(--muted)" stroke-width="2.4"/><text x="450.7" y="108.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">CH3</text><text x="450.7" y="121.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">triplet</text><text x="450.7" y="134.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">3H</text><text x="139.6" y="94.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">CH2</text><text x="139.6" y="107.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">quartet</text><text x="139.6" y="120.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">2H</text><text x="288.9" y="166.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">OH</text><text x="288.9" y="179.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">1H</text></svg><figcaption><b>The <sup>1</sup>H NMR spectrum of ethanol.</b> Three signals, one per chemically distinct hydrogen environment. The area under each signal is proportional to the number of hydrogens, 3&nbsp;:&nbsp;2&nbsp;:&nbsp;1, which is the integration. The CH<sub>3</sub> signal is a triplet because its neighbours are the two CH<sub>2</sub> protons, and the CH<sub>2</sub> signal is a quartet because its neighbours are the three CH<sub>3</sub> protons; the n+1 rule and Pascal's triangle give the intensities. The OH proton is a singlet because it exchanges with the solvent and is usually not coupled.</figcaption></figure>
+
+<div class="eq">n equivalent neighbours -> n+1 lines
+intensities: 1:1, 1:2:1, 1:3:3:1
+coupling constant J in Hz</div>
+
+<p>The spacing between the lines of a multiplet is the coupling constant J. It is measured in hertz and is
+independent of the spectrometer field, so a splitting that is 7&nbsp;Hz at 400&nbsp;MHz is still 7&nbsp;Hz at
+600&nbsp;MHz, even though the lines are closer together in ppm at the higher field. That independence is what
+makes J a reliable structural parameter.</p>
+
+<h4>Worked: ethanol</h4>
+
+<p>Ethanol, CH<sub>3</sub>CH<sub>2</sub>OH, gives three signals. The CH<sub>3</sub> protons have two neighbours,
+the CH<sub>2</sub> protons, so they appear as a triplet at about 1.2&nbsp;ppm with integration 3. The
+CH<sub>2</sub> protons have three neighbours, the CH<sub>3</sub> protons, so they appear as a quartet at about
+3.7&nbsp;ppm with integration 2. The OH proton usually appears as a broad singlet, because it exchanges rapidly
+with traces of water and the exchange averages away the coupling.</p>
+
+<div class="tw"><table><caption>Reading an ethanol spectrum</caption><thead><tr><th>Signal</th><th>Integral, splitting</th><th>Assignment</th></tr></thead><tbody><tr><td>1.2 ppm</td><td>3H, triplet</td><td>CH<sub>3</sub></td></tr><tr><td>3.7 ppm</td><td>2H, quartet</td><td>CH<sub>2</sub></td></tr><tr><td>2.5 ppm</td><td>1H, broad singlet</td><td>OH</td></tr></tbody></table></div>
+<h4>When the simple rules fail</h4>
+
+<p>Second-order spectra appear when two coupled protons have similar chemical shifts; the multiplets then lean
+towards each other and the intensities are no longer given by Pascal's triangle. Exchangeable protons can
+disappear entirely if the solvent is D<sub>2</sub>O, because deuterium replaces them. And equivalent protons do
+not couple to each other, which is why the three protons of a methyl group give one line rather than a
+multiplet.</p>
+
+<div class="check"><b>Check yourself.</b> A signal is a quartet with integration 2. How many neighbouring
+protons does it have? <b>Answer:</b> three, because n+1 = 4.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State what the integration of an NMR signal measures.</p></div><div class="tier"><b>5 marks</b><p>Explain the n+1 rule and use it to predict the splitting of the CH<sub>2</sub> and CH<sub>3</sub> signals of ethanol.</p></div><div class="tier"><b>10 marks</b><p>A compound of formula C<sub>3</sub>H<sub>6</sub>O shows a triplet at 1.1&nbsp;ppm (3H), a quartet at 2.4&nbsp;ppm (2H) and a singlet at 9.8&nbsp;ppm (1H). Deduce its structure and justify each assignment.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For integration, say the area is proportional to the number of equivalent protons.</li><li>For the n+1 rule, count the equivalent protons on adjacent atoms; CH<sub>3</sub> has two neighbours so it is a triplet, CH<sub>2</sub> has three so it is a quartet.</li><li>In the deduction, use the singlet at 9.8 as an aldehyde proton and the triplet/quartet pair as an ethyl group.</li><li>Assemble the pieces as propanal, CH<sub>3</sub>CH<sub>2</sub>CHO.</li><li>Check the formula and the integration ratio 3:2:1.</li></ol><p class="plan-note">A singlet at 9.8&nbsp;ppm with integration 1 is an aldehyde, not a ketone; a ketone has no proton on the carbonyl carbon. The chemical shift and the integration together give the assignment.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Predict the splitting of the CH<sub>3</sub> signal in CH<sub>3</sub>CH<sub>2</sub>Cl. <em>3 marks</em></li><li>Why do the three methyl protons not couple to each other? <em>4 marks</em></li><li>Why is the OH signal often broad? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="nmr3"><header><span class="tag">S13 &middot; Tutorial</span><h2>Applic&shy;ations of NMR, with a worked problem</h2></header><div>
+<p>The previous two sections explained what an NMR spectrum contains. This section shows what it is used for:
+identifying an unknown, following a reaction, imaging a body and profiling a mixture. The same physics underlies
+all of them, but the experiments are very different.</p>
+
+<h4>Carbon-13 NMR</h4>
+
+<p>Carbon-13 has spin one half but only 1.1% natural abundance, so a <sup>13</sup>C spectrum needs many scans and
+a more concentrated sample. In return it gives one signal per chemically distinct carbon over a wide range,
+from about 0 to 220&nbsp;ppm, with no coupling to neighbouring carbons because the chance of two
+<sup>13</sup>C atoms being adjacent is tiny.</p>
+
+<div class="tw"><table><caption>Approximate carbon-13 chemical shifts</caption><thead><tr><th>Environment</th><th>&delta; / ppm</th></tr></thead><tbody><tr><td>alkane CH<sub>3</sub></td><td>10&ndash;20</td></tr><tr><td>alkane CH<sub>2</sub></td><td>20&ndash;35</td></tr><tr><td>C next to O</td><td>50&ndash;80</td></tr><tr><td>alkene C</td><td>100&ndash;150</td></tr><tr><td>aromatic C</td><td>120&ndash;140</td></tr><tr><td>carbonyl C=O</td><td>165&ndash;220</td></tr></tbody></table></div>
+<p>A <b>DEPT</b> experiment separates the signals by the number of attached protons: CH<sub>3</sub> and CH point
+one way, CH<sub>2</sub> the other, and quaternary carbons disappear. That turns a list of shifts into a partial
+structure, because it tells you how many hydrogens sit on each carbon.</p>
+
+<h4>Two-dimensional NMR</h4>
+
+<p>A 2D experiment spreads the spectrum over two frequency axes and shows which nuclei are coupled as cross
+peaks. COSY reveals proton&ndash;proton coupling through two or three bonds, HSQC pairs each proton with the
+carbon it is attached to, and HMBC reaches further. Together they assemble a connectivity map, which is how a
+new natural product is characterised without crystallising it.</p>
+
+<div class="eq">COSY: H-H coupling, 2-3 bonds
+HSQC: one-bond H-C correlation
+HMBC: 2-3 bond H-C correlation</div>
+
+<h4>Magnetic resonance imaging</h4>
+
+<p>MRI applies a magnetic field gradient so that the proton frequency depends on position. The signal is then
+Fourier-transformed into an image, with contrast set by the relaxation times T<sub>1</sub> and T<sub>2</sub>,
+which differ between fat, muscle, cerebrospinal fluid and tumour. No ionising radiation is involved, which is
+why MRI is preferred for soft tissue and for repeated scans. The trade-off is cost and the need for a
+superconducting magnet, which is the same technology described in the materials unit.</p>
+
+<h4>Worked structure determin&shy;ation</h4>
+
+<p>A compound of formula C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> has an IR band at 1740&nbsp;cm<sup>&minus;1</sup>
+and three NMR signals: a triplet at 1.26&nbsp;ppm (3H), a quartet at 4.12&nbsp;ppm (2H) and a singlet at
+2.05&nbsp;ppm (3H).</p>
+
+<ol class="steps">
+  <li>Calculate the double-bond equivalents: (2&times;4 + 2 &minus; 8)/2 = 1, so there is one ring or one
+  double bond, consistent with the C=O band.</li>
+  <li>The 1740&nbsp;cm<sup>&minus;1</sup> band places the carbonyl in an ester, not a ketone or acid.</li>
+  <li>The triplet and quartet form an ethyl group, CH<sub>3</sub>CH<sub>2</sub>&ndash;, attached to something
+  that shifts the CH<sub>2</sub> to 4.1&nbsp;ppm: an oxygen.</li>
+  <li>The remaining singlet at 2.05&nbsp;ppm (3H) is a methyl attached to the carbonyl carbon.</li>
+  <li>Assemble: CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>, ethyl ethanoate.</li>
+</ol>
+
+<div class="eq">DBE = (2C + 2 - H) / 2 = 1
+1740 cm^-1 -> ester carbonyl
+triplet + quartet -> ethyl group</div>
+
+<div class="check"><b>Check yourself.</b> Why does the CH<sub>2</sub> of the ethyl group appear at 4.1&nbsp;ppm
+rather than near 1.5&nbsp;ppm? <b>Answer:</b> it is bonded to an oxygen, which withdraws electron density and
+deshields the protons.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State one advantage and one disadvantage of <sup>13</sup>C NMR compared with <sup>1</sup>H NMR.</p></div><div class="tier"><b>5 marks</b><p>Explain how DEPT distinguishes CH<sub>3</sub>, CH<sub>2</sub> and quaternary carbons.</p></div><div class="tier"><b>10 marks</b><p>A compound C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> has an IR band at 1740&nbsp;cm<sup>&minus;1</sup> and NMR signals at 1.26 (3H, t), 4.12 (2H, q) and 2.05 (3H, s) ppm. Deduce its structure, showing each step.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For <sup>13</sup>C, say the low abundance needs more scans but the wide shift range resolves more carbons.</li><li>For DEPT, say the phase of the signal depends on the number of attached protons, and quaternary carbons vanish.</li><li>Start the deduction with the double-bond equivalent, then the IR band.</li><li>Use the triplet/quartet pair to identify the ethyl group and the singlet to identify the acetyl methyl.</li><li>Finish with the full structure and a check of the formula.</li></ol><p class="plan-note">The integration tells you the number of protons only if you read the ratio. A triplet at 1.26 with integration 3 and a quartet at 4.12 with integration 2 are an ethyl group, not two separate methyls.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does <sup>13</sup>C NMR show singlets rather than multiplets? <em>4 marks</em></li><li>What information does an HSQC experiment give? <em>4 marks</em></li><li>Why is MRI described as NMR imaging? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="hooke"><header><span class="tag">S4&ndash;S5 &middot; Practice</span><h2>Practical: Hooke&rsquo;s-law IR spectra simulation</h2></header><div>
+<p>This practical uses a spreadsheet or a short program to simulate infrared spectra from Hooke's law. The aim
+is to see how the frequency of a bond depends on its stiffness and on the masses of the two atoms, and to check
+the model against real spectra.</p>
+
+<h4>The model</h4>
+
+<p>Two atoms joined by a bond are modelled as two masses on a spring. The vibration frequency is</p>
+
+<div class="eq">nu = (1 / 2 pi) sqrt(k / mu)
+mu = m1 m2 / (m1 + m2)
+wavenumber = nu / c</div>
+
+<p>The force constant k is in newtons per metre and the reduced mass &mu; in kilograms. The output is a
+frequency in hertz, which is converted to wavenumber by dividing by the speed of light in centimetres per
+second, 2.998&nbsp;&times;&nbsp;10<sup>10</sup>&nbsp;cm&nbsp;s<sup>&minus;1</sup>.</p>
+
+<h4>Worked: the C&ndash;H stretch</h4>
+
+<p>For a C&ndash;H bond, &mu; = (12&nbsp;&times;&nbsp;1)/(13)&nbsp;&times;&nbsp;1.66&nbsp;&times;&nbsp;10<sup>
+&minus;27</sup> = 1.53&nbsp;&times;&nbsp;10<sup>&minus;27</sup>&nbsp;kg. Taking the observed wavenumber as
+3000&nbsp;cm<sup>&minus;1</sup>, the frequency is 9.0&nbsp;&times;&nbsp;10<sup>13</sup>&nbsp;Hz and the force
+constant follows:</p>
+
+<div class="eq">omega = 2 pi nu
+k = mu omega^2
+  = 1.53e-27 x (5.65e14)^2
+  = 490 N/m</div>
+
+<p>That is a reasonable value for a single bond, and it is the number the simulation should recover when the
+observed frequency is used as input. Reversing the calculation &mdash; choosing k and predicting the frequency
+&mdash; is the actual prediction step.</p>
+
+<h4>Isotope effect</h4>
+
+<p>Replace hydrogen by deuterium and the force constant is essentially unchanged, because the electrons that set
+the bond stiffness do not care about the nuclear mass. The reduced mass, however, roughly doubles:</p>
+
+<div class="eq">mu(C-D) = (12 x 2 / 14) x 1.66e-27
+        = 2.85e-27 kg
+ratio = sqrt(1.53 / 2.85) = 0.73
+C-D stretch ~ 0.73 x 3000 = 2200 cm^-1</div>
+
+<p>The predicted shift is about 800&nbsp;cm<sup>&minus;1</sup>, which is exactly what is observed. The same
+argument explains why a C&ndash;C stretch is near 1000&nbsp;cm<sup>&minus;1</sup> even though its force constant
+is similar to a C&ndash;H bond: both atoms are heavy, so the reduced mass is large.</p>
+
+<div class="tw"><table><caption>Predicted and observed stretching frequencies</caption><thead><tr><th>Bond</th><th>&mu; / 10<sup>&minus;27</sup> kg</th><th>Predicted / cm<sup>&minus;1</sup></th><th>Observed / cm<sup>&minus;1</sup></th></tr></thead><tbody><tr><td>C&ndash;H</td><td>1.53</td><td>3000 (from k)</td><td>2850&ndash;3100</td></tr><tr><td>C&ndash;D</td><td>2.85</td><td>2200</td><td>2100&ndash;2250</td></tr><tr><td>C&ndash;O</td><td>10.7</td><td>1100</td><td>1000&ndash;1300</td></tr><tr><td>C=O</td><td>10.7</td><td>1700</td><td>1650&ndash;1750</td></tr><tr><td>C&equiv;C</td><td>11.5</td><td>2100</td><td>2100&ndash;2260</td></tr></tbody></table></div>
+<h4>Procedure</h4>
+
+<ol class="steps">
+  <li>Enter the atomic masses and compute the reduced mass for each bond.</li>
+  <li>Enter a force constant and compute the frequency and wavenumber.</li>
+  <li>Compare the prediction with the observed value and adjust k until they agree.</li>
+  <li>Repeat for the deuterated analogue with the same k.</li>
+  <li>Plot predicted against observed wavenumber and comment on the scatter.</li>
+</ol>
+
+<h4>Where the model fails</h4>
+
+<p>Hooke's law predicts evenly spaced levels and a single sharp line. Real spectra show overtones and a
+progression that converges, because the potential is anharmonic. The model also ignores coupling between
+adjacent bonds, which is why a group of vibrations appears as a set of coupled modes rather than independent
+stretches. Finally, hydrogen bonding lowers and broadens the O&ndash;H stretch in a way that no single force
+constant reproduces.</p>
+
+<div class="check"><b>Check yourself.</b> If the force constant doubles, by what factor does the wavenumber
+change? <b>Answer:</b> by &radic;2, because the frequency depends on the square root of k.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Write the formula relating vibrational frequency to force constant and reduced mass.</p></div><div class="tier"><b>5 marks</b><p>Explain why the C&ndash;D stretch appears at a lower wavenumber than the C&ndash;H stretch, even though the force constant is the same.</p></div><div class="tier"><b>10 marks</b><p>Using Hooke's law, calculate the force constant of a bond that absorbs at 1700&nbsp;cm<sup>&minus;1</sup> with a reduced mass of 1.1&nbsp;&times;&nbsp;10<sup>&minus;26</sup>&nbsp;kg, and discuss two reasons the model is only approximate.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write &nu; = (1/2&pi;)&radic;(k/&mu;) and define each symbol with its unit.</li><li>For the isotope shift, say k is unchanged and &mu; increases, so the frequency falls as 1/&radic;&mu;.</li><li>In the calculation, convert the wavenumber to frequency in Hz before forming &omega;.</li><li>Compute k = &mu;&omega;&sup2; and give the answer in N&nbsp;m<sup>&minus;1</sup>.</li><li>For the limitations, name anharmonicity and coupling between vibrations.</li></ol><p class="plan-note">The reduced mass is not the sum of the masses; it is the product over the sum. Using the sum gives a frequency that is too low by a large factor.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate the reduced mass of a C&ndash;O bond. <em>3 marks</em></li><li>Why does a triple bond absorb at higher wavenumber than a double bond? <em>4 marks</em></li><li>Why are overtones weaker than the fundamental? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="excite"><header><span class="tag">S9&ndash;S10 &middot; Practice</span><h2>Practical: excitation energy of an organic molecule</h2></header><div>
+<p>This practical measures the excitation energy of a conjugated organic molecule from its UV&ndash;visible
+spectrum and compares it with a simple quantum-mechanical model. The model is a particle in a one-dimensional
+box, and it works better than it has any right to.</p>
+
+<h4>The particle in a box</h4>
+
+<p>Treat the delocalised &pi; electrons as free particles confined to a chain of length L. The allowed energies
+are</p>
+
+<div class="eq">E = n^2 h^2 / (8 m L^2)
+n = 1, 2, 3, ...
+m = electron mass</div>
+
+<p>For a conjugated molecule with N &pi; electrons, the lowest N/2 levels are filled, and the first excitation
+promotes an electron from level N/2 to level N/2 + 1. The energy gap is therefore</p>
+
+<div class="eq">delta E = (N + 1) h^2 / (8 m L^2)
+lambda = h c / delta E
+longer chain -> smaller gap</div>
+
+<p>The box length is approximated as the number of bonds in the conjugated chain times the average bond length,
+about 0.14&nbsp;nm. That is crude &mdash; the chain is not a straight line and the potential is not a square
+well &mdash; but the trend is captured correctly.</p>
+
+<h4>Worked: butadiene</h4>
+
+<p>Butadiene has four &pi; electrons and three conjugated C&ndash;C bonds, so L = 3&nbsp;&times;&nbsp;0.14 =
+0.42&nbsp;nm. With N = 4:</p>
+
+<div class="eq">delta E = 5 h^2 / (8 m L^2)
+L = 4.2e-10 m
+delta E = 1.4e-18 J = 8.7 eV
+lambda = 1240 / 8.7 = 143 nm</div>
+
+<p>The observed value is 217&nbsp;nm, so the box model underestimates the wavelength. The reason is that the
+electrons are not confined to a hard-walled box; the potential is periodic and the effective mass is not the
+free-electron mass. Using a longer effective box length brings the prediction close to the observation, which is
+the usual calibration of the model.</p>
+
+<div class="tw"><table><caption>Conjugated molecules and their absorption maxima</caption><thead><tr><th>Molecule</th><th>&pi; electrons</th><th>Observed &lambda;max / nm</th><th>Colour</th></tr></thead><tbody><tr><td>ethene</td><td>2</td><td>170</td><td>colourless</td></tr><tr><td>butadiene</td><td>4</td><td>217</td><td>colourless</td></tr><tr><td>hexatriene</td><td>6</td><td>258</td><td>colourless</td></tr><tr><td>octatetraene</td><td>8</td><td>290</td><td>colourless</td></tr><tr><td>&beta;-carotene</td><td>22</td><td>450</td><td>orange</td></tr></tbody></table></div>
+<h4>Procedure</h4>
+
+<ol class="steps">
+  <li>Prepare a dilute solution of the compound in a transparent solvent.</li>
+  <li>Record the absorbance from 200 to 800&nbsp;nm and locate &lambda;max.</li>
+  <li>Convert &lambda;max to energy with E = 1240/&lambda;.</li>
+  <li>Count the conjugated bonds and estimate the box length.</li>
+  <li>Compute the particle-in-a-box prediction and compare.</li>
+</ol>
+
+<h4>Sources of error</h4>
+
+<p>The box length is the dominant uncertainty, because the energy depends on its square. Solvent shifts move
+&lambda;max by 10&ndash;20&nbsp;nm, so the solvent must be stated. Conjugation may be interrupted by a
+non-planar twist, which shortens the effective box. And the model ignores electron&ndash;electron repulsion,
+which is substantial in a real polyene.</p>
+
+<div class="eq">energy depends on 1/L^2
+10% error in L -> 20% error in E
+solvent shifts 10-20 nm</div>
+
+<div class="check"><b>Check yourself.</b> Why does &beta;-carotene absorb visible light while ethene does not?
+<b>Answer:</b> its conjugated chain is much longer, so the box is larger and the gap is smaller, moving the
+absorption from the ultraviolet into the blue and leaving the orange to be transmitted.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Write the energy levels of a particle in a one-dimensional box.</p></div><div class="tier"><b>5 marks</b><p>Explain why extending conjugation moves the absorption to longer wavelength.</p></div><div class="tier"><b>10 marks</b><p>Estimate &lambda;max for hexatriene using the particle-in-a-box model with L = 5&nbsp;&times;&nbsp;0.14&nbsp;nm, compare with the observed 258&nbsp;nm, and discuss the main reason for the difference.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write E = n&sup2;h&sup2;/(8mL&sup2;) and state that n is a positive integer.</li><li>For conjugation, say a longer box lowers the spacing of the levels, so the gap falls and the wavelength rises.</li><li>In the calculation, use six &pi; electrons and five conjugated bonds.</li><li>Compute &Delta;E from the formula, convert to eV, then &lambda; = 1240/E.</li><li>For the difference, say the square-well model ignores the periodic potential and electron repulsion, and the true effective box is longer.</li></ol><p class="plan-note">Count the &pi; electrons, not the atoms. Each double bond contributes two; a conjugated chain of k double bonds has 2k electrons and a gap proportional to (2k+1).</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>How many &pi; electrons does octatetraene have? <em>2 marks</em></li><li>Why does the particle-in-a-box model underestimate the wavelength? <em>4 marks</em></li><li>Predict the effect of twisting one bond out of conjugation. <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="viva"><header><span class="tag">S14&ndash;S15 &middot; Practice</span><h2>Viva: questions and answers</h2></header><div>
+<p>The viva is short, but it rewards precision. The questions below are the ones most often asked, with the
+answer in the form a examiner wants: a definition, a reason, and one example. Rehearse the formulas separately,
+because they are the part that cannot be improvised.</p>
+
+<h4>Core formulas</h4>
+
+<div class="tw"><table><caption>Formulas to know without hesitation</caption><thead><tr><th>Quantity</th><th>Formula</th><th>Unit</th></tr></thead><tbody><tr><td>photon energy</td><td>E = h&nu; = hc/&lambda;</td><td>J, eV</td></tr><tr><td>wavenumber</td><td>&nu;&#771; = 1/&lambda;</td><td>cm<sup>&minus;1</sup></td></tr><tr><td>Beer&ndash;Lambert</td><td>A = &epsilon;cl</td><td>dimensionless</td></tr><tr><td>vibration</td><td>&nu; = (1/2&pi;)&radic;(k/&mu;)</td><td>Hz</td></tr><tr><td>NMR resonance</td><td>h&nu; = &gamma;B<sub>0</sub>/2&pi;</td><td>Hz</td></tr><tr><td>chemical shift</td><td>&delta; = &Delta;&nu;/&nu;<sub>0</sub> &times; 10<sup>6</sup></td><td>ppm</td></tr><tr><td>band gap</td><td>E = 1240/&lambda;</td><td>eV</td></tr></tbody></table></div>
+<h4>Questions and model answers</h4>
+
+<ol class="steps">
+  <li><b>Why is the sky blue?</b> Rayleigh scattering, which varies as 1/&lambda;<sup>4</sup>, so blue light is
+  scattered far more than red. It is not absorption.</li>
+  <li><b>Why is a C=O stretch stronger than a C&ndash;C stretch?</b> The carbonyl has a much larger change in
+  dipole during the vibration, and intensity depends on that change.</li>
+  <li><b>Why does TMS sit at zero?</b> Its protons are highly shielded and equivalent, giving one sharp signal;
+  it is defined as the reference.</li>
+  <li><b>Why is a quartet found next to a triplet?</b> The two groups are coupled to each other: n+1 rule with
+  n = 3 and n = 2 respectively.</li>
+  <li><b>Why do NMR signals split at all?</b> Through-bond coupling to neighbouring nuclear spins, transmitted
+  by the bonding electrons.</li>
+  <li><b>Why is the n&rarr;&pi;* band weak?</b> The orbitals are orthogonal, so the transition is symmetry
+  forbidden and the molar absorptivity is low.</li>
+  <li><b>Why is an indirect band gap bad for LEDs?</b> The transition needs a phonon, so the radiative rate is
+  low and the material is a poor light emitter.</li>
+  <li><b>Why does a nanoparticle melt lower?</b> A large surface fraction raises the surface energy, so less
+  energy is needed to disorder the lattice.</li>
+  <li><b>Why does the reduced mass matter?</b> It sets the vibrational frequency; heavier atoms vibrate more
+  slowly.</li>
+  <li><b>Why is integration not concentration?</b> Integration gives the ratio of protons; concentration needs
+  the Beer&ndash;Lambert law and a calibration.</li>
+</ol>
+
+<h4>How to answer</h4>
+
+<p>Give the definition first, then the physical reason, then an example. If the question asks to compare, use a
+table or a pair of sentences with the same structure. If it asks to calculate, write the formula, substitute
+with units, and give the answer to three significant figures. Never leave a formula without its symbols
+defined; that is the easiest mark to lose.</p>
+
+<div class="eq">definition -> reason -> example
+formula -> substitution -> answer with units
+state assumptions before using them</div>
+
+<h4>Practical questions</h4>
+
+<p>Expect one question on each practical: why the pH meter is calibrated, why the Tauc plot uses a particular
+power, why conductometry resolves a mixture, why the infrared cell must be dry. The answer is always the same
+shape: what the instrument measures, what would go wrong without the step, and how you would detect the
+problem.</p>
+
+<div class="check"><b>Check yourself.</b> A viva asks why a spectrum was recorded in CDCl<sub>3</sub> rather than
+CHCl<sub>3</sub>. <b>Answer:</b> ordinary chloroform would give an enormous proton signal that swamps the sample;
+the deuterated solvent is invisible to <sup>1</sup>H NMR and provides the lock signal.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the formula for photon energy and define each symbol.</p></div><div class="tier"><b>5 marks</b><p>Explain why an NMR signal is split into a multiplet, and how the splitting pattern is predicted.</p></div><div class="tier"><b>10 marks</b><p>A spectrum shows a triplet at 1.2&nbsp;ppm (3H), a quartet at 4.1&nbsp;ppm (2H) and a singlet at 2.1&nbsp;ppm (3H). Identify the compound and justify each signal.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write the formula, define the symbols, and give the unit before substituting.</li><li>For splitting, say coupling to n equivalent neighbouring protons gives n+1 lines with Pascal intensities.</li><li>For the structure, recognise the ethyl group from the triplet/quartet pair and the acetyl methyl from the singlet.</li><li>Check the molecular formula and the integration ratio.</li><li>Name the compound and state one confirmatory IR band.</li></ol><p class="plan-note">In a viva, an answer without a reason is half an answer. Always say why the splitting is n+1, not just that it is.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is a singlet at 2.1&nbsp;ppm a methyl next to a carbonyl rather than an isolated methyl? <em>4 marks</em></li><li>What does a broad singlet near 2.5&nbsp;ppm usually indicate? <em>3 marks</em></li><li>Why does the chemical shift not depend on the spectrometer field? <em>4 marks</em></li></ul></div></div></div></section>
+<nav class="nav wrap" aria-label="Next unit"><a href="materials.html">← Materials Chemistry</a><a href="index.html">All units →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>

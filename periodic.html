@@ -1,35 +1,640 @@
 <!-- © 2026 Ajlikeadj · https://github.com/ajlikeadj · All rights reserved. Copying, editing or redistributing without written permission is not allowed. -->
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periodic Properties & Cheminformatics — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-periodic"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html" class=on>Periodic Properties & Cheminformatics</a><a href="thermo.html">Thermodynamics & Electrochemistry</a><a href="materials.html">Materials Chemistry</a><a href="spectro.html">Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 2 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Periodic Properties & <em>Cheminformatics</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><div class="pt" role="img" aria-label="Periods 1 to 3 coloured by electronegativity"><b style="background:hsl(128 62% 58%)">H</b><i></i><i></i><i></i><i></i><i></i><i></i><b class="n">He</b><b style="background:hsl(82 62% 58%)">Li</b><b style="background:hsl(104 62% 58%)">Be</b><b style="background:hsl(122 62% 58%)">B</b><b style="background:hsl(141 62% 58%)">C</b><b style="background:hsl(159 62% 58%)">N</b><b style="background:hsl(174 62% 58%)">O</b><b style="background:hsl(194 62% 58%)">F</b><b class="n">Ne</b><b style="background:hsl(80 62% 58%)">Na</b><b style="background:hsl(94 62% 58%)">Mg</b><b style="background:hsl(105 62% 58%)">Al</b><b style="background:hsl(116 62% 58%)">Si</b><b style="background:hsl(127 62% 58%)">P</b><b style="background:hsl(142 62% 58%)">S</b><b style="background:hsl(164 62% 58%)">Cl</b><b class="n">Ar</b></div><small>Electronegativity rises → and ↑ (amber low, teal high)</small></div></section><nav class="sub wrap" hidden><a href="#zeff">Effective nuclear charge and Slater’s rules</a><a href="#trends">Ionization energy, electron affinity, electronegativity, polarizability</a><a href="#zproblems">Tutorial: Zeff problems with solutions</a><a href="#edta">Practical: hardness of water by EDTA titration</a><a href="#cheminf">Basics of cheminformatics</a><a href="#rep">Representing molecules in two and three dimensions</a><a href="#smiles">The SMILES format</a><a href="#tools">Standard software tools</a><a href="#db">Chemical databases and how to use them</a><a href="#ai">Practical: AI classification model for drug toxicity</a></nav><section class="sec wrap rev" id="zeff"><header><span class="tag">S1 · Lecture</span><h2>Effective nuclear charge and Slater’s rules</h2></header><div><p>In a many-electron atom, an outer electron is attracted by the nucleus (+Z) but repelled by the other electrons, which partly cancel the attraction. This is <b>shielding</b>. The net pull actually felt is the effective nuclear charge:</p><div class="eq">Zeff = Z − S      (S = shielding or screening constant)</div><p>Slater gave simple rules to estimate S, so Zeff can be calculated for any electron.</p><h4>Slater’s rules</h4><ol class="steps"><li><b>Write the configuration in groups.</b>(1s)(2s,2p)(3s,3p)(3d)(4s,4p)(4d)(4f)(5s,5p)… Electrons to the right of the one considered do not shield it.</li><li><b>For an s or p electron (ns, np):</b><div class="eq">Same group:                  0.35 each (0.30 for 1s)
-Shell n − 1:                  0.85 each
-Shell n − 2 and lower:        1.00 each</div></li><li><b>For a d or f electron (nd, nf):</b><div class="eq">Same group:                  0.35 each
-All groups to the left:       1.00 each</div></li><li><b>Add up S and compute Zeff = Z − S.</b></li></ol><h4>Worked examples</h4><div class="eq">Na, 3s electron (Z = 11; 1s² 2s²2p⁶ 3s¹)
-  S = 8(0.85) + 2(1.00) = 8.8          Zeff = 2.2
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periodic Properties & Cheminformatics — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-periodic"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html" class=on>Periodic Properties & Cheminformatics</a><a href="thermo.html">Thermodynamics & Electrochemistry</a><a href="materials.html">Materials Chemistry</a><a href="spectro.html">Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 2 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Periodic Properties & <em>Cheminformatics</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><div class="pt" role="img" aria-label="Periods 1 to 3 coloured by electronegativity"><b style="background:hsl(128 62% 58%)">H</b><i></i><i></i><i></i><i></i><i></i><i></i><b class="n">He</b><b style="background:hsl(82 62% 58%)">Li</b><b style="background:hsl(104 62% 58%)">Be</b><b style="background:hsl(122 62% 58%)">B</b><b style="background:hsl(141 62% 58%)">C</b><b style="background:hsl(159 62% 58%)">N</b><b style="background:hsl(174 62% 58%)">O</b><b style="background:hsl(194 62% 58%)">F</b><b class="n">Ne</b><b style="background:hsl(80 62% 58%)">Na</b><b style="background:hsl(94 62% 58%)">Mg</b><b style="background:hsl(105 62% 58%)">Al</b><b style="background:hsl(116 62% 58%)">Si</b><b style="background:hsl(127 62% 58%)">P</b><b style="background:hsl(142 62% 58%)">S</b><b style="background:hsl(164 62% 58%)">Cl</b><b class="n">Ar</b></div><small>Electronegativity rises → and ↑ (amber low, teal high)</small></div></section><nav class="sub wrap" hidden><a href="#zeff">Effective nuclear charge and Slater’s rules</a><a href="#trends">Ionization energy, electron affinity, electronegativity, polarizability</a><a href="#zproblems">Tutorial: Zeff problems with solutions</a><a href="#edta">Practical: hardness of water by EDTA titration</a><a href="#cheminf">Basics of cheminformatics</a><a href="#rep">Representing molecules in two and three dimensions</a><a href="#smiles">The SMILES format</a><a href="#tools">Standard software tools</a><a href="#db">Chemical databases and how to use them</a><a href="#ai">Practical: AI classification model for drug toxicity</a></nav><section class="sec wrap rev" id="zeff"><header><span class="tag">S1 &middot; Lecture</span><h2>Effective nuclear charge and Slater's rules</h2></header><div>
+<p>An electron in the third shell of sodium does not feel a charge of +11. The ten electrons beneath it cancel most of
+the nucleus, and the outer electron feels something closer to +2. That reduced charge is the single number behind every
+periodic trend in this unit: size, ionisation energy, electronegativity and polarizability all follow from it, so it is
+worth computing properly before anything else.</p>
 
-Cl, 3p electron (Z = 17; 1s² 2s²2p⁶ 3s²3p⁵)
-  S = 6(0.35) + 8(0.85) + 2(1.00) = 10.9   Zeff = 6.1
+<h4>Why the nuclear charge is screened</h4>
 
-Zn (Z = 30), 4s electron:  S = 0.35 + 18(0.85) + 10(1.00) = 25.65   Zeff = 4.35
-Zn (Z = 30), 3d electron:  S = 9(0.35) + 18(1.00) = 21.15           Zeff = 8.85</div><p><b>What they show.</b> Across a period (Na 2.2 → Cl 6.1), Zeff rises because each new proton adds +1 but each new electron in the same shell shields only 0.35, so atoms shrink and hold electrons more tightly. Down a group, Zeff stays roughly constant but the outer electron sits in a larger shell, so size grows. In Zn the 3d electron feels more charge than the 4s, which is why 4s electrons are lost first when transition metals ionize.</p><p>Slater’s effective principal quantum number n* (n = 1, 2, 3, 4, 5, 6 → n* = 1, 2, 3, 3.7, 4.0, 4.2) allows a rough energy: E = −13.6 (Zeff/n*)² eV.</p></div></section><section class="sec wrap rev" id="trends"><header><span class="tag">S2 · Lecture</span><h2>Ionization energy, electron affinity, electronegativity, polarizability</h2></header><div><h4>Ionization energy (IE)</h4><p>Energy needed to remove the outermost electron from a gaseous atom: M(g) → M⁺(g) + e⁻. It rises with Zeff and falls with distance. First IE (eV) for period 2:</p><div class="eq">Li 5.39  Be 9.32  B 8.30  C 11.26  N 14.53  O 13.62  F 17.42  Ne 21.56</div><p><b>General rise</b>: Zeff increases. <b>B below Be</b>: B’s electron is in a 2p orbital, higher in energy and shielded by 2s. <b>O below N</b>: O has a paired 2p electron, and pair repulsion makes it easier to remove. <b>Down a group</b> (Li 5.39, Na 5.14, K 4.34 eV): larger radius, weaker pull. <b>Successive IEs</b> always increase, with a huge jump after the valence shell is emptied. Mg: 738, 1451, then 7733 kJ/mol, which shows that Mg is +2.</p><h4>Electron affinity (EA)</h4><p>Energy change when a gaseous atom gains an electron: X(g) + e⁻ → X⁻(g). Large negative values (energy released) are found for halogens. Cl (−349 kJ/mol) is more negative than F (−328) because F is so small that the extra electron suffers strong repulsion. N is near zero (the new electron must pair in a half-filled p subshell) and noble gases are positive (new electron needs a new shell).</p><h4>Electronegativity (χ)</h4><p>The ability of an atom in a bond to attract the shared electrons. <b>Pauling</b>: derived from bond energies (F 3.98, O 3.44, Cl 3.16, N 3.04, C 2.55, H 2.20, Na 0.93). <b>Mulliken</b>: the average of IE and EA. <b>Allred–Rochow</b>: based on Zeff and covalent radius r.</p><div class="eq">χ(Mulliken) = (IE + EA)/2        χ(A–R) = 0.359 Zeff/r² + 0.744</div><p>Use: a difference above about 1.7 suggests ionic bonding; 0.4 to 1.7 polar covalent; below 0.4 nearly pure covalent (C–H).</p><h4>Polarizability (α)</h4><p>How easily the electron cloud is distorted by an electric field (induced dipole μ = αE). It grows with atomic volume (≈ r³) and with the number of loosely held electrons, so it increases down a group and decreases across a period. Consequences: stronger London dispersion forces, hence higher boiling points down the noble-gas group (He 4 K, Ar 87 K, Xe 165 K), and by Fajans’ rules a large, easily polarized anion (I⁻) combined with a small, highly charged cation gives a more covalent bond.</p></div></section><section class="sec wrap rev" id="zproblems"><header><span class="tag">S3 · Tutorial</span><h2>Tutorial: Zeff problems with solutions</h2></header><div><ol class="steps"><li><b>C 2p electron (Z = 6; 1s² 2s²2p²).</b>S = 3(0.35) + 2(0.85) = 2.75, so Zeff = 3.25.</li><li><b>F 2p electron (Z = 9).</b>S = 6(0.35) + 2(0.85) = 3.80, so Zeff = 5.20. Compare with C: this is the reason F is much smaller and has a larger IE.</li><li><b>Mg 3s electron (Z = 12).</b>S = 0.35 + 8(0.85) + 2(1.00) = 9.15, so Zeff = 2.85.</li><li><b>K 4s electron (Z = 19).</b>S = 8(0.85) + 10(1.00) = 16.8, so Zeff = 2.2; with n* = 3.7 this explains why K’s IE is lower than Na’s.</li><li><b>Method.</b>Write the configuration → group the orbitals → pick the right rule (s/p vs d/f) → count → Zeff = Z − S → compare with neighbours.</li></ol><p>Check yourself: predict which of O²⁻, F⁻, Na⁺ has the largest radius. All have 10 electrons, so the one with the smallest Z has the smallest Zeff, and O²⁻ is largest.</p></div></section><section class="sec wrap rev" id="edta"><header><span class="tag">S4–S5 · Practice</span><h2>Practical: hardness of water by EDTA titration</h2></header><div><p><b>Idea.</b> Hardness comes from dissolved Ca²⁺ and Mg²⁺ salts. EDTA (H₄Y) is a six-point (hexadentate) chelating agent that wraps around a metal ion and binds it 1:1 whatever the charge: M²⁺ + H₂Y²⁻ → MY²⁻ + 2H⁺. Because H⁺ is released, the titration is carried out in a pH 10 buffer (NH₃/NH₄Cl).</p><ol class="steps"><li><b>Indicator.</b>Eriochrome Black T (EBT) is blue when free at pH 10, and wine-red when bound to Ca²⁺/Mg²⁺. EDTA binds the metal more strongly than EBT does, so at the end point it takes the metal from EBT and the colour changes from wine red to blue.</li><li><b>Standardize EDTA.</b>Titrate a known solution (e.g. standard CaCO₃ dissolved in HCl, or ZnSO₄) to find its exact molarity.</li><li><b>Titrate the water.</b>Pipette 50 mL of water, add 2 mL buffer and a few drops of EBT, and titrate with EDTA until the colour just turns blue. Repeat until concordant (±0.1 mL).</li><li><b>Calculate.</b><div class="eq">Hardness (ppm as CaCO₃) = M(EDTA) × V(EDTA, mL) × 100.09 × 1000 / V(sample, mL)
-Example: 0.01 M × 10.0 mL × 100.09 × 1000 / 50 mL = 200 ppm</div></li></ol><p><b>Interpretation</b> (approximate, WHO): under 60 ppm soft; 60–120 moderate; 120–180 hard; over 180 very hard. <b>Temporary hardness</b> (bicarbonates) is removed by boiling; <b>permanent</b> hardness (chlorides, sulfates) needs softening such as ion exchange. <b>Sources of error</b>: wrong pH, missing the faint end point, and traces of Fe or Cu that block the indicator.</p></div></section><section class="sec wrap rev" id="cheminf"><header><span class="tag">S6 · Lecture</span><h2>Basics of cheminformatics</h2></header><div><p><b>Cheminformatics</b> applies computer science to chemical problems: storing structures, searching them, calculating properties, and predicting behaviour of molecules without having to make each in the lab. A typical question: “out of 10 million candidate molecules, which few are likely to bind this protein and not be toxic?”</p><div class="eq">Molecule → computer-readable representation → descriptors → model → prediction → experiment</div><p>The key idea is that a molecule is a <b>graph</b>: atoms are nodes, bonds are edges, and labels carry atom type and bond order. Most algorithms work on this graph or numbers derived from it.</p><h4>Descriptors</h4><p>Numbers that describe a molecule: molecular weight, logP (oil/water preference), hydrogen-bond donors (HBD) and acceptors (HBA), polar surface area (TPSA), rotatable bonds, ring counts. Lipinski’s rule of five (oral drug-likeness): MW ≤ 500, logP ≤ 5, HBD ≤ 5, HBA ≤ 10. Aspirin (MW 180, HBD 1, HBA 4) passes easily.</p><h4>Where it is used</h4><p>Virtual screening and docking, QSAR (quantitative structure–activity relationships), ADMET prediction (absorption, distribution, metabolism, excretion, toxicity), reaction and retrosynthesis planning, and materials discovery. Similar structure often means similar property (the “similarity principle”), which is the foundation of the whole field.</p></div></section><section class="sec wrap rev" id="rep"><header><span class="tag">S7, S8 · Lecture & Tutorial</span><h2>Representing molecules in two and three dimensions</h2></header><div><h4>Ways to represent one molecule</h4><p><b>Molecular formula</b> (C₂H₆O) is ambiguous: ethanol and dimethyl ether both match. A <b>structural graph</b> fixes connectivity. A <b>connection table</b> lists atoms and bonds; the <b>adjacency matrix</b> for the heavy atoms of ethanol (C₁–C₂–O₃) is</p><div class="eq">     C1 C2 O3
-C1 [ 0  1  0 ]
-C2 [ 1  0  1 ]
-O3 [ 0  1  0 ]</div><p>Text strings (SMILES, InChI), bit-vector <b>fingerprints</b> (does the molecule contain substructure X?) and <b>3D coordinates</b> complete the list. Fingerprint similarity uses the Tanimoto coefficient T = c/(a + b − c) where a and b are the bits set in each molecule and c those set in both; 1 is identical, 0 is no overlap.</p><h4>Why 3D matters</h4><p>Binding, reactivity and spectra depend on shape: enantiomers have identical 2D graphs but different 3D shapes (and different biological effects). Flexible molecules exist as <b>conformers</b> by rotating about single bonds (torsion angles), and software searches for the lowest-energy ones using a force field such as MMFF94.</p><h4>Coordinates and geometry</h4><p>A 3D structure is a list of atoms with x, y, z in ångströms (XYZ format: atom count, title, then one line per atom). Bond lengths and angles are computed from coordinates:</p><div class="eq">d = √((x₂−x₁)² + (y₂−y₁)² + (z₂−z₁)²)
-cos θ = (u·v)/(|u||v|)   where u and v are the bond vectors from the central atom</div><p>Example, water: O (0, 0, 0), H₁ (0.757, 0.586, 0), H₂ (−0.757, 0.586, 0).</p><div class="eq">d(O–H) = √(0.757² + 0.586²) = 0.957 Å
-u·v = −0.573 + 0.343 = −0.230,  |u||v| = 0.916
-cos θ = −0.251  →  θ = 104.5°</div><p>Other 3D formats: MOL/SDF (coordinates plus bonds), MOL2, PDB (proteins). Internal coordinates (Z-matrix) describe geometry through bond lengths, angles and torsions instead. Practice (S9–S10): sketch a molecule, export a 2D MOL file, generate a 3D conformer, optimize it, and measure one bond length and one angle.</p></div></section><section class="sec wrap rev" id="smiles"><header><span class="tag">S11 · Lecture</span><h2>The SMILES format</h2></header><div><p>SMILES (Simplified Molecular Input Line Entry System) writes a molecular graph as a short text string by walking through the atoms.</p><ol class="steps"><li><b>Atoms.</b>Organic-subset atoms (B, C, N, O, P, S, F, Cl, Br, I) are written plainly, with hydrogen counts filled in from normal valence. Others go in brackets: [Na+], [NH4+], [O-], [13C].</li><li><b>Bonds.</b>Single is implied (or −), double =, triple #, aromatic bonds are implied between lowercase atoms.</li><li><b>Branches.</b>Parentheses: CC(C)C is isobutane.</li><li><b>Rings.</b>Match digits: the two atoms labelled 1 are bonded. C1CCCCC1 is cyclohexane; benzene is c1ccccc1 (lowercase = aromatic).</li><li><b>Stereo.</b>@ and @@ give chirality (viewed from the first neighbour, the others go anticlockwise or clockwise); / and \ give double-bond E/Z.</li><li><b>Disconnected parts.</b>A dot, e.g. [Na+].[Cl-].</li></ol><div class="eq">methane          C                    ethanol        CCO
-acetic acid      CC(=O)O              acetonitrile   CC#N
-acetone          CC(=O)C              L-alanine      N[C@@H](C)C(=O)O
-paracetamol      CC(=O)Nc1ccc(O)cc1   aspirin        CC(=O)Oc1ccccc1C(=O)O
-caffeine         Cn1cnc2c1c(=O)n(C)c(=O)n2C</div><p><b>Reading acetic acid CC(=O)O:</b> C (methyl) → C (carbonyl carbon) with a branch (=O) double-bonded oxygen → O (hydroxyl). <b>Non-uniqueness:</b> CCO and OCC are both ethanol. Software applies a canonicalization algorithm so each molecule has one canonical SMILES, which is crucial for finding duplicates in databases. InChI is a related standard identifier that is unique by design.</p></div></section><section class="sec wrap rev" id="tools"><header><span class="tag">S12 · Lecture</span><h2>Standard software tools</h2></header><div><p><b>RDKit</b> (open-source Python/C++): reads SMILES and files, draws structures, calculates descriptors and fingerprints, performs substructure search and generates 3D conformers. <b>Open Babel</b>: converts between over 100 chemical file formats. <b>Avogadro, PyMOL, ChimeraX</b>: build and visualize in 3D. <b>MarvinSketch, ChemDraw</b>: drawing. <b>AutoDock Vina</b>: docking of ligands into proteins. <b>ORCA, Gaussian</b>: quantum-chemical calculations. <b>scikit-learn, PyTorch</b>: machine-learning models.</p><div class="eq">from rdkit import Chem
+<p>The electrons in a many-electron atom do not see the bare nucleus, because each electron is repelled by every other
+one. The repulsion is not spread evenly: an electron in the same shell is on average the same distance away, so it
+shields poorly, while an electron in an inner shell sits between the outer electron and the nucleus and shields almost
+completely. The bookkeeping is</p>
+
+<div class="eq">Z_eff = Z - S
+Z = nuclear charge (protons)
+S = shielding from all other electrons</div>
+
+<p>Z<sub>eff</sub> is not a measured quantity. It is a model parameter, chosen so that a one-electron calculation
+reproduces the energy of the real many-electron atom. Slater's rules give S from the configuration alone, to about 10%
+accuracy, which is enough to explain every trend and to rank orbitals.</p>
+
+<h4>Slater's rules</h4>
+
+<p>Write the configuration in groups, then apply the rules group by group:</p>
+
+<div class="eq">(1s) (2s,2p) (3s,3p) (3d) (4s,4p)
+(4d) (4f) (5s,5p) ...</div>
+
+<p>For an electron in an <b>ns or np</b> orbital:</p>
+
+<ol class="steps">
+  <li><b>Other electrons in the same group</b> count 0.35 each. The exception is the 1s pair, where the partner counts
+  0.30.</li>
+  <li><b>Electrons in the shell n &minus; 1</b> count 0.85 each.</li>
+  <li><b>Electrons in shells n &minus; 2 and lower</b> count 1.00 each.</li>
+  <li><b>Electrons to the right</b> of the group, in higher shells, contribute nothing.</li>
+</ol>
+
+<p>For an electron in an <b>nd or nf</b> orbital the rule is simpler:</p>
+
+<div class="eq">same group (nd or nf):        0.35 each
+everything to the left:       1.00 each</div>
+
+<p>That asymmetry is the whole explanation of the 4s/3d ordering. A 3d electron is shielded by every 4s and 4p electron
+at the full rate, while a 4s electron is shielded by the 3d electrons at only 0.85, so the 4s electron feels the larger
+charge and is held more tightly.</p>
+
+<div class="tw"><table><caption>Shielding contributed by each group, for an ns or np electron</caption><thead><tr><th>Group of the electron being considered</th><th>Same group</th><th>n &minus; 1 shell</th><th>n &minus; 2 and lower</th></tr></thead><tbody><tr><td>1s</td><td>0.30 (the other 1s electron)</td><td>&mdash;</td><td>&mdash;</td></tr><tr><td>2s, 2p</td><td>0.35</td><td>0.85 (the 1s pair)</td><td>&mdash;</td></tr><tr><td>3s, 3p</td><td>0.35</td><td>0.85 (the 2s2p shell)</td><td>1.00 (the 1s pair)</td></tr><tr><td>4s, 4p</td><td>0.35</td><td>0.85 (the 3s3p shell)</td><td>1.00 (1s, 2s2p, 3d)</td></tr><tr><td>nd, nf</td><td>0.35</td><td>1.00 for all groups to the left</td><td>1.00</td></tr></tbody></table></div>
+<h4>Three worked values</h4>
+
+<div class="eq">Na (Z = 11), 3s electron
+  1s2 | 2s2 2p6 | 3s1
+  S = 8(0.85) + 2(1.00) = 8.80
+  Zeff = 11 - 8.80 = 2.20
+
+Cl (Z = 17), 3p electron
+  1s2 | 2s2 2p6 | 3s2 3p5
+  S = 6(0.35) + 8(0.85) + 2(1.00) = 10.90
+  Zeff = 17 - 10.90 = 6.10
+
+Zn (Z = 30), 4s electron
+  ...3s2 3p6 3d10 | 4s2
+  S = 1(0.35) + 18(0.85) + 10(1.00) = 25.65
+  Zeff = 30 - 25.65 = 4.35
+
+Zn (Z = 30), 3d electron
+  S = 9(0.35) + 18(1.00) = 21.15
+  Zeff = 30 - 21.15 = 8.85</div>
+
+<p>Read the sodium and chlorine numbers together. Going from Na to Cl adds seven protons, but each added electron sits
+in the same shell and screens only 0.35, so Z<sub>eff</sub> rises by about 0.55 per element. The outer electrons are
+pulled in harder and harder along the period, which is why the atoms shrink and the ionisation energy climbs.</p>
+
+<p>The zinc pair is the interesting one. The 3d electron feels 8.85, more than twice what the 4s electron feels, so the
+3d shell is deeper in energy once it is occupied. That is why Zn<sup>2+</sup> is [Ar]3d<sup>10</sup> and not
+[Ar]3d<sup>8</sup>4s<sup>2</sup>, and why transition metals lose the 4s electrons first.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="Bar chart of effective nuclear charge and line of first ionisation energy across period 2" xmlns="http://www.w3.org/2000/svg"><line x1="44.0" y1="296.0" x2="571.5" y2="296.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="44.0" y1="296.0" x2="44.0" y2="44.0" style="stroke:var(--paper)" stroke-width="1.8"/><text x="36.0" y="60.2" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">Zeff</text><text x="565.3" y="286.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">atom</text><rect x="94.9" y="249.2" width="20.9" height="46.8" style="fill:var(--a)" fill-opacity="0.30"/><text x="105.3" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">Li</text><rect x="156.2" y="225.8" width="20.9" height="70.2" style="fill:var(--a)" fill-opacity="0.30"/><text x="166.7" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">Be</text><rect x="217.6" y="202.4" width="20.9" height="93.6" style="fill:var(--a)" fill-opacity="0.30"/><text x="228.0" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">B</text><rect x="278.9" y="179.0" width="20.9" height="117.0" style="fill:var(--a)" fill-opacity="0.30"/><text x="289.3" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">C</text><rect x="340.2" y="155.6" width="20.9" height="140.4" style="fill:var(--a)" fill-opacity="0.30"/><text x="350.7" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">N</text><rect x="401.6" y="132.2" width="20.9" height="163.8" style="fill:var(--a)" fill-opacity="0.30"/><text x="412.0" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">O</text><rect x="462.9" y="108.8" width="20.9" height="187.2" style="fill:var(--a)" fill-opacity="0.30"/><text x="473.3" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">F</text><rect x="524.2" y="85.4" width="20.9" height="210.6" style="fill:var(--a)" fill-opacity="0.30"/><text x="534.7" y="313.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">Ne</text><path d="M105.3 239.4L166.7 198.1L228.0 208.8L289.3 177.8L350.7 143.4L412.0 153.0L473.3 113.1L534.7 69.6" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="105.3" cy="239.4" r="3.6" style="fill:var(--a)"/><circle cx="166.7" cy="198.1" r="3.6" style="fill:var(--a)"/><circle cx="228.0" cy="208.8" r="3.6" style="fill:var(--a)"/><circle cx="289.3" cy="177.8" r="3.6" style="fill:var(--a)"/><circle cx="350.7" cy="143.4" r="3.6" style="fill:var(--a)"/><circle cx="412.0" cy="153.0" r="3.6" style="fill:var(--a)"/><circle cx="473.3" cy="113.1" r="3.6" style="fill:var(--a)"/><circle cx="534.7" cy="69.6" r="3.6" style="fill:var(--a)"/><text x="578.5" y="258.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">4</text><text x="578.5" y="216.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">8</text><text x="578.5" y="174.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">12</text><text x="578.5" y="132.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">16</text><text x="578.5" y="90.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">20</text><text x="578.5" y="48.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">24</text><text x="578.5" y="30.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">eV</text><text x="53.8" y="54.1" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">line: first IE, right axis</text><text x="53.8" y="75.7" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">dips at B (2p) and O (pairing)</text></svg><figcaption><b>Slater charge and first ionisation energy across period 2.</b> The bars are the effective nuclear charge felt by the 2s or 2p electron, rising by about 0.65 per proton because a same-shell electron screens only 0.35. The ionisation energy follows the same upward path, with the two classic dips: boron falls below beryllium because its electron occupies a 2p orbital, and oxygen falls below nitrogen because its fourth 2p electron must pair, and pairing costs repulsion.</figcaption></figure>
+
+<h4>From shielding to an energy</h4>
+
+<p>Slater also gives an effective principal quantum number n*, and with it a one-electron estimate of the orbital
+energy in electronvolts:</p>
+
+<div class="eq">n  = 1, 2, 3, 4, 5, 6
+n* = 1, 2, 3, 3.7, 4.0, 4.2
+E = -13.6 (Zeff/n*)^2  eV</div>
+
+<p>For the sodium 3s electron this gives &minus;13.6(2.20/3)&sup2; = &minus;7.3&nbsp;eV, against a measured first
+ionisation energy of 5.1&nbsp;eV. The agreement is rough, because Slater's rules ignore the detailed shape of the
+radial functions, but the ordering of levels is right &mdash; and ordering is what chemistry needs.</p>
+
+<h4>What the rules cannot do</h4>
+
+<p>Slater's rules are a fit, not a theory. They fail for heavy elements, where relativistic contraction changes the
+6s and 6p energies, and they cannot predict the fine details of term splitting. What they do is give a defensible
+number in an exam and a mental model everywhere else: charge concentrates along a period, and distance grows down a
+group.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define effective nuclear charge and state Slater's formula for a 3p electron.</p></div><div class="tier"><b>5 marks</b><p>Calculate Zeff for the 3s electron of sodium and the 3p electron of chlorine, and use the two values to explain the decrease in atomic radius across period 3.</p></div><div class="tier"><b>10 marks</b><p>Calculate Zeff for the 4s and 3d electrons of zinc and explain, using your values, why the 4s electrons are lost first when zinc forms Zn<sup>2+</sup>.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write the configuration in Slater groups first, with vertical bars between them; marks are given for the grouping, not only the sum.</li><li>Apply the constants one group at a time: same group 0.35, n &minus; 1 shell 0.85, lower shells 1.00.</li><li>Show S with the arithmetic visible, then subtract from Z. A bare answer with no working scores at most half.</li><li>For the trend, say explicitly that Z rises by 1 while S rises by only 0.35, so Zeff rises by 0.65 per element.</li><li>For zinc, compute both values and state which is larger; then note that the higher-Zeff orbital is lower in energy once occupied.</li></ol><p class="plan-note">The usual mistake is to count the 3d electrons at 0.85 for the 4s electron. The 3d group is n &minus; 1 for 4s, so 0.85 is right there &mdash; but for the 3d electron itself every group to the left counts 1.00, including 4s.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate Zeff for the 4s electron of potassium (Z = 19). <em>4 marks</em></li><li>Explain why Zeff barely changes down group 1, yet the atoms get much larger. <em>4 marks</em></li><li>Use Slater's rules to find which of the 3d and 4s electrons in iron (Z = 26) feels the larger charge. <em>6 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="trends"><header><span class="tag">S2 &middot; Lecture</span><h2>Ionisation energy, electron affinity, electro&shy;negativity, polariz&shy;ability</h2></header><div>
+<p>Four properties carry almost all of the periodic table's predictive power: ionisation energy, electron affinity,
+electronegativity and polarizability. Each is a different way of asking the same question &mdash; how tightly does this
+atom hold its electrons? &mdash; so once the trend in Z<sub>eff</sub> is known, all four follow.</p>
+
+<h4>Ionisation energy</h4>
+
+<p>The first ionisation energy is the energy needed to remove the most loosely held electron from a gaseous atom:</p>
+
+<div class="eq">M(g) -> M+(g) + e-      IE1 endothermic
+M+(g) -> M2+(g) + e-      IE2 > IE1, always</div>
+
+<p>Three factors set the size of IE<sub>1</sub>: the charge the electron feels (higher Z<sub>eff</sub> means higher
+IE), the distance from the nucleus (larger n means lower IE), and the price of unpairing or breaking into a stable
+subshell. The values for period 2 show all three at work.</p>
+
+<div class="tw"><table><caption>First ionisation energy across period 2, in eV</caption><thead><tr><th>Li</th><th>Be</th><th>B</th><th>C</th><th>N</th><th>O</th><th>F</th><th>Ne</th></tr></thead><tbody><tr><td>5.39</td><td>9.32</td><td>8.30</td><td>11.26</td><td>14.53</td><td>13.62</td><td>17.42</td><td>21.56</td></tr></tbody></table></div>
+<p>The general rise is the Z<sub>eff</sub> trend. The two dips are the examinable part:</p>
+
+<ol class="steps">
+  <li><b>Boron below beryllium.</b> Boron's fifth electron goes into a 2p orbital rather than a 2s. The 2p is higher
+  in energy and is shielded by the 2s pair, so it comes off more easily than beryllium's 2s electron, even though boron
+  has one more proton.</li>
+  <li><b>Oxygen below nitrogen.</b> Nitrogen is 2p<sup>3</sup>, with one electron in each p orbital and no pairing.
+  Oxygen is 2p<sup>4</sup>, so one orbital holds a pair. The two electrons in that orbital repel, and the repulsion
+  pays part of the cost of removal.</li>
+</ol>
+
+<p>Down a group the opposite happens: lithium 5.39, sodium 5.14, potassium 4.34&nbsp;eV. Z<sub>eff</sub> on the outer
+electron is nearly constant, but n rises, so the electron sits further out and is easier to remove. Distance beats
+charge.</p>
+
+<h4>Successive ionisation energies</h4>
+
+<p>The second IE is always larger than the first, because a positive ion holds its remaining electrons more tightly.
+The useful information is in the <em>jumps</em>: a sudden increase by a factor of five or more means the electron has
+been taken from a closed inner shell.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="Log plot of successive ionisation energies for sodium and magnesium" xmlns="http://www.w3.org/2000/svg"><line x1="46.0" y1="294.0" x2="574.4" y2="294.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="46.0" y1="294.0" x2="46.0" y2="46.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="46.0" y1="232.0" x2="574.4" y2="232.0" style="stroke:var(--line)" stroke-width="1.0" stroke-dasharray="3 4"/><text x="38.0" y="236.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">1</text><line x1="46.0" y1="154.5" x2="574.4" y2="154.5" style="stroke:var(--line)" stroke-width="1.0" stroke-dasharray="3 4"/><text x="38.0" y="158.5" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">10</text><line x1="46.0" y1="77.0" x2="574.4" y2="77.0" style="stroke:var(--line)" stroke-width="1.0" stroke-dasharray="3 4"/><text x="38.0" y="81.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">100</text><text x="40.1" y="46.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">kJ/mol</text><path d="M75.4 255.6L124.3 180.9L173.2 166.9L222.1 156.1L271.1 144.8L320.0 137.4L368.9 131.0L417.9 123.0L466.8 118.7L515.7 65.3L564.6 61.4" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/><circle cx="75.4" cy="255.6" r="3.2" style="fill:var(--a)"/><circle cx="124.3" cy="180.9" r="3.2" style="fill:var(--a)"/><circle cx="173.2" cy="166.9" r="3.2" style="fill:var(--a)"/><circle cx="222.1" cy="156.1" r="3.2" style="fill:var(--a)"/><circle cx="271.1" cy="144.8" r="3.2" style="fill:var(--a)"/><circle cx="320.0" cy="137.4" r="3.2" style="fill:var(--a)"/><circle cx="368.9" cy="131.0" r="3.2" style="fill:var(--a)"/><circle cx="417.9" cy="123.0" r="3.2" style="fill:var(--a)"/><circle cx="466.8" cy="118.7" r="3.2" style="fill:var(--a)"/><circle cx="515.7" cy="65.3" r="3.2" style="fill:var(--a)"/><circle cx="564.6" cy="61.4" r="3.2" style="fill:var(--a)"/><path d="M75.4 242.2L124.3 219.5L173.2 163.2L222.1 152.7L271.1 144.1L320.0 134.7L368.9 128.4L417.9 122.8L466.8 115.7L515.7 111.9L564.6 59.1" fill="none" fill-opacity="1.0" style="stroke:var(--muted)" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/><circle cx="75.4" cy="242.2" r="3.2" style="fill:var(--muted)"/><circle cx="124.3" cy="219.5" r="3.2" style="fill:var(--muted)"/><circle cx="173.2" cy="163.2" r="3.2" style="fill:var(--muted)"/><circle cx="222.1" cy="152.7" r="3.2" style="fill:var(--muted)"/><circle cx="271.1" cy="144.1" r="3.2" style="fill:var(--muted)"/><circle cx="320.0" cy="134.7" r="3.2" style="fill:var(--muted)"/><circle cx="368.9" cy="128.4" r="3.2" style="fill:var(--muted)"/><circle cx="417.9" cy="122.8" r="3.2" style="fill:var(--muted)"/><circle cx="466.8" cy="115.7" r="3.2" style="fill:var(--muted)"/><circle cx="515.7" cy="111.9" r="3.2" style="fill:var(--muted)"/><circle cx="564.6" cy="59.1" r="3.2" style="fill:var(--muted)"/><text x="75.4" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">1</text><text x="124.3" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2</text><text x="173.2" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">3</text><text x="222.1" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">4</text><text x="271.1" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">5</text><text x="320.0" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">6</text><text x="368.9" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">7</text><text x="417.9" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">8</text><text x="466.8" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">9</text><text x="515.7" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">10</text><text x="564.6" y="310.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">11</text><text x="320.0" y="327.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">ionisation number</text><text x="72.9" y="72.4" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">jump after the 1st electron</text><text x="72.9" y="111.1" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">jump after the 2nd electron</text><line x1="476.6" y1="230.4" x2="497.1" y2="230.4" style="stroke:var(--a)" stroke-width="2.0"/><text x="502.0" y="227.3" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">Na</text><line x1="476.6" y1="261.4" x2="497.1" y2="261.4" style="stroke:var(--muted)" stroke-width="2.0" stroke-dasharray="6 4"/><text x="502.0" y="258.4" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">Mg</text></svg><figcaption><b>Successive ionisation energies of sodium and magnesium, on a logarithmic scale.</b> Sodium climbs gently for the first electron, then leaps by a factor of nine: the second electron must come out of the neon core. Magnesium leaps one step later, after the third electron, which is why magnesium is +2 in every compound. The gap in the sequence is the cheapest experimental proof of the shell structure.</figcaption></figure>
+
+<p>Magnesium is the textbook case: 738, 1451, 7733, 10&nbsp;540&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>. The third value is
+more than five times the second, so the third electron must come from the neon core, and the valence is 2. Sodium jumps
+one step earlier, after the first electron, so its valence is 1. Reading a valence off a table of successive ionisation
+energies is a standard exam question, and the answer is always the number of electrons before the jump.</p>
+
+<h4>Electron affinity</h4>
+
+<p>Electron affinity is the energy change when a gaseous atom gains an electron:</p>
+
+<div class="eq">X(g) + e- -> X-(g)      EA = -dH
+
+Cl   -349 kJ/mol        F   -328 kJ/mol
+O    -141 kJ/mol        N    about 0</div>
+
+<p>Chlorine is more exothermic than fluorine even though fluorine is smaller and should attract the electron more
+strongly. The reason is that fluorine is so small that the incoming electron is forced into a region already crowded by
+seven others; the repulsion outweighs the extra attraction. Nitrogen is almost zero because the new electron must pair
+in a half-filled 2p subshell, and the pairing energy cancels the attraction.</p>
+
+<h4>Electro&shy;negativity</h4>
+
+<p>Electronegativity is the power of an atom in a molecule to attract the shared electrons. It is not a property of an
+isolated atom, and it is not measured directly; three scales are in use.</p>
+
+<div class="tw"><table><caption>Three electronegativity scales and what each measures</caption><thead><tr><th>Scale</th><th>Definition</th><th>Range</th><th>Comment</th></tr></thead><tbody><tr><td>Pauling</td><td>From bond energies: <br>&Delta; = 0.102&radic;(D<sub>AB</sub> &minus; &frac12;(D<sub>AA</sub> + D<sub>BB</sub>))</td><td>0.7 to 4.0</td><td>The one used in chemistry; F = 4.0</td></tr><tr><td>Mulliken</td><td>Half the sum of IE and EA: <br>&chi; = &frac12;(IE + EA)</td><td>arbitrary</td><td>Best theoretical basis, same trends</td></tr><tr><td>Allred&ndash;Rochow</td><td>From Zeff and covalent radius: <br>&chi; = 0.359 Z<sub>eff</sub>/r&sup2; + 0.744</td><td>0.7 to 4.0</td><td>Shows the link to this unit's first section</td></tr></tbody></table></div>
+<p>All three give the same pattern, which is the point: electronegativity rises across a period with Z<sub>eff</sub>
+and falls down a group with distance. Fluorine is the maximum at 4.0, caesium the minimum at 0.7. A bond between atoms
+differing by more than about 1.7 is usually described as ionic; below that it is polar covalent. The trend also
+explains why the &ldquo;metallic&rdquo; elements sit at the bottom left: low electronegativity means they give electrons
+away.</p>
+
+<h4>Polariz&shy;ability</h4>
+
+<p>Polarizability, &alpha;, measures how far an electron cloud distorts in an applied field. Large, diffuse clouds
+distort easily, so &alpha; increases down a group: F<sup>&minus;</sup> is hardly polarizable, I<sup>&minus;</sup> is
+very polarizable. It increases with charge for anions and decreases for cations.</p>
+
+<p>Polarizability is the property behind three apparently unrelated facts. It gives the London dispersion force, which
+is why iodine is a solid and fluorine a gas. It explains soft and hard acid&ndash;base behaviour: Ag<sup>+</sup> is
+large and polarizable, so it binds soft bases such as I<sup>&minus;</sup> and S<sup>2&minus;</sup> strongly, which is
+why silver iodide is insoluble while silver fluoride dissolves. And it explains Fajans' rules, the set of conditions
+under which an ionic bond becomes covalent: a small, highly charged cation next to a large, polarizable anion
+polarizes it enough to share electron density, so AlCl<sub>3</sub> is covalent while NaCl is ionic.</p>
+
+<div class="tw"><table><caption>The four trends in one table</caption><thead><tr><th>Property</th><th>Across a period</th><th>Down a group</th><th>Controlling factor</th></tr></thead><tbody><tr><td>Atomic radius</td><td>decreases</td><td>increases</td><td>Z<sub>eff</sub> up, n up</td></tr><tr><td>Ionisation energy</td><td>increases (dips at B, O)</td><td>decreases</td><td>Z<sub>eff</sub> and n</td></tr><tr><td>Electron affinity</td><td>increases (F &gt; Cl)</td><td>decreases</td><td>Z<sub>eff</sub>, crowding</td></tr><tr><td>Electronegativity</td><td>increases</td><td>decreases</td><td>Z<sub>eff</sub> over r&sup2;</td></tr><tr><td>Polarizability</td><td>decreases</td><td>increases</td><td>volume of the electron cloud</td></tr><tr><td>Metallic character</td><td>decreases</td><td>increases</td><td>ease of losing an electron</td></tr></tbody></table></div>
+<div class="check"><b>Check yourself.</b> Why is the second ionisation energy of calcium larger than the first, but the
+third enormously larger still? <b>Answer:</b> the second electron comes from the same 4s shell, so the increase is
+modest; the third must break into the argon core, which costs about ten times as much.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define first ionisation energy and electron affinity, including the state of the species.</p></div><div class="tier"><b>5 marks</b><p>Explain the trend in first ionisation energy across period 2, including the anomalies at boron and oxygen.</p></div><div class="tier"><b>10 marks</b><p>The successive ionisation energies of an element are 590, 1145, 4912, 6491 and 8153&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>. Identify the group, and explain the trend in electronegativity down that group.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Every definition needs three parts: gaseous state, energy, and the equation written out.</li><li>For the period 2 trend, state the Z<sub>eff</sub> rise first, then treat each anomaly as its own short paragraph with the configuration quoted.</li><li>For boron: 2p is higher than 2s and is shielded by it. For oxygen: the fourth 2p electron pairs, and pairing repulsion lowers IE.</li><li>For the ionisation table, find the jump: here it comes after the second electron, so the element has two valence electrons and sits in group 2.</li><li>Then say that electronegativity falls down the group because the valence shell moves further from the nucleus while Z<sub>eff</sub> stays roughly constant.</li></ol><p class="plan-note">Do not call electron affinity &ldquo;the energy released when an atom gains an electron&rdquo; without a sign convention. State whether EA is defined as the enthalpy change or its negative, and stay consistent.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Explain why chlorine has a more negative electron affinity than fluorine. <em>4 marks</em></li><li>Estimate the electronegativity of an element with IE = 8.0&nbsp;eV and EA = 1.5&nbsp;eV on the Mulliken scale. <em>3 marks</em></li><li>Why is silver iodide insoluble in water while silver fluoride dissolves? Use polarizability in your answer. <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="zproblems"><header><span class="tag">S3 &middot; Tutorial</span><h2>Tutorial: Zeff problems with solutions</h2></header><div>
+<p>These four problems are the ones that recur in tutorials and in the exam. Each is worked in full, with the reasoning
+in the order a marker expects to see it.</p>
+
+<h4>Problem 1: the 4s electron of potassium</h4>
+
+<p>Potassium has Z = 19 and configuration 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>1</sup>.
+Find Z<sub>eff</sub> for the 4s electron.</p>
+
+<div class="eq">groups:  (1s2) (2s2 2p6) (3s2 3p6) (4s1)
+same group:   0 electrons at 0.35
+n - 1 shell:  8 electrons at 0.85  ->  6.80
+n - 2, lower: 10 electrons at 1.00 -> 10.00
+S = 16.80       Zeff = 19 - 16.80 = 2.20</div>
+
+<p>The answer is the same as for sodium, and that is the point: down group 1 the outer electron always feels about
++2.2, because each new shell adds eight electrons at 0.85 and eight at 1.00, which almost exactly cancels the extra
+protons. The atoms nevertheless grow, because the electron is in a larger shell. Two different causes produce the two
+different trends, and examiners award marks for keeping them apart.</p>
+
+<h4>Problem 2: 3d against 4s in iron</h4>
+
+<p>Iron is [Ar]3d<sup>6</sup>4s<sup>2</sup> with Z = 26. Compare the two orbitals.</p>
+
+<div class="eq">For a 3d electron:
+  same group:  5 x 0.35 = 1.75
+  left (1s..4s): 18 x 1.00 = 18.00
+  S = 19.75        Zeff = 26 - 19.75 = 6.25
+
+For a 4s electron:
+  same group:  1 x 0.35 = 0.35
+  n-1 (3s3p3d): 14 x 0.85 = 11.90
+  lower:      10 x 1.00 = 10.00
+  S = 22.25        Zeff = 26 - 22.25 = 3.75</div>
+
+<p>The 3d electron feels 6.25 and the 4s electron only 3.75. Before the 3d shell fills, the 4s orbital is lower in
+energy because its inner lobe penetrates the argon core; once the 3d shell is occupied, the 3d orbitals contract and
+drop below 4s. This is why iron(II) is [Ar]3d<sup>6</sup> and not [Ar]3d<sup>4</sup>4s<sup>2</sup>, and why the
+&ldquo;4s before 3d&rdquo; rule describes filling but not ionisation.</p>
+
+<h4>Problem 3: the isoelectronic series</h4>
+
+<p>Arrange N<sup>3&minus;</sup>, O<sup>2&minus;</sup>, F<sup>&minus;</sup>, Na<sup>+</sup>, Mg<sup>2+</sup> and
+Al<sup>3+</sup> in order of decreasing radius, and justify the order.</p>
+
+<p>All six have ten electrons, so the configuration is the same in every case and the only variable is Z.</p>
+
+<div class="eq">N3-  Z=7    O2-  Z=8    F-   Z=9
+Na+  Z=11   Mg2+ Z=12   Al3+ Z=13</div>
+
+<p>Radius falls as Z rises: N<sup>3&minus;</sup> 146, O<sup>2&minus;</sup> 140, F<sup>&minus;</sup> 133,
+Na<sup>+</sup> 102, Mg<sup>2+</sup> 72, Al<sup>3+</sup> 53.5&nbsp;pm. The physical statement is that the same ten
+electrons are being pulled by an increasing number of protons, so the cloud contracts. For the 2p electron the Slater
+value is S = 7(0.35) + 2(0.85) = 4.15, so Z<sub>eff</sub> runs from 2.85 in nitride to 8.85 in aluminium.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="Bar chart of ionic radius in the ten-electron isoelectronic series" xmlns="http://www.w3.org/2000/svg"><line x1="44.0" y1="286.0" x2="564.5" y2="286.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="44.0" y1="286.0" x2="44.0" y2="44.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="560.5" y1="286.0" x2="560.5" y2="44.0" style="stroke:var(--paper)" stroke-width="1.8"/><text x="53.5" y="54.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">r / pm</text><text x="560.5" y="31.2" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Zeff</text><rect x="66.1" y="78.2" width="34.7" height="207.8" style="fill:var(--a)" fill-opacity="0.28"/><text x="83.4" y="70.2" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">146</text><text x="83.4" y="303.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">N3-</text><text x="83.4" y="316.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Z=7</text><rect x="144.9" y="86.7" width="34.7" height="199.3" style="fill:var(--a)" fill-opacity="0.28"/><text x="162.3" y="78.7" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">140</text><text x="162.3" y="303.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">O2-</text><text x="162.3" y="316.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Z=8</text><rect x="223.8" y="96.7" width="34.7" height="189.3" style="fill:var(--a)" fill-opacity="0.28"/><text x="241.1" y="88.7" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">133</text><text x="241.1" y="303.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">F-</text><text x="241.1" y="316.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Z=9</text><rect x="302.7" y="140.8" width="34.7" height="145.2" style="fill:var(--a)" fill-opacity="0.28"/><text x="320.0" y="132.8" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">102</text><text x="320.0" y="303.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">Na+</text><text x="320.0" y="316.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Z=11</text><rect x="381.5" y="183.5" width="34.7" height="102.5" style="fill:var(--a)" fill-opacity="0.28"/><text x="398.9" y="175.5" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">72</text><text x="398.9" y="303.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">Mg2+</text><text x="398.9" y="316.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Z=12</text><rect x="460.4" y="209.8" width="34.7" height="76.2" style="fill:var(--a)" fill-opacity="0.28"/><text x="477.7" y="201.8" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">53.5</text><text x="477.7" y="303.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">Al3+</text><text x="477.7" y="316.0" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">Z=13</text><line x1="560.5" y1="209.6" x2="564.5" y2="209.6" style="stroke:var(--paper)" stroke-width="1.3"/><text x="567.5" y="213.6" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">3</text><line x1="560.5" y1="133.2" x2="564.5" y2="133.2" style="stroke:var(--paper)" stroke-width="1.3"/><text x="567.5" y="137.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">6</text><line x1="560.5" y1="56.7" x2="564.5" y2="56.7" style="stroke:var(--paper)" stroke-width="1.3"/><text x="567.5" y="60.7" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">9</text><path d="M83.4 213.4L162.3 187.9L241.1 162.5L320.0 111.5L398.9 86.0L477.7 60.6" fill="none" fill-opacity="1.0" style="stroke:var(--muted)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/><circle cx="83.4" cy="213.4" r="3.2" style="fill:var(--muted)"/><circle cx="162.3" cy="187.9" r="3.2" style="fill:var(--muted)"/><circle cx="241.1" cy="162.5" r="3.2" style="fill:var(--muted)"/><circle cx="320.0" cy="111.5" r="3.2" style="fill:var(--muted)"/><circle cx="398.9" cy="86.0" r="3.2" style="fill:var(--muted)"/><circle cx="477.7" cy="60.6" r="3.2" style="fill:var(--muted)"/></svg><figcaption><b>The isoelectronic series with ten electrons.</b> Every ion here has the same configuration, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>, so the only thing that changes is the nuclear charge. Going from N<sup>3&minus;</sup> to Al<sup>3+</sup> adds six protons while the electron count stays fixed, so Zeff rises (dashed line, right axis) and the radius falls by a factor of nearly three. This is the cleanest test of the idea that size is set by the balance of charge, not by the number of electrons.</figcaption></figure>
+
+<h4>Problem 4: which ion is more polariz&shy;able?</h4>
+
+<p>Compare Cl<sup>&minus;</sup> and F<sup>&minus;</sup>, and use the answer to explain why AgCl is much less soluble
+than AgF.</p>
+
+<p>Chloride is larger, so its charge cloud is held less tightly and distorts more easily: Cl<sup>&minus;</sup> is more
+polarizable than F<sup>&minus;</sup>. Silver ion is itself large and polarizable, so the pair Ag<sup>+</sup> and
+Cl<sup>&minus;</sup> polarize each other and the bond acquires covalent character; the resulting lattice is stronger
+than electrostatics alone would predict, and the solubility falls. In AgF the small, hard fluoride ion resists
+distortion, the bond stays ionic, and the salt dissolves readily. The same reasoning explains why AgI is insoluble
+still.</p>
+
+<div class="tw"><table><caption>Tutorial answers at a glance</caption><thead><tr><th>Question</th><th>Answer</th><th>One-line reason</th></tr></thead><tbody><tr><td>Z<sub>eff</sub>, K 4s</td><td>2.20</td><td>Same as Na: the shell below cancels the extra proton</td></tr><tr><td>Z<sub>eff</sub>, Fe 3d</td><td>6.25</td><td>Only 0.35 from same-group electrons</td></tr><tr><td>Z<sub>eff</sub>, Fe 4s</td><td>3.75</td><td>0.85 from the 3d electrons as well</td></tr><tr><td>Largest ion in the series</td><td>N<sup>3&minus;</sup></td><td>Fewest protons for ten electrons</td></tr><tr><td>Most polarizable halide</td><td>I<sup>&minus;</sup></td><td>Largest, most diffuse cloud</td></tr><tr><td>AgCl versus AgF</td><td>AgCl less soluble</td><td>Polarized Cl<sup>&minus;</sup> gives covalent character</td></tr></tbody></table></div>
+<div class="check"><b>Check yourself.</b> Predict the order of first ionisation energy for Na, Mg and Al, and explain
+the position of aluminium. <b>Answer:</b> Na &lt; Al &lt; Mg. Aluminium (3p<sup>1</sup>) sits below magnesium
+(3s<sup>2</sup>) for the same reason boron sits below beryllium: a 3p electron is higher and better shielded than a 3s
+electron.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State Slater's rules for an ns electron in one sentence each.</p></div><div class="tier"><b>5 marks</b><p>Calculate Z<sub>eff</sub> for the 3d and 4s electrons of iron and state which orbital is occupied first.</p></div><div class="tier"><b>10 marks</b><p>Place N<sup>3&minus;</sup>, O<sup>2&minus;</sup>, F<sup>&minus;</sup>, Na<sup>+</sup>, Mg<sup>2+</sup> and Al<sup>3+</sup> in order of radius, justify the order, and explain one chemical consequence of the trend.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write each configuration with the Slater groups bracketed before any arithmetic.</li><li>Keep the two calculations separate and labelled; a marker cannot award the comparison mark for a single number.</li><li>Quote the rule for each group as you use it, so the method is visible even if the arithmetic slips.</li><li>For the isoelectronic series, say first that the electron count is the same, then that Z is the only variable.</li><li>Give at least one measured radius alongside the ranking, and finish with a consequence &mdash; lattice energy or solubility &mdash; not another ranking.</li></ol><p class="plan-note">The commonest lost mark in the iron question is forgetting that the 3d electrons shield each other at 0.35 but shield the 4s electron at 0.85. Both numbers appear in the same question.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate Z<sup>2</sup>/n*&sup2; for the 3s electron of chlorine and compare it with the measured IE. <em>4 marks</em></li><li>Why does Z<sub>eff</sub> on the valence electron stay nearly constant down group 17, while the radius grows? <em>5 marks</em></li><li>Use Fajans' rules to predict whether BeCl<sub>2</sub> or BaCl<sub>2</sub> is more covalent. <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="edta"><header><span class="tag">S4&ndash;S5 &middot; Practice</span><h2>Practical: hardness of water by EDTA titration</h2></header><div>
+<p>Hardness is the sum of calcium and magnesium in a water supply, and the EDTA titration is the standard way to
+measure it. The chemistry is a clean 1:1 chelation, but almost every mark in the write-up comes from the two things that
+make it work: the pH buffer and the indicator.</p>
+
+<h4>What hardness is, and its units</h4>
+
+<p>Hardness comes from calcium and magnesium dissolved as bicarbonates, sulfates and chlorides, picked up as water
+passes through limestone and dolomite. <b>Temporary</b> hardness is the bicarbonate part, removed by boiling as
+carbonate scale. <b>Permanent</b> hardness is the sulfate and chloride part, which boiling does not touch and which
+needs ion exchange or a sequestering agent.</p>
+
+<p>Hardness is reported as if all of it were calcium carbonate, because that is what precipitates in kettles and
+boilers. The conversion factors are the part of the topic that is most often got wrong.</p>
+
+<div class="tw"><table><caption>Units of hardness and how to convert between them</caption><thead><tr><th>Unit</th><th>Definition</th><th>In ppm as CaCO<sub>3</sub></th></tr></thead><tbody><tr><td>ppm as CaCO<sub>3</sub></td><td>mg CaCO<sub>3</sub> per litre</td><td>1</td></tr><tr><td>mg L<sup>&minus;1</sup> as CaCO<sub>3</sub></td><td>identical to ppm</td><td>1</td></tr><tr><td>mmol L<sup>&minus;1</sup></td><td>millimoles of charge per litre</td><td>50.04 (as CaCO<sub>3</sub>, 2 e per formula)</td></tr><tr><td>German degree &deg;dH</td><td>10 mg CaO per litre</td><td>17.85</td></tr><tr><td>French degree &deg;f</td><td>10 mg CaCO<sub>3</sub> per litre</td><td>10</td></tr><tr><td>English degree &deg;e</td><td>1 grain CaCO<sub>3</sub> per gallon</td><td>14.3</td></tr></tbody></table></div>
+<h4>Why EDTA works</h4>
+
+<p>EDTA is a tetraprotic acid, H<sub>4</sub>Y, written as H<sub>4</sub>Y because the four carboxylate groups can each
+carry a proton. In its fully deprotonated form, Y<sup>4&minus;</sup>, it offers two amine nitrogens and four carboxylate
+oxygens: six donor atoms, which wrap around a metal ion to give a cage-like 1:1 complex.</p>
+
+<div class="eq">Ca2+ + Y4- -> [CaY]2-        log K = 10.7
+Mg2+ + Y4- -> [MgY]2-        log K = 8.7
+
+K' = alpha4 x K         (conditional constant)</div>
+
+<p>The measured K applies only at high pH. At the working pH, only a fraction &alpha;<sub>4</sub> of the EDTA is
+deprotonated, so the effective constant is &alpha;<sub>4</sub>K. That single line explains the choice of buffer: at
+pH 10, &alpha;<sub>4</sub> is about 0.3, so the conditional constant for calcium is still around 10<sup>10</sup>, which
+is ample, while at pH 5 it would be worthless.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 340" role="img" aria-label="Logarithmic plot of the fraction of EDTA in the fully deprotonated form against pH" xmlns="http://www.w3.org/2000/svg"><line x1="46.0" y1="294.0" x2="578.3" y2="294.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="46.0" y1="294.0" x2="46.0" y2="46.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="46.0" y1="294.0" x2="46.0" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="46.0" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0</text><line x1="124.3" y1="294.0" x2="124.3" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="124.3" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">2</text><line x1="202.6" y1="294.0" x2="202.6" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="202.6" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">4</text><line x1="280.9" y1="294.0" x2="280.9" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="280.9" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">6</text><line x1="359.1" y1="294.0" x2="359.1" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="359.1" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">8</text><line x1="437.4" y1="294.0" x2="437.4" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="437.4" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">10</text><line x1="515.7" y1="294.0" x2="515.7" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="515.7" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">12</text><line x1="594.0" y1="294.0" x2="594.0" y2="293.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="594.0" y="311.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">14</text><line x1="46.0" y1="275.8" x2="45.8" y2="275.8" style="stroke:var(--paper)" stroke-width="1.3"/><text x="38.0" y="279.8" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-12</text><line x1="46.0" y1="221.1" x2="45.8" y2="221.1" style="stroke:var(--paper)" stroke-width="1.3"/><text x="38.0" y="225.1" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-9</text><line x1="46.0" y1="166.4" x2="45.8" y2="166.4" style="stroke:var(--paper)" stroke-width="1.3"/><text x="38.0" y="170.4" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-6</text><line x1="46.0" y1="111.6" x2="45.8" y2="111.6" style="stroke:var(--paper)" stroke-width="1.3"/><text x="38.0" y="115.6" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">-3</text><line x1="46.0" y1="56.9" x2="45.8" y2="56.9" style="stroke:var(--paper)" stroke-width="1.3"/><text x="38.0" y="60.9" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0</text><text x="312.2" y="327.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">pH</text><text x="12.0" y="166.4" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 12.0 166.4)">log alpha4</text><path d="M46.0 294.0L49.9 294.0L53.8 294.0L57.7 294.0L61.7 294.0L65.6 294.0L69.5 294.0L73.4 294.0L77.3 294.0L81.2 294.0L85.1 294.0L89.1 294.0L93.0 294.0L96.9 294.0L100.8 294.0L104.7 294.0L108.6 294.0L112.5 294.0L116.5 294.0L120.4 294.0L124.3 294.0L128.2 294.0L132.1 290.1L136.0 284.4L139.9 279.0L143.9 273.7L147.8 268.7L151.7 263.8L155.6 259.2L159.5 254.6L163.4 250.2L167.3 246.0L171.3 241.8L175.2 237.8L179.1 233.8L183.0 229.9L186.9 226.0L190.8 222.2L194.7 218.4L198.7 214.6L202.6 210.9L206.5 207.2L210.4 203.5L214.3 199.8L218.2 196.2L222.1 192.5L226.1 188.9L230.0 185.3L233.9 181.7L237.8 178.1L241.7 174.6L245.6 171.1L249.5 167.6L253.5 164.1L257.4 160.7L261.3 157.4L265.2 154.1L269.1 150.8L273.0 147.7L276.9 144.7L280.9 141.7L284.8 138.9L288.7 136.1L292.6 133.5L296.5 130.9L300.4 128.5L304.3 126.1L308.3 123.9L312.2 121.7L316.1 119.5L320.0 117.5L323.9 115.4L327.8 113.4L331.7 111.5L335.7 109.5L339.6 107.6L343.5 105.7L347.4 103.9L351.3 102.0L355.2 100.2L359.1 98.3L363.1 96.5L367.0 94.6L370.9 92.8L374.8 91.0L378.7 89.2L382.6 87.4L386.5 85.6L390.5 83.9L394.4 82.1L398.3 80.4L402.2 78.6L406.1 76.9L410.0 75.3L413.9 73.7L417.9 72.1L421.8 70.5L425.7 69.1L429.6 67.7L433.5 66.4L437.4 65.2L441.3 64.0L445.3 63.0L449.2 62.1L453.1 61.3L457.0 60.5L460.9 59.9L464.8 59.4L468.7 58.9L472.7 58.6L476.6 58.3L480.5 58.0L484.4 57.8L488.3 57.6L492.2 57.5L496.1 57.4L500.1 57.3L504.0 57.2L507.9 57.2L511.8 57.1L515.7 57.1L519.6 57.1L523.5 57.0L527.5 57.0L531.4 57.0L535.3 57.0L539.2 57.0L543.1 57.0L547.0 57.0L550.9 57.0L554.9 57.0L558.8 57.0L562.7 57.0L566.6 56.9L570.5 56.9L574.4 56.9L578.3 56.9L582.3 56.9L586.2 56.9L590.1 56.9L594.0 56.9" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><line x1="437.4" y1="294.0" x2="437.4" y2="46.0" style="stroke:var(--muted)" stroke-width="1.3" stroke-dasharray="4 4"/><text x="443.4" y="281.2" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">pH 10</text><text x="457.0" y="91.6" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">only about 30%</text><text x="457.0" y="106.2" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">is Y4- at pH 10</text></svg><figcaption><b>Fraction of EDTA present as the active Y<sup>4&minus;</sup> ion, against pH.</b> EDTA is a tetraprotic acid with pKa values of 2.0, 2.7, 6.2 and 10.3. Below pH 6 less than one part in ten thousand is deprotonated all the way, so the chelate cannot form; above pH 12 it is essentially complete, but calcium and magnesium begin to precipitate as hydroxides. That narrow window is why the titration is buffered at pH 10 with ammonia and ammonium chloride.</figcaption></figure>
+
+<p>Two practical details follow from the same argument. The titration is buffered at pH 10 with ammonia and ammonium
+chloride: below pH 8 the complex does not form quantitatively, and above pH 11 calcium and magnesium start to
+precipitate as hydroxides, which removes them from solution before the EDTA can reach them.</p>
+
+<h4>The indicator, and why a little magnesium helps</h4>
+
+<p>Eriochrome Black T (EBT) is itself a weak acid with three protonation states and three colours: red below pH 6,
+blue above pH 12, and wine-red when bound to a metal at pH 10. In the titration it works as a competing ligand.</p>
+
+<ol class="steps">
+  <li><b>Before the end point</b> the indicator is bound to a little Mg<sup>2+</sup>, giving the wine-red
+  [Mg&ndash;EBT] complex. The solution is red.</li>
+  <li><b>As EDTA is added</b> it takes the free Ca<sup>2+</sup> first, because [CaY]<sup>2&minus;</sup> is more stable
+  than [MgY]<sup>2&minus;</sup>.</li>
+  <li><b>At the end point</b> the last of the free calcium is gone, EDTA removes Mg<sup>2+</sup> from the indicator, and
+  the colour changes to the blue of the free dye.</li>
+  <li><b>Why the trace of magnesium matters:</b> the Ca&ndash;EBT complex is too weak to give a sharp colour change, so
+  a small amount of Mg<sup>2+</sup> is added (or is present already). Without it the end point fades in slowly and the
+  titre reads high.</li>
+</ol>
+
+<h4>Procedure and calcu&shy;lation</h4>
+
+<ol class="steps">
+  <li>Pipette 50.0&nbsp;cm&sup3; of the sample into a conical flask.</li>
+  <li>Add 2&nbsp;cm&sup3; of pH 10 buffer and about 5 drops of EBT; the solution turns wine-red.</li>
+  <li>Titrate with standard 0.0100&nbsp;mol&nbsp;dm<sup>&minus;3</sup> EDTA from a burette, swirling, until the last
+  trace of red disappears and the colour is pure blue. Read the burette at eye level.</li>
+  <li>Run a blank on distilled water and subtract its volume; it corrects for indicator and reagent impurities.</li>
+</ol>
+
+<div class="eq">ppm CaCO3 =
+  (V_EDTA x M x 100.09 x 1000) / V_sample
+V_EDTA in mL, M in mol/L, V_sample in mL
+
+worked: 50.0 mL sample, 12.40 mL of 0.0100 M
+mol = 1.240 x 10^-4
+mass = 1.240 x 10^-4 x 100.09 = 0.01241 g
+ppm = 12.41 mg / 0.0500 L = 248 ppm</div>
+
+<p>The 1:1 stoichiometry is the step most often missed: one mole of EDTA complexes one mole of metal ion, and each mole
+of metal is counted as one mole of CaCO<sub>3</sub>, so no factor of two appears anywhere.</p>
+
+<div class="tw"><table><caption>Reading a hardness result</caption><thead><tr><th>Total hardness (ppm as CaCO<sub>3</sub>)</th><th>Description</th><th>Typical source</th></tr></thead><tbody><tr><td>0&ndash;60</td><td>soft</td><td>upland surface water, granite</td></tr><tr><td>60&ndash;120</td><td>moderately hard</td><td>mixed aquifer</td></tr><tr><td>120&ndash;180</td><td>hard</td><td>limestone aquifer</td></tr><tr><td>over 180</td><td>very hard</td><td>chalk or gypsum-rich ground</td></tr></tbody></table></div>
+<h4>Sources of error</h4>
+
+<div class="tw"><table><caption>Errors in the EDTA titration and their remedies</caption><thead><tr><th>Error</th><th>Effect on the result</th><th>Remedy</th></tr></thead><tbody><tr><td>No pH buffer, or wrong pH</td><td>End point late or absent</td><td>Fresh pH 10 buffer; check with a meter</td></tr><tr><td>Interference by Fe, Cu, Mn</td><td>Fading or blocked end point</td><td>Mask with triethanolamine or cyanide</td></tr><tr><td>Too little magnesium</td><td>Sluggish, indistinct end point</td><td>Add a few drops of Mg<sup>2+</sup> solution</td></tr><tr><td>Over-titration past the blue</td><td>Titre too high</td><td>Approach dropwise, with a white tile behind</td></tr><tr><td>Ignoring the blank</td><td>Titre slightly high</td><td>Subtract the blank volume</td></tr></tbody></table></div>
+<div class="check"><b>Check yourself.</b> A 25.0&nbsp;cm&sup3; sample requires 8.60&nbsp;cm&sup3; of
+0.0100&nbsp;mol&nbsp;dm<sup>&minus;3</sup> EDTA. What is the hardness in ppm as CaCO<sub>3</sub>?
+<b>Answer:</b> 8.60 &times; 10<sup>&minus;3</sup> &times; 0.0100 = 8.60 &times; 10<sup>&minus;5</sup>&nbsp;mol, so
+8.61&nbsp;mg of CaCO<sub>3</sub> in 25.0&nbsp;cm&sup3; gives 344&nbsp;ppm.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define total hardness and state why it is expressed as calcium carbonate.</p></div><div class="tier"><b>5 marks</b><p>Explain why the EDTA titration is buffered at pH 10, using the conditional formation constant.</p></div><div class="tier"><b>10 marks</b><p>A 50.0&nbsp;cm&sup3; sample requires 12.40&nbsp;cm&sup3; of 0.0100&nbsp;mol&nbsp;dm<sup>&minus;3</sup> EDTA. Calculate the hardness in ppm and in &deg;dH, and discuss two sources of error.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Define hardness as the sum of Ca and Mg, in mg L<sup>&minus;1</sup> as CaCO<sub>3</sub>, and say why that reference compound is used.</li><li>For the buffer, quote K' = &alpha;<sub>4</sub>K and state that &alpha;<sub>4</sub> depends on pH; give the value at pH 10 and one sentence on what happens at pH 5 and at pH 12.</li><li>In the calculation, show moles of EDTA, then the 1:1 ratio, then mass as CaCO<sub>3</sub>, then divide by the sample volume &mdash; with units at every step.</li><li>Convert to &deg;dH by dividing the ppm value by 17.85, and quote the answer to three figures.</li><li>For each error, give cause, direction of bias and remedy; a bare list of causes earns half.</li></ol><p class="plan-note">Unit confusion is the main trap: the 1000 in the formula converts grams to milligrams, and the sample volume must be in the same units as the molarity calculation implies. Write the units out line by line.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why does boiling remove temporary but not permanent hardness? <em>4 marks</em></li><li>Calculate the conditional formation constant for Ca&ndash;EDTA at pH 10 given log K = 10.7 and &alpha;<sub>4</sub> = 0.30. <em>3 marks</em></li><li>Explain the role of magnesium in sharpening the Eriochrome Black T end point. <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="cheminf"><header><span class="tag">S6 &middot; Lecture</span><h2>Basics of chemin&shy;formatics</h2></header><div>
+<p>Cheminformatics is the use of computers to store, search, analyse and predict the properties of molecules. The
+practical version of that sentence is a single question: out of millions of candidate structures, which handful should
+be made and tested? Everything in this section exists to make that question tractable.</p>
+
+<h4>A molecule is a graph</h4>
+
+<p>The first move is to stop thinking of a structure as a picture. A molecule is a graph: atoms are nodes with labels,
+bonds are edges with orders, and the whole of chemistry that matters to a program is carried by those labels.</p>
+
+<div class="eq">ethanol, CCO:
+  C1 - C2 - O3
+  bonds: C1-C2 single, C2-O3 single
+  adjacency:  C1 [0 1 0]
+              C2 [1 0 1]
+              O3 [0 1 0]</div>
+
+<p>Once the graph exists, standard algorithms apply: breadth-first traversal for canonical numbering, subgraph
+isomorphism for substructure search, and matrix operations for descriptors. None of this requires chemistry &mdash;
+only the graph and its labels.</p>
+
+<figure class="fig"><svg viewBox="0 0 640 200" role="img" aria-label="Five stage pipeline from SMILES to a predicted property" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="66" width="94" height="56" rx="6" style="fill:var(--panel);stroke:var(--a)" stroke-width="1.5"/><text x="65.0" y="88.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">SMILES</text><text x="65.0" y="104.0" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">one line of text</text><line x1="115.0" y1="94.0" x2="128.0" y2="94.0" style="stroke:var(--muted)" stroke-width="1.6"/><path d="M128 94 l-5 -3 l0 6 z" style="fill:var(--muted)"/><rect x="134" y="66" width="94" height="56" rx="6" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><text x="181.0" y="88.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">graph</text><text x="181.0" y="104.0" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">atoms and bonds</text><line x1="231.0" y1="94.0" x2="244.0" y2="94.0" style="stroke:var(--muted)" stroke-width="1.6"/><path d="M244 94 l-5 -3 l0 6 z" style="fill:var(--muted)"/><rect x="250" y="66" width="94" height="56" rx="6" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><text x="297.0" y="88.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">descriptors</text><text x="297.0" y="104.0" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">numbers per molecule</text><line x1="347.0" y1="94.0" x2="360.0" y2="94.0" style="stroke:var(--muted)" stroke-width="1.6"/><path d="M360 94 l-5 -3 l0 6 z" style="fill:var(--muted)"/><rect x="366" y="66" width="94" height="56" rx="6" style="fill:var(--panel);stroke:var(--line)" stroke-width="1.5"/><text x="413.0" y="88.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">model</text><text x="413.0" y="104.0" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">learned weights</text><line x1="463.0" y1="94.0" x2="476.0" y2="94.0" style="stroke:var(--muted)" stroke-width="1.6"/><path d="M476 94 l-5 -3 l0 6 z" style="fill:var(--muted)"/><rect x="482" y="66" width="94" height="56" rx="6" style="fill:var(--panel);stroke:var(--a)" stroke-width="1.5"/><text x="529.0" y="88.0" font-family="'DM Mono',monospace" font-size="10.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">prediction</text><text x="529.0" y="104.0" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">toxic or not</text><text x="18.0" y="34.0" font-family="'DM Mono',monospace" font-size="11.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">one molecule, five representations</text><text x="18.0" y="154.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">the first three steps are exact; only the model is learned,</text><text x="18.0" y="171.0" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">and only the model can be wrong</text></svg><figcaption><b>The cheminformatics pipeline.</b> A structure is written as a line of text, parsed into a labelled graph, turned into a fixed-length vector of numbers, and passed to a model that returns a property. Only the last step involves statistics; the steps before it are exact, which is why a wrong prediction usually means a bad descriptor or a molecule outside the training set, not bad arithmetic.</figcaption></figure>
+
+<h4>Descrip&shy;tors</h4>
+
+<p>A descriptor is a number computed from the graph. A model cannot consume a structure, so descriptors are how
+chemistry becomes a vector. They fall into three families: <b>constitutional</b> (counts of atoms, bonds and rings),
+<b>topological</b> (derived from connectivity, such as the number of rotatable bonds) and <b>physicochemical</b>
+(estimated from fragments, such as logP).</p>
+
+<div class="tw"><table><caption>Descriptors you will meet in every QSAR study</caption><thead><tr><th>Descriptor</th><th>What it measures</th><th>Typical use</th></tr></thead><tbody><tr><td>Molecular weight</td><td>sum of atomic masses</td><td>size; Lipinski limit 500</td></tr><tr><td>logP</td><td>octanol/water partition coefficient</td><td>lipophilicity, membrane crossing</td></tr><tr><td>H-bond donors</td><td>N&ndash;H and O&ndash;H count</td><td>Lipinski limit 5</td></tr><tr><td>H-bond acceptors</td><td>N and O count</td><td>Lipinski limit 10</td></tr><tr><td>TPSA</td><td>topological polar surface area</td><td>transport; under 140 &Aring;&sup2; for oral drugs</td></tr><tr><td>Rotatable bonds</td><td>single, non-ring, non-terminal bonds</td><td>flexibility; under 10 preferred</td></tr><tr><td>Ring count</td><td>smallest set of rings</td><td>rigidity and scaffold class</td></tr><tr><td>Formal charge</td><td>net charge at pH 7.4</td><td>solubility and protein binding</td></tr></tbody></table></div>
+<h4>Lipinski's rule of five</h4>
+
+<p>The most quoted filter in drug discovery is a set of four thresholds, each a multiple of five, derived from the
+oral drugs available in 1997:</p>
+
+<div class="eq">molecular weight  <= 500
+logP              <= 5
+H-bond donors     <= 5
+H-bond acceptors  <= 10</div>
+
+<p>A molecule breaking two or more is likely to be poorly absorbed. Aspirin passes comfortably: MW 180, logP 1.2, one
+donor and four acceptors. The rule is a filter, not a law: many antibiotics and most natural products break it and work
+anyway, because they are carried across membranes by transporters rather than by passive diffusion.</p>
+
+<div class="check"><b>Check yourself.</b> Ibuprofen has MW 206, logP 3.5, one donor and two acceptors. Does it pass?
+<b>Answer:</b> yes, on all four counts, with wide margins.</div>
+
+<h4>The similarity principle</h4>
+
+<p>Nearly every prediction in the field rests on one assumption: molecules with similar structures have similar
+properties. It is not always true &mdash; a single methyl group can switch a drug from agonist to antagonist &mdash;
+but it is true often enough to be the basis of virtual screening, of read-across for toxicity, and of the QSAR models
+in the next section. Quantifying &ldquo;similar&rdquo; needs a fixed-length representation, which is what fingerprints
+provide.</p>
+
+<h4>Where chemin&shy;formatics is used</h4>
+
+<div class="tw"><table><caption>The main applications and the question each answers</caption><thead><tr><th>Application</th><th>Question</th><th>Typical method</th></tr></thead><tbody><tr><td>Virtual screening</td><td>which of these million compounds might bind?</td><td>docking, similarity search</td></tr><tr><td>QSAR</td><td>how does structure affect activity?</td><td>regression on descriptors</td></tr><tr><td>ADMET prediction</td><td>will it be absorbed, and is it toxic?</td><td>classification, as in the final practical</td></tr><tr><td>Retrosynthesis</td><td>how could this molecule be made?</td><td>reaction rules, learned templates</td></tr><tr><td>Materials discovery</td><td>which formulation has the property we want?</td><td>descriptor screening, Bayesian search</td></tr><tr><td>Data curation</td><td>is this record a duplicate?</td><td>canonical SMILES, InChI</td></tr></tbody></table></div>
+<p>Every one of these is limited by the same thing: the quality of the structures in the database. A model trained on
+molecules with inconsistent tautomers, unmatched salts and duplicate records will fail for reasons that have nothing to
+do with the algorithm. Cleaning the data is not preparation for the science; it is the science.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Explain what is meant by describing a molecule as a graph.</p></div><div class="tier"><b>5 marks</b><p>List five descriptors, state what each measures, and say which Lipinski threshold each is compared with.</p></div><div class="tier"><b>10 marks</b><p>Describe the cheminformatics pipeline from a SMILES string to a predicted property, and explain where errors can enter.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For the graph answer, name nodes, edges and labels, and give a one-line example such as ethanol.</li><li>For the descriptors, give the definition in words, not just the abbreviation, and pair each with its threshold where one exists.</li><li>For the pipeline, work through the five stages in order and name the output of each.</li><li>Identify the exact step that is statistical rather than exact; that is the step where error enters.</li><li>Finish with the two practical sources of failure: bad descriptors and molecules outside the training set.</li></ol><p class="plan-note">A mark is lost for listing descriptors without saying what they measure. &ldquo;TPSA&rdquo; alone earns nothing; &ldquo;topological polar surface area, which estimates membrane transport&rdquo; earns the mark.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate the degree of unsaturation of C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> (aspirin). <em>3 marks</em></li><li>Why does Lipinski's rule fail for many natural-product drugs? <em>4 marks</em></li><li>Two molecules have Tanimoto similarity 0.85 on Morgan fingerprints. What does that number mean, and what does it not tell you? <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="rep"><header><span class="tag">S7&ndash;S8 &middot; Lecture &amp; Tutorial</span><h2>Represent&shy;ing molecules in two and three dimensions</h2></header><div>
+<p>A structure can be stored in many ways, and each representation throws away something different. Choosing the wrong
+one is the most common reason a calculation gives a confident wrong answer, so the formats and what they preserve are
+worth knowing before any software is opened.</p>
+
+<h4>Four represen&shy;tations of the same molecule</h4>
+
+<div class="tw"><table><caption>How one molecule can be written down</caption><thead><tr><th>Form</th><th>Example</th><th>Preserves</th><th>Loses</th></tr></thead><tbody><tr><td>Molecular formula</td><td>C<sub>2</sub>H<sub>6</sub>O</td><td>atom counts</td><td>everything else</td></tr><tr><td>Graph / connection table</td><td>atom list plus bond list</td><td>topology, bond orders</td><td>geometry</td></tr><tr><td>SMILES or InChI</td><td>CCO</td><td>topology, some stereo</td><td>geometry, 3D shape</td></tr><tr><td>3D coordinates</td><td>x, y, z per atom</td><td>full geometry</td><td>electrons, dynamics</td></tr><tr><td>Fingerprint</td><td>2048 bits</td><td>substructures present</td><td>where they are</td></tr></tbody></table></div>
+<p>The first two are exact and lossless in different senses: a formula preserves composition, a connection table
+preserves connectivity. The last two are lossy in opposite directions: coordinates keep geometry but lose the bond
+graph's provenance, while a fingerprint keeps only the presence of fragments and cannot be read back into a
+structure.</p>
+
+<h4>Why three dimensions matter</h4>
+
+<p>Binding, reactivity and spectra all depend on shape, and shape is not in the graph. Two enantiomers have identical
+2D connection tables and different biological effects: thalidomide is the standard example, where one enantiomer is
+sedative and the other teratogenic. A 2D representation cannot express that difference unless the stereo flags are
+explicitly set, which is why a well-formed structure file carries them.</p>
+
+<p>Flexible molecules also exist as many <b>conformers</b>, obtained by rotating about single bonds. Each rotation has
+an energy cost, and the population at room temperature follows a Boltzmann distribution. Software generates conformers
+and relaxes them with a force field such as MMFF94, which treats bonds as springs, angles as hinges and torsions as
+periodic potentials. The output is a set of geometries, not one answer.</p>
+
+<figure class="fig narrow"><svg viewBox="0 0 460 410" role="img" aria-label="Water molecule drawn in the xy plane with atom coordinates and the bond angle marked" xmlns="http://www.w3.org/2000/svg"><line x1="49.5" y1="188.0" x2="410.5" y2="188.0" style="stroke:var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/><line x1="230.0" y1="246.4" x2="230.0" y2="47.7" style="stroke:var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="416.5" y="192.0" font-family="'DM Mono',monospace" font-size="12" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">x</text><text x="230.0" y="39.7" font-family="'DM Mono',monospace" font-size="12" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">y</text><circle cx="57.2" cy="254.2" r="9" fill="none" style="stroke:var(--muted)" stroke-width="1.3"/><circle cx="57.2" cy="254.2" r="2" style="fill:var(--muted)"/><text x="71.2" y="258.2" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">z</text><path d="M280.1 148.7L278.3 146.4L276.4 144.2L274.4 142.1L272.3 140.1L270.1 138.2L267.8 136.4L265.4 134.7L263.0 133.1L260.5 131.6L257.9 130.3L255.3 129.1L252.6 127.9L249.9 127.0L247.1 126.1L244.3 125.4L241.5 124.8L238.6 124.3L235.8 124.0L232.9 123.8L230.0 123.7L227.1 123.8L224.2 124.0L221.4 124.3L218.5 124.8L215.7 125.4L212.9 126.1L210.1 127.0L207.4 127.9L204.7 129.1L202.1 130.3L199.5 131.6L197.0 133.1L194.6 134.7L192.2 136.4L189.9 138.2L187.7 140.1L185.6 142.1L183.6 144.2L181.7 146.4L179.9 148.7" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/><text x="230.0" y="81.8" font-family="'DM Mono',monospace" font-size="12.5" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">104.5 deg</text><line x1="230.0" y1="188.0" x2="375.3" y2="73.8" style="stroke:var(--a)" stroke-width="2.6"/><line x1="230.0" y1="188.0" x2="84.7" y2="73.8" style="stroke:var(--a)" stroke-width="2.6"/><circle cx="230.0" cy="188.0" r="17" style="fill:var(--a)" fill-opacity="0.22"/><circle cx="230.0" cy="188.0" r="17" fill="none" style="stroke:var(--a)" stroke-width="1.6"/><text x="230.0" y="194.0" font-family="'DM Mono',monospace" font-size="16" style="fill:var(--a);opacity:1.0" text-anchor="middle" font-weight="400">O</text><circle cx="375.3" cy="73.8" r="13" style="fill:var(--paper)" fill-opacity="0.14"/><circle cx="375.3" cy="73.8" r="13" fill="none" style="stroke:var(--paper)" stroke-width="1.4"/><text x="375.3" y="79.8" font-family="'DM Mono',monospace" font-size="15" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">H</text><text x="394.3" y="54.8" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">H1</text><circle cx="84.7" cy="73.8" r="13" style="fill:var(--paper)" fill-opacity="0.14"/><circle cx="84.7" cy="73.8" r="13" fill="none" style="stroke:var(--paper)" stroke-width="1.4"/><text x="84.7" y="79.8" font-family="'DM Mono',monospace" font-size="15" style="fill:var(--paper);opacity:1.0" text-anchor="middle" font-weight="400">H</text><text x="65.7" y="54.8" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">H2</text><text x="318.3" y="252.3" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0.957 A</text><text x="18.0" y="352.0" font-family="'DM Mono',monospace" font-size="12.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">O:    0.000   0.000   0.000</text><text x="18.0" y="372.0" font-family="'DM Mono',monospace" font-size="12.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">H1:   0.757   0.586   0.000</text><text x="18.0" y="392.0" font-family="'DM Mono',monospace" font-size="12.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">H2:  -0.757   0.586   0.000</text><text x="442.0" y="352.0" font-family="'DM Mono',monospace" font-size="12.5" style="fill:var(--paper);opacity:1.0" text-anchor="end" font-weight="400">d(O-H) = 0.957 A</text><text x="442.0" y="372.0" font-family="'DM Mono',monospace" font-size="12.5" style="fill:var(--paper);opacity:1.0" text-anchor="end" font-weight="400">angle  = 104.5 deg</text><text x="442.0" y="392.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">from the dot product</text></svg><figcaption><b>Water from coordinates.</b> Three atoms and six numbers are the whole structure. The O&ndash;H distance follows from Pythagoras on the x and y differences, 0.957&nbsp;&Aring;, and the angle from the dot product of the two bond vectors, 104.5&deg;. Both are computed, not measured, which is how a program checks a structure it has built or downloaded.</figcaption></figure>
+
+<h4>Geometry from coord&shy;inates</h4>
+
+<p>A 3D structure is a list of atoms with x, y, z in &Aring;ngstr&ouml;ms. The XYZ format is the simplest: the atom
+count, a title line, then one line per atom. Bond lengths and angles are then computed, not looked up:</p>
+
+<div class="eq">d = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)
+cos(theta) = (u.v) / (|u| |v|)
+u, v are bond vectors from the central atom</div>
+
+<p>For water with O at the origin and the two hydrogens at (&plusmn;0.757, 0.586, 0):</p>
+
+<div class="eq">d(O-H) = sqrt(0.757^2 + 0.586^2) = 0.957 A
+u.v = -0.573 + 0.343 = -0.230,  |u||v| = 0.916
+cos(theta) = -0.251   ->   theta = 104.5 deg</div>
+
+<p>The measured angle of water is 104.5&deg;, so the coordinates and the formula agree. This is how a program validates
+a structure it has built: compute the bond lengths and angles the file implies and compare them with expected values.
+A bond length of 1.8&nbsp;&Aring; where 1.5 is expected means the structure is wrong, whatever the file says.</p>
+
+<h4>Comparing structures: the Tanimoto coeffi&shy;cient</h4>
+
+<p>Fingerprints turn a molecule into a bit vector, so two molecules can be compared by counting shared bits:</p>
+
+<div class="eq">T = c / (a + b - c)
+a = bits set in molecule A
+b = bits set in molecule B
+c = bits set in both
+T = 1 identical, 0 no shared substructure</div>
+
+<p>Tanimoto similarity above about 0.7 on Morgan fingerprints is usually taken as &ldquo;same scaffold&rdquo;. It is
+fast, which is why it is the default similarity search in every chemical database, and crude, which is why it is never
+the only evidence.</p>
+
+<div class="check"><b>Check yourself.</b> Fingerprint A has 40 bits set, B has 60, and they share 25. What is the
+Tanimoto similarity? <b>Answer:</b> 25/(40 + 60 &minus; 25) = 25/75 = 0.33, so the two molecules share a third of their
+fragments &mdash; related but not close analogues.</div>
+
+<h4>Coordinate files in practice</h4>
+
+<div class="tw"><table><caption>The file formats you will actually use</caption><thead><tr><th>Format</th><th>Holds</th><th>Typical source</th></tr></thead><tbody><tr><td>MOL</td><td>one molecule: atoms, bonds, coordinates</td><td>ChemDraw, RDKit</td></tr><tr><td>SDF</td><td>many MOL records, one after another</td><td>database downloads</td></tr><tr><td>MOL2</td><td>coordinates plus atom types and partial charges</td><td>docking programs</td></tr><tr><td>PDB</td><td>protein and ligand coordinates, experimental metadata</td><td>Protein Data Bank</td></tr><tr><td>Z-matrix</td><td>internal coordinates: bonds, angles, torsions</td><td>quantum chemistry input</td></tr><tr><td>CSV</td><td>properties per molecule, keyed by SMILES or ID</td><td>assay data, ML pipelines</td></tr></tbody></table></div>
+<p>The practical session for this section is deliberately mechanical: draw a molecule, export a MOL file, generate a
+3D conformer, optimise it with a force field, then measure one bond length and one angle and check both against
+literature values. The check is the point &mdash; a coordinate file with no validation is a guess with decimals.</p>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>List four ways of representing a molecule and state one thing each fails to preserve.</p></div><div class="tier"><b>5 marks</b><p>Explain why stereochemistry and conformation cannot be inferred from a 2D connection table.</p></div><div class="tier"><b>10 marks</b><p>For water with O at the origin and H at (&plusmn;0.757, 0.586, 0), calculate the O&ndash;H bond length and the H&ndash;O&ndash;H angle, and explain why software must check these values.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Use a table for the representations; one row per form, with the preserved and lost columns filled in.</li><li>For stereo, give the thalidomide or a similar concrete case and state that the graphs are identical.</li><li>For conformation, say that single bonds can rotate, so one graph corresponds to many geometries with different energies.</li><li>In the geometry calculation, write the vector subtraction first, then the dot product, then the angle.</li><li>Finish with the validation argument: a computed bond length outside the expected range means the structure is wrong, not that the formula failed.</li></ol><p class="plan-note">Keep &Aring;ngstr&ouml;m and picometre separate. Bond lengths quoted in pm are ten times the value in &Aring;, and mixing the two is the commonest arithmetic error in this question.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Convert a C&ndash;C bond length of 154&nbsp;pm to &Aring;ngstr&ouml;m and to metres. <em>2 marks</em></li><li>Two fingerprints have 30 and 50 bits set and share 10. Compute the Tanimoto similarity and interpret it. <em>4 marks</em></li><li>Why can two different SDF records describe the same molecule? <em>5 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="smiles"><header><span class="tag">S11&ndash;S13 &middot; Lecture &amp; Tutorial</span><h2>SMILES, tools and chemical databases</h2></header><div>
+<p>SMILES is the format that made chemical data machine-readable at scale. It writes a molecular graph as a single line
+of text, and the whole of a database record &mdash; identity, connectivity, stereochemistry &mdash; fits in a field
+that can be typed, searched and stored in a spreadsheet.</p>
+
+<h4>The six rules</h4>
+
+<ol class="steps">
+  <li><b>Atoms.</b> The organic subset B, C, N, O, P, S, F, Cl, Br and I is written plainly, and hydrogens are filled
+  in from normal valence. Anything else goes in brackets: [Na+], [NH4+], [O&minus;], [13C].</li>
+  <li><b>Bonds.</b> A single bond is implied. Double is =, triple is #, and a bond between two lowercase atoms is
+  aromatic. A dot separates disconnected fragments.</li>
+  <li><b>Branches.</b> Parentheses: CC(C)C is isobutane, because the branch hangs off the second carbon.</li>
+  <li><b>Rings.</b> A digit opens a ring and the same digit closes it: C1CCCCC1 is cyclohexane. Digits are reused once
+  closed, so a molecule can have many rings.</li>
+  <li><b>Stereo.</b> @ and @@ set tetrahedral chirality, measured from the first neighbour. / and \ set double-bond
+  geometry, E or Z.</li>
+  <li><b>Aromaticity.</b> Lowercase letters: c1ccccc1 is benzene, and n1ccccc1 is pyridine.</li>
+</ol>
+
+<div class="tw"><table><caption>SMILES for molecules worth knowing by heart</caption><thead><tr><th>Name</th><th>SMILES</th><th>What to notice</th></tr></thead><tbody><tr><td>methane</td><td>C</td><td>hydrogens implied by valence</td></tr><tr><td>ethanol</td><td>CCO</td><td>the simplest chain</td></tr><tr><td>acetic acid</td><td>CC(=O)O</td><td>branch carries the carbonyl</td></tr><tr><td>acetone</td><td>CC(=O)C</td><td>same branch, carbon on both sides</td></tr><tr><td>acetonitrile</td><td>CC#N</td><td>triple bond</td></tr><tr><td>cyclohexane</td><td>C1CCCCC1</td><td>ring closure digits</td></tr><tr><td>benzene</td><td>c1ccccc1</td><td>lowercase means aromatic</td></tr><tr><td>paracetamol</td><td>CC(=O)Nc1ccc(O)cc1</td><td>aromatic ring, amide, phenol</td></tr><tr><td>aspirin</td><td>CC(=O)Oc1ccccc1C(=O)O</td><td>ester and acid on one ring</td></tr><tr><td>L-alanine</td><td>N[C@@H](C)C(=O)O</td><td>stereochemistry with @@</td></tr></tbody></table></div>
+<h4>Reading a SMILES string</h4>
+
+<p>Take acetic acid, CC(=O)O, and read it left to right:</p>
+
+<ol class="steps">
+  <li><b>C</b> is a carbon with three hydrogens, a methyl group.</li>
+  <li><b>C</b> is bonded to it: the carboxyl carbon, which has one hydrogen left.</li>
+  <li><b>(=O)</b> opens a branch and puts a double-bonded oxygen on that carbon.</li>
+  <li><b>O</b> closes the branch and attaches a hydroxyl oxygen to the same carbon.</li>
+</ol>
+
+<p>That is CH<sub>3</sub>&ndash;C(=O)OH, and every hydrogen was supplied by the valence rules. Paracetamol reads the
+same way: methyl, carbonyl, N&ndash;H, then an aromatic ring with a hydroxyl para to the nitrogen.</p>
+
+<h4>Non-uniqueness, and why it matters</h4>
+
+<p>SMILES is not canonical by construction: CCO, OCC and C(O)C all describe ethanol. If a database stores all three, a
+duplicate search fails. Software therefore runs a <b>canonicalization</b> algorithm, which assigns each atom a unique
+rank and re-writes the string in a defined order, so one molecule always produces one canonical SMILES.</p>
+
+<p>InChI solves the same problem differently: it is a layered hash designed to be unique by construction, with separate
+layers for formula, connectivity, hydrogen positions and charge. It is longer and less readable, which is why SMILES is
+used for computation and InChI for identity.</p>
+
+<div class="eq">ethanol:  CCO  or  OCC  or  C(O)C
+canonical:  CCO    (all inputs give this)</div>
+
+<h4>Tools</h4>
+
+<div class="tw"><table><caption>Software and what each is for</caption><thead><tr><th>Tool</th><th>Role</th><th>Note</th></tr></thead><tbody><tr><td>RDKit</td><td>Python/C++ toolkit: parse, draw, descriptors, fingerprints, 3D</td><td>open source, the default</td></tr><tr><td>Open Babel</td><td>conversion between more than 100 formats</td><td>command line: obabel</td></tr><tr><td>Avogadro, PyMOL, ChimeraX</td><td>build and view in 3D</td><td>the last two for proteins</td></tr><tr><td>ChemDraw, MarvinSketch</td><td>drawing and structure cleanup</td><td>commercial, with free tiers</td></tr><tr><td>AutoDock Vina</td><td>docking ligands into a protein site</td><td>scoring, not binding free energy</td></tr><tr><td>ORCA, Gaussian</td><td>quantum chemistry: energies, spectra</td><td>ORCA is free for academic use</td></tr></tbody></table></div>
+<p>A minimal RDKit session shows the whole pipeline in five lines:</p>
+
+<div class="eq">from rdkit import Chem
 from rdkit.Chem import Descriptors, AllChem
-m = Chem.MolFromSmiles('CC(=O)Oc1ccccc1C(=O)O')   # aspirin
-print(Descriptors.MolWt(m))                        # 180.16
+smi = 'CC(=O)Oc1ccccc1C(=O)O'        # aspirin
+m = Chem.MolFromSmiles(smi)
+print(Descriptors.MolWt(m))           # 180.16
 mh = Chem.AddHs(m)
-AllChem.EmbedMolecule(mh)                          # make 3D coordinates
-AllChem.MMFFOptimizeMolecule(mh)                   # relax with force field
+AllChem.EmbedMolecule(mh)          # 3D coords
+AllChem.MMFFOptimizeMolecule(mh)      # relax</div>
 
-# Open Babel, command line:  obabel -:"CCO" -O ethanol.sdf --gen3d</div></div></section><section class="sec wrap rev" id="db"><header><span class="tag">S13 · Tutorial</span><h2>Chemical databases and how to use them</h2></header><div><p><b>PubChem</b>: tens of millions of compounds with structures, properties and bioassays (aspirin is CID 2244). <b>ChEMBL</b>: curated bioactivity of drug-like molecules against targets. <b>ZINC</b>: purchasable compounds, ready-made for docking. <b>DrugBank</b>: approved drugs and targets. <b>PDB</b>: 3D structures of proteins and complexes. <b>CSD</b>: small-molecule crystal structures. <b>NIST WebBook</b>: thermochemical and spectral data.</p><ol class="steps"><li><b>Search by:</b>name, formula, SMILES or InChI, substructure (contains this ring), or similarity (Tanimoto above a threshold).</li><li><b>Download</b>as SDF or CSV for analysis.</li><li><b>Clean the data.</b>Standardize SMILES, strip salts and solvents, merge duplicates, make units consistent, and check outliers. Poor data gives poor models, regardless of the algorithm.</li><li><b>Cite the source and its version.</b>Databases are updated over time.</li></ol></div></section><section class="sec wrap rev" id="ai"><header><span class="tag">S14–S15 · Practice</span><h2>Practical: AI classification model for drug toxicity</h2></header><div><p>Goal: given a molecule, predict whether it is toxic. This is binary classification, trained on molecules with known labels (for example the public Tox21 data, about 8,000 compounds over 12 assays).</p><ol class="steps"><li><b>Collect and clean.</b>Load SMILES and labels, standardize, remove duplicates and invalid structures.</li><li><b>Featurize.</b>Morgan (circular) fingerprints: each atom’s neighbourhood up to a radius (usually 2) is hashed to a position in a 2048-bit vector. Each molecule becomes a row of 0s and 1s. Alternative: RDKit descriptors or a graph neural network on the graph itself.</li><li><b>Split.</b>Train/test (e.g. 80/20). A scaffold split puts different ring-system families in train and test, which gives an honest estimate for new chemistry.</li><li><b>Train.</b>Logistic regression, random forest or gradient boosting.</li><li><b>Evaluate.</b><div class="eq">precision = TP/(TP+FP)       recall = TP/(TP+FN)
-ROC-AUC: 0.5 = random guessing, 1.0 = perfect</div>Toxic molecules are rare, so accuracy alone misleads: a model that says “non-toxic” always can score 90%. Use recall, precision and AUC.</li><li><b>Interpret and limit.</b>Inspect which bits matter (they map back to substructures, such as nitro groups and reactive electrophiles). A model is reliable only for molecules similar to its training data, the applicability domain. It cannot replace experiments.</li></ol><div class="eq">X = [AllChem.GetMorganFingerprintAsBitVect(m, 2, 2048) for m in mols]
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y)
-clf = RandomForestClassifier(n_estimators=300).fit(X_tr, y_tr)
-print(roc_auc_score(y_te, clf.predict_proba(X_te)[:, 1]))</div></div></section><nav class="nav wrap" aria-label="Next unit"><a href="quantum.html">← Quantum Chemistry</a><a href="thermo.html">Thermodynamics & Electrochemistry →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>
+<p>The same three calls &mdash; parse, add hydrogens, embed &mdash; sit at the start of almost every published model,
+which is why a broken SMILES string is the most common bug in a cheminformatics script.</p>
+
+<h4>Databases</h4>
+
+<div class="tw"><table><caption>Where the structures come from</caption><thead><tr><th>Database</th><th>Contents</th><th>Size, order of magnitude</th></tr></thead><tbody><tr><td>PubChem</td><td>compounds, properties, bioassays</td><td>10<sup>8</sup> compounds</td></tr><tr><td>ChEMBL</td><td>curated bioactivity against targets</td><td>10<sup>7</sup> activities</td></tr><tr><td>ZINC</td><td>purchasable compounds, ready to dock</td><td>10<sup>8</sup></td></tr><tr><td>DrugBank</td><td>approved and investigational drugs</td><td>10<sup>4</sup></td></tr><tr><td>Protein Data Bank</td><td>3D structures of proteins and complexes</td><td>2 &times; 10<sup>5</sup></td></tr><tr><td>Cambridge Structural Database</td><td>small-molecule crystal structures</td><td>10<sup>6</sup></td></tr></tbody></table></div>
+<p>Four habits make the difference between usable data and a model that fails for invisible reasons. Search by the
+right key &mdash; name, formula, SMILES, or substructure. Download in a format that keeps the graph, not a
+spreadsheet of pictures. Clean before modelling: standardise tautomers, strip salts and solvents, merge duplicates,
+make units consistent, and check outliers. And record the version of the database you used, because they change
+monthly.</p>
+
+<div class="check"><b>Check yourself.</b> Write the SMILES for propan-2-ol and for chloroethane.
+<b>Answer:</b> CC(C)O for propan-2-ol, with the branch giving the central carbon two methyls; CCCl for chloroethane,
+where the chlorine is written as a two-letter atom.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Write the SMILES for ethanol and for benzene, and state what the lowercase letters mean.</p></div><div class="tier"><b>5 marks</b><p>Explain why the same molecule can have several valid SMILES strings, and how software deals with this.</p></div><div class="tier"><b>10 marks</b><p>Write the SMILES for paracetamol and aspirin, and explain how a database uses SMILES and fingerprints to find analogues of a known drug.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>For SMILES, remember that hydrogens are implied: writing the H atoms explicitly is wrong unless they are in brackets.</li><li>For non-uniqueness, give two valid strings for one molecule as evidence before explaining canonicalization.</li><li>For paracetamol, build it in fragments: methyl, carbonyl, nitrogen, aromatic ring, hydroxyl.</li><li>Describe the search workflow: convert to fingerprint, compute Tanimoto against the library, rank and cut off.</li><li>Say what similarity cannot do: it does not predict activity, and it fails across scaffold changes.</li></ol><p class="plan-note">Ring-closure digits are the usual source of errors. C1CCCCC1 is cyclohexane; C1CCCCC is an open chain with an unclosed ring, and most parsers reject it.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Write the SMILES for toluene and for pyridine. <em>3 marks</em></li><li>Why is InChI preferred over SMILES for identity, and SMILES preferred for computation? <em>5 marks</em></li><li>A search returns 200 hits at Tanimoto 0.7 against a query. What would you do next, and why? <em>4 marks</em></li></ul></div></div></div></section>
+<section class="sec wrap rev" id="ai"><header><span class="tag">S14&ndash;S15 &middot; Practice</span><h2>Practical: AI classi&shy;fication model for drug toxicity</h2></header><div>
+<p>The final practical builds a binary classifier that predicts whether a molecule is toxic. Nothing in it is specific
+to chemistry except the first step; the rest is the standard supervised-learning workflow, applied to a dataset where
+the positive class is rare and the cost of a wrong answer is high.</p>
+
+<h4>The problem, stated precisely</h4>
+
+<p>Tox21 provides about 8&nbsp;000 compounds screened against 12 toxicity assays, each with a label of active, inactive
+or untested. For one assay the task is: given a structure, return a probability that it is active. That is binary
+classification with a severe class imbalance, since actives are typically 5&ndash;20% of the set.</p>
+
+<h4>Six steps</h4>
+
+<ol class="steps">
+  <li><b>Collect and clean.</b> Load the SMILES and labels, standardise the structures, and drop duplicate or
+  unparseable records. Report how many you dropped &mdash; it is part of the result.</li>
+  <li><b>Featurize.</b> Morgan (circular) fingerprints: each atom's neighbourhood out to a radius of 2 is hashed into a
+  2048-bit vector. Every molecule becomes a row of 0s and 1s. Alternatives are RDKit descriptors or a graph neural
+  network that learns its own features.</li>
+  <li><b>Split.</b> 80/20 train/test, stratified so both parts contain the same fraction of actives. Never tune on the
+  test set.</li>
+  <li><b>Train.</b> A random forest is the sensible baseline: it handles many correlated binary features, needs little
+  tuning, and gives feature importances.</li>
+  <li><b>Evaluate.</b> Accuracy alone is useless here. Report precision, recall, F1 and ROC&ndash;AUC, and inspect the
+  confusion matrix.</li>
+  <li><b>Interpret and limit.</b> Map the important bits back to substructures. State the applicability domain: the
+  model is only meaningful for molecules resembling its training set.</li>
+</ol>
+
+<h4>Why accuracy misleads</h4>
+
+<p>If 90% of the compounds are inactive, a model that answers &ldquo;inactive&rdquo; every time scores 90% accuracy and
+is worthless: it finds no toxic compound at all. The metrics that matter are defined from the four cells of the
+confusion matrix.</p>
+
+<div class="tw"><table><caption>The metrics, and what each ignores</caption><thead><tr><th>Metric</th><th>Formula</th><th>Reads as</th></tr></thead><tbody><tr><td>Accuracy</td><td>(TP + TN)/N</td><td>fraction correct; useless under imbalance</td></tr><tr><td>Precision</td><td>TP/(TP + FP)</td><td>of those flagged, how many are real</td></tr><tr><td>Recall, sensitivity</td><td>TP/(TP + FN)</td><td>of the real actives, how many were found</td></tr><tr><td>Specificity</td><td>TN/(TN + FP)</td><td>of the inactives, how many were left alone</td></tr><tr><td>F1</td><td>2PR/(P + R)</td><td>one number balancing precision and recall</td></tr><tr><td>ROC&ndash;AUC</td><td>area under the ROC curve</td><td>ranking quality, threshold-free</td></tr></tbody></table></div>
+<p>A worked confusion matrix makes the trade-off concrete. Take 1000 compounds, 100 of them genuinely toxic, and a model
+that flags 140:</p>
+
+<div class="eq">TP = 80    FN = 20     (of 100 actives)
+FP = 60    TN = 840    (of 900 inactives)
+
+accuracy = 920/1000 = 0.92
+precision = 80/140 = 0.57
+recall = 80/100 = 0.80
+F1 = 2(0.57)(0.80)/(0.57+0.80) = 0.67</div>
+
+<p>Accuracy of 0.92 sounds excellent and hides the fact that 60 of the 140 flags are false alarms and 20 toxic
+compounds were missed. Whether that is acceptable depends on the use: for a safety screen, recall matters more, so the
+threshold is lowered until almost no active is missed and the false positives are handled by a second assay.</p>
+
+<figure class="fig"><svg viewBox="0 0 560 400" role="img" aria-label="Two ROC curves with areas of 0.92 and 0.72 above the random diagonal" xmlns="http://www.w3.org/2000/svg"><line x1="58.0" y1="342.0" x2="502.0" y2="342.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="58.0" y1="342.0" x2="58.0" y2="58.0" style="stroke:var(--paper)" stroke-width="1.8"/><line x1="146.8" y1="342.0" x2="146.8" y2="342.0" style="stroke:var(--paper)" stroke-width="1.4"/><text x="146.8" y="358.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0.2</text><line x1="58.0" y1="285.2" x2="58.0" y2="285.2" style="stroke:var(--paper)" stroke-width="1.4"/><text x="50.0" y="289.2" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0.2</text><line x1="235.6" y1="342.0" x2="235.6" y2="342.0" style="stroke:var(--paper)" stroke-width="1.4"/><text x="235.6" y="358.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0.4</text><line x1="58.0" y1="228.4" x2="58.0" y2="228.4" style="stroke:var(--paper)" stroke-width="1.4"/><text x="50.0" y="232.4" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0.4</text><line x1="324.4" y1="342.0" x2="324.4" y2="342.0" style="stroke:var(--paper)" stroke-width="1.4"/><text x="324.4" y="358.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0.6</text><line x1="58.0" y1="171.6" x2="58.0" y2="171.6" style="stroke:var(--paper)" stroke-width="1.4"/><text x="50.0" y="175.6" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0.6</text><line x1="413.2" y1="342.0" x2="413.2" y2="342.0" style="stroke:var(--paper)" stroke-width="1.4"/><text x="413.2" y="358.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">0.8</text><line x1="58.0" y1="114.8" x2="58.0" y2="114.8" style="stroke:var(--paper)" stroke-width="1.4"/><text x="50.0" y="118.8" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">0.8</text><line x1="502.0" y1="342.0" x2="502.0" y2="342.0" style="stroke:var(--paper)" stroke-width="1.4"/><text x="502.0" y="358.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">1.0</text><line x1="58.0" y1="58.0" x2="58.0" y2="58.0" style="stroke:var(--paper)" stroke-width="1.4"/><text x="50.0" y="62.0" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="end" font-weight="400">1.0</text><text x="280.0" y="376.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted);opacity:1.0" text-anchor="middle" font-weight="400">false positive rate</text><text x="26.0" y="200.0" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 26.0 200.0)">true positive rate</text><line x1="58.0" y1="342.0" x2="502.0" y2="58.0" style="stroke:var(--line)" stroke-width="1.6" stroke-dasharray="6 5"/><text x="315.5" y="163.1" font-family="'DM Mono',monospace" font-size="9.5" style="fill:var(--muted);opacity:1.0" text-anchor="start" font-weight="400">random, AUC 0.50</text><path d="M58.0 336.3L62.4 241.7L66.9 211.7L71.3 192.2L75.8 177.6L80.2 166.0L84.6 156.4L89.1 148.2L93.5 141.2L98.0 135.0L102.4 129.5L106.8 124.7L111.3 120.2L115.7 116.2L120.2 112.6L124.6 109.3L129.0 106.2L133.5 103.3L137.9 100.7L142.4 98.3L146.8 96.0L151.2 93.9L155.7 91.9L160.1 90.1L164.6 88.3L169.0 86.7L173.4 85.2L177.9 83.7L182.3 82.4L186.8 81.1L191.2 79.9L195.6 78.7L200.1 77.6L204.5 76.6L209.0 75.6L213.4 74.7L217.8 73.8L222.3 73.0L226.7 72.2L231.2 71.5L235.6 70.7L240.0 70.1L244.5 69.4L248.9 68.8L253.4 68.2L257.8 67.7L262.2 67.1L266.7 66.6L271.1 66.2L275.6 65.7L280.0 65.3L284.4 64.9L288.9 64.5L293.3 64.1L297.8 63.7L302.2 63.4L306.6 63.1L311.1 62.8L315.5 62.5L320.0 62.2L324.4 61.9L328.8 61.7L333.3 61.4L337.7 61.2L342.2 61.0L346.6 60.8L351.0 60.6L355.5 60.4L359.9 60.2L364.4 60.1L368.8 59.9L373.2 59.7L377.7 59.6L382.1 59.5L386.6 59.3L391.0 59.2L395.4 59.1L399.9 59.0L404.3 58.9L408.8 58.8L413.2 58.7L417.6 58.7L422.1 58.6L426.5 58.5L431.0 58.5L435.4 58.4L439.8 58.3L444.3 58.3L448.7 58.3L453.2 58.2L457.6 58.2L462.0 58.1L466.5 58.1L470.9 58.1L475.4 58.1L479.8 58.0L484.2 58.0L488.7 58.0L493.1 58.0L497.6 58.0L502.0 58.0" fill="none" fill-opacity="1.0" style="stroke:var(--a)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="173.4" y="97.8" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a);opacity:1.0" text-anchor="start" font-weight="400">AUC 0.92</text><path d="M58.0 341.8L62.4 323.3L66.9 311.1L71.3 301.0L75.8 292.0L80.2 283.9L84.6 276.3L89.1 269.3L93.5 262.7L98.0 256.4L102.4 250.5L106.8 244.8L111.3 239.4L115.7 234.2L120.2 229.2L124.6 224.3L129.0 219.7L133.5 215.2L137.9 210.8L142.4 206.6L146.8 202.4L151.2 198.5L155.7 194.6L160.1 190.8L164.6 187.1L169.0 183.6L173.4 180.1L177.9 176.7L182.3 173.4L186.8 170.1L191.2 167.0L195.6 163.9L200.1 160.9L204.5 158.0L209.0 155.1L213.4 152.3L217.8 149.5L222.3 146.8L226.7 144.2L231.2 141.6L235.6 139.1L240.0 136.6L244.5 134.2L248.9 131.8L253.4 129.5L257.8 127.2L262.2 125.0L266.7 122.8L271.1 120.7L275.6 118.6L280.0 116.5L284.4 114.5L288.9 112.6L293.3 110.6L297.8 108.7L302.2 106.9L306.6 105.1L311.1 103.3L315.5 101.6L320.0 99.9L324.4 98.2L328.8 96.6L333.3 95.0L337.7 93.4L342.2 91.9L346.6 90.4L351.0 88.9L355.5 87.5L359.9 86.1L364.4 84.7L368.8 83.4L373.2 82.1L377.7 80.8L382.1 79.6L386.6 78.4L391.0 77.2L395.4 76.0L399.9 74.9L404.3 73.8L408.8 72.7L413.2 71.7L417.6 70.7L422.1 69.7L426.5 68.8L431.0 67.9L435.4 67.0L439.8 66.1L444.3 65.3L448.7 64.5L453.2 63.8L457.6 63.1L462.0 62.4L466.5 61.7L470.9 61.1L475.4 60.5L479.8 59.9L484.2 59.4L488.7 59.0L493.1 58.6L497.6 58.2L502.0 58.0" fill="none" fill-opacity="1.0" style="stroke:var(--paper)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="333.3" y="245.4" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--paper);opacity:1.0" text-anchor="start" font-weight="400">AUC 0.72</text></svg><figcaption><b>Receiver operating characteristic for two toxicity models.</b> The curve plots the fraction of actives found against the fraction of inactives wrongly flagged. A perfect classifier hugs the top-left corner; random guessing lies on the diagonal. Area under the curve turns the whole curve into one number, 0.5 for guessing and 1.0 for perfect, and it does not depend on where the decision threshold is set &mdash; which is why it is preferred when toxic compounds are rare.</figcaption></figure>
+
+<h4>The code, in outline</h4>
+
+<div class="eq">X = [AllChem.GetMorganFingerprintAsBitVect(
+       m, 2, 2048) for m in mols]
+X_tr, X_te, y_tr, y_te = train_test_split(
+       X, y, test_size=0.2, stratify=y)
+clf = RandomForestClassifier(
+       n_estimators=300).fit(X_tr, y_tr)
+print(roc_auc_score(
+       y_te, clf.predict_proba(X_te)[:, 1]))</div>
+
+<p>Three lines of modelling, and four steps of preparation that decide whether the number means anything. That ratio is
+the honest summary of applied machine learning in chemistry.</p>
+
+<h4>Interpret&shy;ation and its limits</h4>
+
+<p>Feature importance tells you which fingerprint bits drove the predictions, and each bit maps back to a substructure:
+a nitro group, an epoxide, a Michael acceptor. When the important bits are chemically sensible, the model has learned
+something; when they are not, it has learned the dataset's artefacts.</p>
+
+<div class="check"><b>Check yourself.</b> A model has recall 0.95 and precision 0.20. What is it doing, and when would
+you accept it? <b>Answer:</b> it flags almost every active but four out of five flags are false alarms. Acceptable as a
+first-pass screen where a confirmatory test is cheap, not as a final decision.</div>
+<div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Explain why accuracy is a poor metric when the positive class is rare.</p></div><div class="tier"><b>5 marks</b><p>Describe how Morgan fingerprints turn a molecule into a vector, and why a stratified split is used.</p></div><div class="tier"><b>10 marks</b><p>A test set of 1000 compounds contains 100 actives. The model returns 140 positives, of which 80 are true. Calculate accuracy, precision, recall and F1, and discuss which metric you would report.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Define TP, FP, TN and FN from the numbers before computing anything; markers give a mark for a correct table.</li><li>Compute each metric with the formula visible, and keep three significant figures.</li><li>For the discussion, name the application: screening favours recall, a confirmatory assay favours precision.</li><li>For fingerprints, mention the radius, the vector length and the hashing step.</li><li>For the split, say stratified keeps the active fraction equal in train and test, which matters when actives are rare.</li></ol><p class="plan-note">The usual error is to compute precision as TP/(TP+FN). Write the denominator in words &mdash; &ldquo;everything flagged&rdquo; for precision, &ldquo;everything actually positive&rdquo; for recall &mdash; before substituting.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>A model has accuracy 0.90, precision 0.15 and recall 0.60. Reconstruct a plausible confusion matrix for 1000 compounds. <em>5 marks</em></li><li>Explain ROC&ndash;AUC in two sentences without using the word &ldquo;curve&rdquo; more than once. <em>3 marks</em></li><li>Why can a model trained on Tox21 not be used to declare a new pesticide safe? <em>4 marks</em></li></ul></div></div></div></section>
+<nav class="nav wrap" aria-label="Next unit"><a href="quantum.html">← Quantum Chemistry</a><a href="thermo.html">Thermodynamics & Electrochemistry →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>
