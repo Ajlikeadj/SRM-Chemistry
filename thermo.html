@@ -1,5 +1,72 @@
 <!-- © 2026 Ajlikeadj · https://github.com/ajlikeadj · All rights reserved. Copying, editing or redistributing without written permission is not allowed. -->
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thermodynamics & Electrochemistry — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-thermo"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html">Periodic Properties & Cheminformatics</a><a href="thermo.html" class=on>Thermodynamics & Electrochemistry</a><a href="materials.html">Materials Chemistry</a><a href="spectro.html">Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 3 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Thermodynamics & <em>Electrochemistry</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Bar diagram: ΔG equals ΔH minus TΔS"><g font-family="DM Mono,monospace" font-size="13"><rect x="20" y="40" width="340" height="50" rx="4" fill="#ff6a3d"/><text x="32" y="71" fill="#1c0f0b" font-weight="700">ΔH  (heat released)</text><rect x="20" y="110" width="190" height="50" rx="4" fill="#ffb347"/><text x="32" y="141" fill="#1c0f0b" font-weight="700">TΔS  (disorder term)</text><rect x="20" y="180" width="150" height="50" rx="4" fill="#4aa3ff"/><rect x="170" y="180" width="190" height="50" rx="4" fill="none" stroke="#ffffff55" stroke-dasharray="4 5"/><text x="32" y="211" fill="#071a2e" font-weight="700">ΔG  available</text></g><text x="200" y="272" text-anchor="middle" style="fill:var(--muted);font:12px DM Mono,monospace">ΔG = ΔH − TΔS</text></svg></div></section><nav class="sub wrap" hidden><a href="#basics">Basic terms and the four laws</a><a href="#energy">Internal energy and enthalpy</a><a href="#entropy">Entropy: meaning and estimation</a><a href="#gibbs">Gibbs free energy and equilibrium</a><a href="#hb">Case study: ammonia synthesis</a><a href="#emf">Free energy and EMF of cells</a><a href="#nernst">The Nernst equation</a><a href="#labs">Potentiometric titration of iron(II)</a></nav><section class="sec wrap rev" id="basics"><header><span class="tag">S1 &middot; Lecture</span><h2>Basic terms and the four laws</h2></header><div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Ajlikeadj"><meta name="copyright" content="© 2026 Ajlikeadj. All rights reserved."><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thermodynamics & Electrochemistry — Chemistry for Computer Science</title><link rel="stylesheet" href="chem.css"></head><body class="t-thermo"><div class="bar"></div><header class="top"><nav aria-label="Units"><a href="plain.html">Plain words</a><a href="index.html">Home</a><a href="quantum.html">Quantum Chemistry</a><a href="periodic.html">Periodic Properties & Cheminformatics</a><a href="thermo.html" class=on>Thermodynamics & Electrochemistry</a><a href="materials.html">Materials Chemistry</a><a href="spectro.html">Spectroscopic Analysis</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main><section class="hero wrap"><div><small>UNIT 3 OF 5 · 15 SESSIONS · 26CYB1002J</small><h1>Thermodynamics & <em>Electrochemistry</em></h1><p>Chemistry for Computer Science. Scroll through each lecture topic, then see the practicals that put it to work.</p></div><div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Bar diagram: ΔG equals ΔH minus TΔS"><g font-family="DM Mono,monospace" font-size="13"><rect x="20" y="40" width="340" height="50" rx="4" fill="#ff6a3d"/><text x="32" y="71" fill="#1c0f0b" font-weight="700">ΔH  (heat released)</text><rect x="20" y="110" width="190" height="50" rx="4" fill="#ffb347"/><text x="32" y="141" fill="#1c0f0b" font-weight="700">TΔS  (disorder term)</text><rect x="20" y="180" width="150" height="50" rx="4" fill="#4aa3ff"/><rect x="170" y="180" width="190" height="50" rx="4" fill="none" stroke="#ffffff55" stroke-dasharray="4 5"/><text x="32" y="211" fill="#071a2e" font-weight="700">ΔG  available</text></g><text x="200" y="272" text-anchor="middle" style="fill:var(--muted);font:12px DM Mono,monospace">ΔG = ΔH − TΔS</text></svg></div></section><nav class="sub wrap" hidden><a href="#basics">Basic terms and the four laws</a><a href="#energy">Internal energy and enthalpy</a><a href="#entropy">Entropy: meaning and estimation</a><a href="#gibbs">Gibbs free energy and equilibrium</a><a href="#hb">Case study: ammonia synthesis</a><a href="#emf">Free energy and EMF of cells</a><a href="#nernst">The Nernst equation</a><a href="#labs">Potentiometric titration of iron(II)</a></nav><section class="sec wrap rev" id="basics"><header><span class="tag">S1 &middot; Lecture</span><h2>Basic terms and the four laws</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>Two bookkeeping rules (energy and entropy) and one inequality. Nail the vocabulary and the sign convention first; most lost marks start there.</span></div>
+
+<div class="simple">
+<h4>What thermodynamics is for</h4>
+<p>Thermodynamics answers a question chemistry keeps asking: <b>will this reaction go, and how much energy comes out?</b> The whole subject is built from two bookkeeping rules (energy and entropy) and one inequality. Every exam question in this unit uses them. But the words have to be exact first, because most lost marks come from mixing up "system" and "surroundings", or from a sign error decided on the first line.</p>
+<h4>System, surroundings, boundary</h4>
+<p>The <b>system</b> is the part of the universe you are studying: the reaction mixture, the cell, the gas in the cylinder. Everything else is the <b>surroundings</b>. A <b>boundary</b> separates them and decides what can pass through. That gives three kinds of system:</p>
+<div class="tw"><table><thead><tr><th>System</th><th>Matter crosses?</th><th>Energy crosses?</th><th>Example</th></tr></thead><tbody>
+<tr><td>Open</td><td>Yes</td><td>Yes</td><td>A beaker of acid on a bench</td></tr>
+<tr><td>Closed</td><td>No</td><td>Yes</td><td>A sealed ampoule that can still lose heat</td></tr>
+<tr><td>Isolated</td><td>No</td><td>No</td><td>A vacuum flask, to a good approximation</td></tr>
+</tbody></table></div>
+<p>Almost every calculation in this unit treats the system as <b>closed</b>: the only things exchanged are heat and work. That is what keeps the first law simple.</p>
+<h4>State functions and path functions</h4>
+<p>A <b>state function</b> depends only on where the system is now, not on how it got there. Pressure, temperature, volume, internal energy U, enthalpy H, entropy S and Gibbs energy G are all state functions. A <b>path function</b> depends on the route taken: heat q and work w are the two that matter.</p>
+<div class="eq">state functions:  ΔU, ΔH, ΔS, ΔG   — fixed by the start and end states
+path functions:   q, w             — fixed by the route</div>
+<p>This is not fussiness. It is why Hess's law works: because H is a state function, you can build a reaction from any set of steps with the same overall change, and the total ΔH is the same. It is also why a reversible and an irreversible route between the same states give the same ΔU but different q and w.</p>
+<h4>The sign convention</h4>
+<div class="eq">q > 0   heat flows INTO the system
+w > 0   work is done ON the system
+ΔU = q + w</div>
+<p>So an exothermic reaction has q negative, and a gas expanding against the atmosphere does negative work. Many marks are lost by writing ΔU = q − w and then quoting ΔH<sub>f</sub> tables that were measured with the other convention. Pick one convention, write it at the top of your answer, and stick to it.</p>
+<h4>Reversible and irreversible work</h4>
+<p>When a gas expands, the work is pressure times change in volume. If the outside pressure is fixed (the gas just pushes back the air), the sum is easy. If the outside pressure is matched to the gas pressure at every single step (a reversible expansion), the work is the maximum possible:</p>
+<div class="eq">irreversible (constant P_ext):  w = −P_ext (V₂ − V₁)
+reversible:  w = −nRT ln(V₂/V₁)   ← gives the most work</div>
+<p>Both routes end at the same state, so ΔU is the same; the difference has to show up as heat. This is the first real taste of the second law, and it is the idea behind the efficiency limit of any engine.</p>
+<h4>The four laws in one table</h4>
+<div class="tw"><table><thead><tr><th>Law</th><th>Statement</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Zeroth</td><td>Two bodies in equilibrium with a third are in equilibrium with each other</td><td>Temperature is a well-defined property</td></tr>
+<tr><td>First</td><td>ΔU = q + w for a closed system</td><td>Energy is conserved; a machine cannot create energy from nothing</td></tr>
+<tr><td>Second</td><td>ΔS<sub>total</sub> ≥ 0, equal only for a reversible change</td><td>The entropy of the universe never falls; heat does not flow from cold to hot on its own</td></tr>
+<tr><td>Third</td><td>S → 0 as T → 0 for a perfect crystal</td><td>Absolute entropies can be measured, not just changes</td></tr>
+</tbody></table></div>
+<p>The second law is the one that chooses a direction. The first law would happily allow a cup of coffee to warm itself by cooling the table; the second law forbids it because that would lower the entropy of the room. Every "will it go?" question in chemistry is really a second-law question.</p>
+<h4>Intensive and extensive</h4>
+<p>An <b>extensive</b> property grows with the amount of stuff: mass, volume, U, H, S, G. An <b>intensive</b> property does not: temperature, pressure, density, molar enthalpy. This matters when a question doubles the recipe. Doubling every coefficient doubles ΔH and ΔS, but ΔG per mole and the equilibrium constant stay the same, because both terms double.</p>
+<div class="eq">ΔG = ΔH − TΔS       extensive, kJ
+ΔG_m = ΔH_m − TΔS_m   intensive, kJ/mol</div>
+<p>Write the unit after every number. If your answer has kJ mol⁻¹ when the question asked for kJ, your arithmetic is probably fine and your scale is wrong.</p>
+<h4>Standard states</h4>
+<p>Tabulated values are quoted for a <b>standard state</b>: a pure substance at exactly 1 bar pressure, at a stated temperature (usually 298.15 K). Solutions are at 1 mol dm⁻³, assumed ideal. The small circle (°) marks a standard-state value. A value without the circle, like the ΔH of a real reaction at 2 bar, is not the tabulated number.</p>
+<div class="check"><b>Check yourself.</b> A gas expands isothermally and reversibly to twice its volume at 300 K. Is q positive or negative? Negative: the gas does work on the surroundings, and for an isothermal ideal gas ΔU = 0, so q = −w and heat flows out.</div>
+<h4>Four paths between the same two states</h4>
+<p>Because U is a state function, ΔU is fixed by the start and end points, but q and w depend on the route. The four standard routes are named after what you hold constant:</p>
+<div class="tw"><table><thead><tr><th>Path</th><th>Held constant</th><th>Work w</th><th>Heat q</th><th>ΔU</th></tr></thead><tbody>
+<tr><td>Isobaric</td><td>P</td><td>−P ΔV</td><td>n C<sub>p</sub> ΔT</td><td>n C<sub>v</sub> ΔT</td></tr>
+<tr><td>Isochoric</td><td>V</td><td>0</td><td>n C<sub>v</sub> ΔT</td><td>q</td></tr>
+<tr><td>Isothermal</td><td>T</td><td>−nRT ln(V₂/V₁)</td><td>−w</td><td>0</td></tr>
+<tr><td>Adiabatic</td><td>q = 0</td><td>n C<sub>v</sub> ΔT</td><td>0</td><td>w</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Isochoric (fixed volume):</b> the gas cannot expand, so it does no work; every joule of heat goes into internal energy. That is why a bomb calorimeter, which keeps the volume fixed, measures ΔU directly.</li>
+<li><b>Isothermal (fixed temperature):</b> an ideal gas does not change its internal energy, so all the heat taken in becomes work. For an ideal gas, q = −w = nRT ln(V₂/V₁).</li>
+<li><b>Adiabatic (no heat):</b> all the work goes into internal energy, so compressing heats the gas and expanding cools it.</li>
+</ul>
+<div class="eq">isothermal, ideal gas:  ΔU = 0  →  q = −w = nRT ln(V₂/V₁)
+adiabatic, ideal gas:   q = 0   →  ΔU = w = n C_v ΔT
+adiabatic, ideal gas:   P V^γ = constant,  γ = C_p/C_v</div>
+<div class="check"><b>Check yourself.</b> One mole of gas at 300 K is compressed from 10 L to 5 L, first isothermally and then adiabatically. Which final temperature is higher? The adiabatic one: an isothermal compression stays at 300 K, but an adiabatic one turns all the work into internal energy, so the gas heats up.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>Thermodynamics answers one question that chemistry keeps asking: will this reaction go, and how much energy
 comes out? The whole subject is built from two bookkeeping rules and one inequality, and every exam question in
 this unit is an application of them. Before any of that, though, the vocabulary has to be exact, because most lost
@@ -90,8 +157,91 @@ and a value without it, such as the dH of a real reaction at 2&nbsp;bar, is not 
 <div class="check"><b>Check yourself.</b> A gas expands isothermally and reversibly to twice its volume at
 300&nbsp;K. Is q positive or negative? <b>Answer:</b> negative. The gas does work on the surroundings, dU is zero
 for an isothermal ideal gas, so q = &minus;w and heat flows out.</div>
+<h4>Four paths between the same two states</h4>
+
+<p>Because internal energy is a state function, the change dU between two states is fixed. The heat and the
+work are not. They depend on the route taken, and the four standard routes have names that appear in every
+question on this topic. Hold the other variable constant and the path is named after what you held:</p>
+
+<div class="tw"><table><caption>The four reversible paths for an ideal gas, and what each one does</caption><thead><tr><th>Path</th><th>Held constant</th><th>Work w</th><th>Heat q</th><th>dU</th></tr></thead><tbody><tr><td>isobaric</td><td>P</td><td>&minus;P&nbsp;dV</td><td>n&nbsp;C<sub>p</sub>&nbsp;dT</td><td>n&nbsp;C<sub>v</sub>&nbsp;dT</td></tr><tr><td>isochoric</td><td>V</td><td>0</td><td>n&nbsp;C<sub>v</sub>&nbsp;dT</td><td>q</td></tr><tr><td>isothermal</td><td>T</td><td>&minus;nRT&nbsp;ln(V<sub>2</sub>/V<sub>1</sub>)</td><td>&minus;w</td><td>0</td></tr><tr><td>adiabatic</td><td>q = 0</td><td>n&nbsp;C<sub>v</sub>&nbsp;dT</td><td>0</td><td>w</td></tr></tbody></table></div>
+
+<p>Two of the rows carry almost all the marks. On an <b>isochoric</b> path the volume does not change, so the
+gas does no work at all and every joule of heat goes into internal energy; that is why a bomb calorimeter, which
+holds the volume fixed, measures dU directly. On an <b>isothermal</b> path the internal energy of an ideal gas
+does not change, so all the heat absorbed is converted into work, which is the closest an ideal gas comes to the
+second-law limit.</p>
+
+<figure class="fig"><svg viewBox="0 0 560 470" role="img" aria-label="Pressure-volume diagrams of the four basic thermodynamic paths" xmlns="http://www.w3.org/2000/svg"><text x="151" y="48" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="middle">isobaric</text><line x1="68" y1="182" x2="242" y2="182" style="stroke:var(--line)" stroke-width="1.2"/><line x1="68" y1="182" x2="68" y2="60" style="stroke:var(--line)" stroke-width="1.2"/><text x="60" y="66" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">P</text><text x="240" y="196" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">V</text><rect x="98" y="90" width="110" height="92" style="fill:var(--a);opacity:.16"/><line x1="98" y1="90" x2="208" y2="90" style="stroke:var(--a)" stroke-width="2.4"/><text x="153" y="82" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">P constant</text><text x="151" y="212" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">w = P dV</text><text x="423" y="48" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="middle">isochoric</text><line x1="340" y1="182" x2="514" y2="182" style="stroke:var(--line)" stroke-width="1.2"/><line x1="340" y1="182" x2="340" y2="60" style="stroke:var(--line)" stroke-width="1.2"/><text x="332" y="66" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">P</text><text x="512" y="196" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">V</text><line x1="424" y1="86" x2="424" y2="170" style="stroke:var(--a)" stroke-width="2.4"/><text x="432" y="128" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="start">no area</text><text x="423" y="212" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">w = 0</text><text x="151" y="266" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="middle">isothermal</text><line x1="68" y1="400" x2="242" y2="400" style="stroke:var(--line)" stroke-width="1.2"/><line x1="68" y1="400" x2="68" y2="278" style="stroke:var(--line)" stroke-width="1.2"/><text x="60" y="284" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">P</text><text x="240" y="414" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">V</text><polygon points="108.0 288.0 110.0 292.3 112.0 296.2 114.0 299.8 116.0 303.2 118.0 306.3 120.0 309.2 122.0 311.9 124.0 314.4 126.0 316.8 128.0 319.0 130.0 321.1 132.0 323.1 134.0 325.0 136.0 326.7 138.0 328.4 140.0 330.0 142.0 331.5 144.0 333.0 146.0 334.4 148.0 335.7 150.0 336.9 152.0 338.1 154.0 339.3 156.0 340.4 158.0 341.5 160.0 342.5 162.0 343.5 164.0 344.4 166.0 345.3 168.0 346.2 170.0 347.0 172.0 347.9 174.0 348.6 176.0 349.4 178.0 350.1 180.0 350.9 182.0 351.5 184.0 352.2 186.0 352.9 188.0 353.5 190.0 354.1 192.0 354.7 194.0 355.3 196.0 355.8 198.0 356.4 200.0 356.9 202.0 357.4 204.0 357.9 206.0 358.4 208.0 358.9 210.0 359.4 212.0 359.8 214.0 360.2 216.0 360.7 218.0 361.1 220.0 361.5 222.0 361.9 224.0 362.3 226.0 362.7 228.0 363.1 228 400 108 400" style="fill:var(--a);opacity:.14"/><polyline points="108.0 288.0 110.0 292.3 112.0 296.2 114.0 299.8 116.0 303.2 118.0 306.3 120.0 309.2 122.0 311.9 124.0 314.4 126.0 316.8 128.0 319.0 130.0 321.1 132.0 323.1 134.0 325.0 136.0 326.7 138.0 328.4 140.0 330.0 142.0 331.5 144.0 333.0 146.0 334.4 148.0 335.7 150.0 336.9 152.0 338.1 154.0 339.3 156.0 340.4 158.0 341.5 160.0 342.5 162.0 343.5 164.0 344.4 166.0 345.3 168.0 346.2 170.0 347.0 172.0 347.9 174.0 348.6 176.0 349.4 178.0 350.1 180.0 350.9 182.0 351.5 184.0 352.2 186.0 352.9 188.0 353.5 190.0 354.1 192.0 354.7 194.0 355.3 196.0 355.8 198.0 356.4 200.0 356.9 202.0 357.4 204.0 357.9 206.0 358.4 208.0 358.9 210.0 359.4 212.0 359.8 214.0 360.2 216.0 360.7 218.0 361.1 220.0 361.5 222.0 361.9 224.0 362.3 226.0 362.7 228.0 363.1" fill="none" style="stroke:var(--a)" stroke-width="2.4" stroke-linejoin="round"/><text x="218" y="310" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="end">T constant</text><text x="151" y="430" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">w = nRT ln(V2/V1)</text><text x="423" y="266" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="middle">adiabatic</text><line x1="340" y1="400" x2="514" y2="400" style="stroke:var(--line)" stroke-width="1.2"/><line x1="340" y1="400" x2="340" y2="278" style="stroke:var(--line)" stroke-width="1.2"/><text x="332" y="284" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">P</text><text x="512" y="414" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">V</text><polygon points="380.0 288.0 382.0 294.9 384.0 301.1 386.0 306.6 388.0 311.6 390.0 316.2 392.0 320.4 394.0 324.2 396.0 327.7 398.0 330.9 400.0 333.9 402.0 336.6 404.0 339.2 406.0 341.6 408.0 343.8 410.0 345.9 412.0 347.8 414.0 349.7 416.0 351.4 418.0 353.0 420.0 354.5 422.0 356.0 424.0 357.3 426.0 358.6 428.0 359.8 430.0 361.0 432.0 362.1 434.0 363.1 436.0 364.1 438.0 365.1 440.0 366.0 442.0 366.8 444.0 367.7 446.0 368.5 448.0 369.2 450.0 369.9 452.0 370.6 454.0 371.3 456.0 371.9 458.0 372.6 460.0 373.1 462.0 373.7 464.0 374.3 466.0 374.8 468.0 375.3 470.0 375.8 472.0 376.3 474.0 376.7 476.0 377.2 478.0 377.6 480.0 378.0 482.0 378.4 484.0 378.8 486.0 379.2 488.0 379.6 490.0 379.9 492.0 380.3 494.0 380.6 496.0 380.9 498.0 381.2 500.0 381.5 500 400 380 400" style="fill:var(--a);opacity:.14"/><polyline points="380.0 288.0 382.0 294.9 384.0 301.1 386.0 306.6 388.0 311.6 390.0 316.2 392.0 320.4 394.0 324.2 396.0 327.7 398.0 330.9 400.0 333.9 402.0 336.6 404.0 339.2 406.0 341.6 408.0 343.8 410.0 345.9 412.0 347.8 414.0 349.7 416.0 351.4 418.0 353.0 420.0 354.5 422.0 356.0 424.0 357.3 426.0 358.6 428.0 359.8 430.0 361.0 432.0 362.1 434.0 363.1 436.0 364.1 438.0 365.1 440.0 366.0 442.0 366.8 444.0 367.7 446.0 368.5 448.0 369.2 450.0 369.9 452.0 370.6 454.0 371.3 456.0 371.9 458.0 372.6 460.0 373.1 462.0 373.7 464.0 374.3 466.0 374.8 468.0 375.3 470.0 375.8 472.0 376.3 474.0 376.7 476.0 377.2 478.0 377.6 480.0 378.0 482.0 378.4 484.0 378.8 486.0 379.2 488.0 379.6 490.0 379.9 492.0 380.3 494.0 380.6 496.0 380.9 498.0 381.2 500.0 381.5" fill="none" style="stroke:var(--a)" stroke-width="2.4" stroke-linejoin="round"/><text x="490" y="310" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="end">no heat</text><text x="423" y="430" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">w = nCv dT</text></svg><figcaption><b>What each path does to the gas.</b> The shaded area is the work the gas performs, &int;P&nbsp;dV. An isobaric path has a rectangular area, an isothermal path a logarithmic one, an adiabatic path a smaller one because the gas cools as it expands, and an isochoric path none at all. The adiabatic curve is steeper than the isothermal one through the same point, which is why a bicycle pump gets hot: compressing the air adiabatically raises its temperature far more than compressing it slowly would.</figcaption></figure>
+
+<div class="eq">isothermal, ideal gas:   dU = 0   ->   q = -w = nRT ln(V2/V1)
+adiabatic:               q = 0   ->   dU = w = n Cv dT
+adiabatic, ideal gas:    P V^gamma = constant,  gamma = Cp/Cv</div>
+
+<div class="check"><b>Check yourself.</b> One mole of gas at 300&nbsp;K is compressed from 10&nbsp;L to
+5&nbsp;L, first isothermally and then adiabatically. In which case is the final temperature higher?
+<b>Answer:</b> the adiabatic case. An isothermal compression holds T at 300&nbsp;K; an adiabatic one puts all
+the work into internal energy, so the gas heats up.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Distinguish a state function from a path function, with two examples of each.</p></div><div class="tier"><b>5 marks</b><p>1.00&nbsp;mol of an ideal gas expands from 10.0&nbsp;dm&sup3; to 20.0&nbsp;dm&sup3; at 300&nbsp;K, once irreversibly against a constant 1.00&nbsp;bar and once reversibly. Calculate the work in each case and explain the difference.</p></div><div class="tier"><b>10 marks</b><p>State the first and second laws, and use them to explain why an isolated system containing a hot block and a cold block has only one possible direction of change.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Define both terms with the phrase &ldquo;depends only on the state&rdquo; before giving examples; the definition carries the mark, the examples confirm it.</li><li>Write the sign convention at the top of the answer and keep the sign of w consistent with it.</li><li>For the irreversible case substitute P and dV directly; for the reversible case integrate nRT/V, and say that the integral is a logarithm.</li><li>Compare the two numbers explicitly and state that the reversible route gives the larger magnitude of work.</li><li>For the second law, write dS<sub>total</sub> = dS<sub>sys</sub> + dS<sub>surr</sub> and evaluate both signs; the inequality, not the equation, supplies the direction.</li></ol><p class="plan-note">The commonest error is a sign slip in w. If the gas expands, the system does work on the surroundings, so w is negative under the convention used here. Write &ldquo;expansion &rArr; w &lt; 0&rdquo; in the margin before starting.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Which of dU, q, w and dS are zero for an isothermal expansion of an ideal gas? <em>3 marks</em></li><li>Show that the reversible work between two volumes is always larger in magnitude than the irreversible work. <em>5 marks</em></li><li>A reaction has dH = &minus;90&nbsp;kJ and dS = &minus;200&nbsp;J&nbsp;K<sup>&minus;1</sup>. Above what temperature does it stop being spontaneous? <em>4 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="energy"><header><span class="tag">S2 &middot; Lecture</span><h2>Thermo&shy;dynamic functions: internal energy and enthalpy</h2></header><div>
+<section class="sec wrap rev" id="energy"><header><span class="tag">S2 &middot; Lecture</span><h2>Thermo&shy;dynamic functions: internal energy and enthalpy</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>U counts all the energy inside; H adds the work of pushing the atmosphere aside. At constant pressure the heat released is ΔH, which is why tables list ΔH and not U.</span></div>
+
+<div class="simple">
+<h4>Internal energy and enthalpy</h4>
+<p>Two energy functions do almost all the work in thermochemistry: internal energy U and enthalpy H. They differ by a term that is tiny for solids and liquids but decides whether a bomb-calorimeter value and a textbook value agree when a gas is made or used.</p>
+<h4>Internal energy, U</h4>
+<p>U is the total kinetic and potential energy of the particles inside the system, measured from some arbitrary zero. Only changes can be measured, which is why tables give ΔU and never U. For a closed system, the first law is the whole story:</p>
+<div class="eq">ΔU = q + w
+at constant volume:  w = 0,  so  ΔU = q_v</div>
+<p>The second line is why bomb calorimetry exists. A sealed steel bomb keeps the volume fixed, so the heat released is ΔU directly, with no expansion-work correction.</p>
+<h4>Enthalpy, H</h4>
+<p>Most chemistry happens at constant pressure, open to the air, and the system does work on the surroundings as it expands. Enthalpy is defined so the bookkeeping becomes simple:</p>
+<div class="eq">H = U + PV
+ΔH = ΔU + P ΔV  (constant P)
+ΔH = q + w + P ΔV = q_p   (since w = −P ΔV)</div>
+<p>So heat measured in an open beaker is ΔH, and heat measured in a sealed bomb is ΔU. The difference is the expansion work:</p>
+<div class="eq">ΔH = ΔU + Δn_g RT
+Δn_g = change in moles of GAS only</div>
+<p>Solids and liquids are left out of Δn<sub>g</sub> because their volumes hardly matter. For methane burning, CH₄ + 2O₂ → CO₂ + 2H₂O, gas moles fall from 3 to 1, so Δn<sub>g</sub> = −2 and ΔH is more negative than ΔU by 2RT ≈ 5 kJ mol⁻¹. That is only about a tenth of a percent of the total — exactly the kind of small correction that separates a pass from a distinction.</p>
+<h4>Heat capacity</h4>
+<p>Heat capacity is the heat needed to raise the temperature of a substance by 1 K. Because the heat depends on the path, there are two versions:</p>
+<div class="eq">C_v = (∂U/∂T)_v        C_p = (∂H/∂T)_p
+ideal gas:  C_p − C_v = nR
+general:    C_p − C_v = TVα²/κ</div>
+<p>For an ideal gas, C<sub>p</sub> is bigger than C<sub>v</sub> by R because at constant pressure part of the heat goes into expansion work instead of heating. For solids and liquids the difference is tiny, so tables often print just C<sub>p</sub>.</p>
+<div class="tw"><table><thead><tr><th>Substance</th><th>C<sub>p</sub> / J K⁻¹ mol⁻¹</th><th>Note</th></tr></thead><tbody>
+<tr><td>Water, liquid</td><td>75.3</td><td>Unusually large; the reason coastal climates are mild</td></tr>
+<tr><td>Ice</td><td>37.7</td><td>About half the liquid value</td></tr>
+<tr><td>Iron</td><td>25.1</td><td>Close to the Dulong–Petit value 3R</td></tr>
+<tr><td>Aluminium</td><td>24.2</td><td>Also near 3R</td></tr>
+<tr><td>Nitrogen, gas</td><td>29.1</td><td>Diatomic: C<sub>p</sub> = C<sub>v</sub> + R</td></tr>
+<tr><td>Carbon dioxide, gas</td><td>37.1</td><td>Bent molecule, more vibrational modes</td></tr>
+</tbody></table></div>
+<h4>Hess's law</h4>
+<p>Because enthalpy is a state function, the ΔH of a reaction is the same whatever route you take. In practice you replace the reaction with any sum of formation reactions, and the enthalpies add:</p>
+<div class="eq">ΔH_rxn = Σ n ΔH_f(products) − Σ m ΔH_f(reactants)
+ΔH_f of an element in its standard state = 0 by definition</div>
+<p><b>Worked: burning methane</b>, using ΔH<sub>f</sub> = −74.8 (CH₄), −393.5 (CO₂) and −285.8 (H₂O, liquid) kJ/mol:</p>
+<div class="eq">products:  −393.5 + 2(−285.8) = −965.1
+reactants: −74.8 + 2(0) = −74.8
+ΔH = −965.1 − (−74.8) = −890.3 kJ/mol</div>
+<p>Three things must be right for the marks: the equation balanced, the phases stated, and the sign convention consistent. Writing water as vapour instead of liquid changes the answer by 44 kJ per mole — enough to turn a correct method into a wrong number.</p>
+<h4>Kirchhoff's law: correcting for temperature</h4>
+<p>Tabulated enthalpies are at 298 K, but real reactions run at other temperatures. The correction comes from integrating the difference in heat capacities:</p>
+<div class="eq">ΔH(T₂) = ΔH(T₁) + ∫ ΔC_p dT
+ΔC_p = Σ C_p(products) − Σ C_p(reactants)</div>
+<p>If ΔC<sub>p</sub> is roughly constant, the integral is just ΔC<sub>p</sub> × (T₂ − T₁). For most reactions the change is a few kJ over 100 K, so it is often skipped — but if a question gives heat capacities at two temperatures, it wants this.</p>
+<h4>Bond enthalpies versus formation enthalpies</h4>
+<p>Average bond enthalpies are quicker and less accurate: they are averages over many compounds, so they ignore that a C–H bond in methane is not the same as one in ethene. Use bond enthalpies to <i>estimate</i> and formation enthalpies to <i>calculate</i>. A question that supplies bond enthalpies wants an estimate, and usually says so.</p>
+<div class="check"><b>Check yourself.</b> For N₂(g) + 3H₂(g) → 2NH₃(g), what is Δn<sub>g</sub>, and is ΔH larger or smaller in magnitude than ΔU? Δn<sub>g</sub> = 2 − 4 = −2, so ΔH = ΔU − 2RT; ΔH is slightly more negative.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>Two energy functions carry almost all of thermochemistry: internal energy, U, and enthalpy, H. They differ by a
 term so small that students often assume it is negligible, and for solids and liquids it usually is &mdash; but for
 a reaction that produces gas it decides whether a bomb-calorimeter value and a textbook value agree.</p>
@@ -186,8 +336,81 @@ calculate. A question that gives bond enthalpies wants an estimate, and usually 
 <div class="check"><b>Check yourself.</b> For N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rarr; 2NH<sub>3</sub>(g), what
 is dng, and is dH larger or smaller in magnitude than dU? <b>Answer:</b> dng = 2 &minus; 4 = &minus;2, so
 dH = dU &minus; 2RT; dH is slightly more negative.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define enthalpy and state its relation to internal energy at constant pressure.</p></div><div class="tier"><b>5 marks</b><p>The standard enthalpy of combustion of methane is &minus;890&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>. Calculate dU for the same reaction at 298&nbsp;K and explain the sign of the difference.</p></div><div class="tier"><b>10 marks</b><p>Use standard enthalpies of formation to calculate dH for the combustion of ethanol, and state two reasons why the value differs from a bomb-calorimeter measurement.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Write the reaction with phases before doing anything else; the mark scheme usually awards a mark for it.</li><li>For dU, write dH = dU + dngRT, identify dng from the gas moles only, and solve for dU.</li><li>State that the difference is expansion work and give its sign: fewer gas moles means the surroundings do work on the system, so dH is more negative.</li><li>For ethanol, tabulate the dHf values with their signs, then apply products minus reactants.</li><li>For the discrepancy, mention the heat capacity of the calorimeter, incomplete combustion, and the difference between constant volume and constant pressure.</li></ol><p class="plan-note">A mark is lost for using dng = total moles of product minus total moles of reactant. Only gases count, because only they have a volume that changes measurably.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate dH for the combustion of propane from dHf values. <em>4 marks</em></li><li>Why is Cp larger than Cv for a gas, and why does the difference vanish for a solid? <em>5 marks</em></li><li>Estimate the enthalpy of the reaction H<sub>2</sub> + Cl<sub>2</sub> &rarr; 2HCl from bond enthalpies, and state why the estimate differs from the tabulated value. <em>5 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="entropy"><header><span class="tag">S3 &middot; Lecture</span><h2>Entropy: meaning and estimation</h2></header><div>
+<section class="sec wrap rev" id="entropy"><header><span class="tag">S3 &middot; Lecture</span><h2>Entropy: meaning and estimation</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>Count the ways a system can arrange its energy among its particles. More arrangements means more entropy, and the second law says the total never decreases.</span></div>
+
+<div class="simple">
+<h4>Why enthalpy is not the whole story</h4>
+<p>Enthalpy tells you whether a reaction gives out heat. It does not tell you whether the reaction happens. A mixture of hydrogen and oxygen at room temperature is thermodynamically desperate to react, yet sits there for years — the first fact is about energy, the second about speed. Entropy supplies the missing ingredient: <b>direction</b>.</p>
+<h4>What entropy measures</h4>
+<p>Entropy counts the number of ways a system can arrange its energy among its particles. We take a logarithm so that when you join two independent systems, their entropies add:</p>
+<div class="eq">S = k ln W
+k = 1.381 × 10⁻²³ J/K (Boltzmann constant)
+W = number of microstates (arrangements)</div>
+<p>Two consequences follow at once. A gas has vastly more arrangements than a liquid, so its entropy is much larger. And any change that increases the number of available arrangements has ΔS positive. "Disorder" is a fair everyday word for it, as long as you remember it means counting arrangements, not whether a room is tidy.</p>
+<h4>The thermodynamic definition</h4>
+<p>For calculation, use the heat version: for a reversible change, entropy change is heat exchanged divided by the temperature at which it is exchanged.</p>
+<div class="eq">ΔS = q_rev / T
+ΔS_total = ΔS_sys + ΔS_surr ≥ 0</div>
+<p>This inequality is the second law in working clothes. Equality holds only for a reversible process, and it is <b>ΔS<sub>total</sub></b> that decides spontaneity — not ΔS<sub>sys</sub> alone. Freezing water has a negative ΔS<sub>sys</sub>, yet it happens below 273 K because the heat released warms the surroundings and raises their entropy by even more:</p>
+<div class="eq">ΔS_surr = −ΔH_sys / T   (at constant T and P)</div>
+<p>Substituting that into ΔS<sub>total</sub> is the bridge to Gibbs energy in the next section: it makes the surroundings disappear from the calculation.</p>
+<h4>Absolute entropy and the third law</h4>
+<p>Unlike U and H, entropy has a natural zero. A perfect crystal at 0 K has exactly one arrangement, so W = 1 and S = 0. That is the third law, and it makes absolute entropies measurable by adding up heat capacity from zero:</p>
+<div class="eq">S(T) = ∫₀ᵀ (C_p/T) dT  +  Σ ΔH_transition / T_transition</div>
+<p>Plot S against T and you get a staircase. The slope is C<sub>p</sub>/T (so it flattens at low T); at each melting or boiling point there is a sudden vertical jump, the entropy of the phase change. Gas sits far above solid and liquid, which gives the most useful qualitative rule in the topic: <b>reactions that make gas usually have positive ΔS.</b></p>
+<div class="tw"><table><thead><tr><th>Substance</th><th>S° / J K⁻¹ mol⁻¹</th><th>Substance</th><th>S° / J K⁻¹ mol⁻¹</th></tr></thead><tbody>
+<tr><td>H₂O(s)</td><td>41</td><td>H₂O(g)</td><td>189</td></tr>
+<tr><td>H₂O(l)</td><td>70</td><td>C(s, graphite)</td><td>5.7</td></tr>
+<tr><td>Fe(s)</td><td>27</td><td>CO₂(g)</td><td>214</td></tr>
+<tr><td>NaCl(s)</td><td>72</td><td>N₂(g)</td><td>192</td></tr>
+<tr><td>CH₄(g)</td><td>186</td><td>NH₃(g)</td><td>193</td></tr>
+</tbody></table></div>
+<p>These are <b>not</b> enthalpies of formation: the values for elements are not zero, because entropy is absolute. So a calculation must include every species, elements too:</p>
+<div class="eq">ΔS_rxn = Σ n S(products) − Σ m S(reactants)</div>
+<h4>Guessing the sign without a table</h4>
+<p>Examiners ask for the sign far more often than the number. Four rules cover almost everything:</p>
+<ol class="steps">
+<li><b>Gas counts most.</b> More moles of gas → positive ΔS; fewer → negative. Roughly 100–120 J K⁻¹ per mole of gas gained or lost.</li>
+<li><b>Dissolving a solid</b> raises entropy (the ordered lattice breaks up). Dissolving a gas usually lowers it (the gas is trapped in solution).</li>
+<li><b>More particles</b> (even in the same phase) raises entropy.</li>
+<li><b>Heating</b> raises entropy, and so does moving from a more ordered phase to a less ordered one.</li>
+</ol>
+<p>Worked: CaCO₃(s) → CaO(s) + CO₂(g) makes one mole of gas from none, so ΔS is large and positive (about +160 J K⁻¹). That is why limestone breaks down on heating even though the reaction absorbs heat.</p>
+<h4>Entropy and probability</h4>
+<p>The statistical picture explains why the second law is not a strict ban but a near-certainty. Every microstate is equally likely, and there are overwhelmingly more spread-out ones, so a system starting in a corner wanders into the crowd and practically never returns. For a mole of gas the numbers are so huge that the reverse has probability indistinguishable from zero — so we can treat the law as absolute.</p>
+<div class="eq">for N particles in volume V:  W ∝ V^N
+ΔS = N k ln(V₂/V₁) = nR ln(V₂/V₁)</div>
+<p>That last line is the entropy of isothermal expansion: positive when V₂ > V₁, and the reason a gas fills its container without any heat being supplied.</p>
+<div class="check"><b>Check yourself.</b> Predict the sign of ΔS for 2SO₂(g) + O₂(g) → 2SO₃(g). Negative: three moles of gas become two, so the number of arrangements drops by roughly 100 J K⁻¹.</div>
+<h4>Heat engines: Carnot's cycle</h4>
+<p>Because entropy is a state function, a complete cycle returns the system to its starting entropy. That makes the temperature–entropy (T–S) diagram the clearest picture of an engine: the area under a reversible path is the heat absorbed, and the area inside the cycle is the net work. For the ideal Carnot cycle — two isotherms and two adiabatics — the shape is a rectangle, so the efficiency follows from geometry alone:</p>
+<div class="eq">efficiency η = w / Q_hot = 1 − T_cold / T_hot
+T_hot = 300 K, T_cold = 273 K  →  η = 0.09
+T_hot = 800 K, T_cold = 300 K  →  η = 0.63</div>
+<p>No engine between those two temperatures can beat this, whatever its design. The only way to improve it is to raise the hot temperature or lower the cold one — which is why a power station runs its steam as hot as its metal allows and dumps waste heat into cooling towers.</p>
+<p>Run the cycle backwards and you get a refrigerator: work is put in to move heat from cold to hot. The score is now the coefficient of performance (COP):</p>
+<div class="eq">COP = Q_cold / W_in  (cooling)   or   Q_hot / W_in  (heating, a heat pump)
+Carnot limit: COP_cooling ≤ T_cold / (T_hot − T_cold)</div>
+<p>A real air conditioner's expansion valve is deliberately irreversible, which creates entropy and is why real machines need more work than the Carnot limit.</p>
+<div class="check"><b>Check yourself.</b> A domestic air conditioner has a COP of 3. Is that a violation of the second law? No. A COP of 3 means it moves 3 joules of heat per joule of work — it is not an efficiency above 1. The second law limits the ratio of heat to work, not the ratio of cooling delivered to electricity used.</div>
+<h4>From microstates to the partition function</h4>
+<p>S = k ln W counts the arrangements, but not how molecules spread among them. That is the job of the <b>Boltzmann distribution</b>: at equilibrium the population of a level of energy E falls off exponentially with E/kT. The normalising denominator is the <b>partition function</b> q — literally, how the molecules are portioned among the available states.</p>
+<div class="eq">N_i / N = g_i exp(−E_i / kT) / q
+q = Σ g_i exp(−E_i / kT)
+S = k ln q + kT (∂ ln q / ∂T)      U = kT² (∂ ln q / ∂T)</div>
+<p>Two results worth remembering as sentences rather than formulas. First, as T → 0 every molecule drops into the ground state, q → 1 and S → 0 — the third law is simply the limit of the Boltzmann distribution. Second, a molecule with many low-lying states has a large q and therefore a large entropy — which is why a gas has far more entropy than a liquid, and a floppy molecule more than a rigid one. From q you can get U and S, and from those A and G, so the whole of thermodynamics can be rebuilt from a sum over molecular energy levels.</p>
+<div class="check"><b>Check yourself.</b> Two molecules have the same mass, but one has a low-lying vibrational level and the other does not. Which has the larger standard entropy? The one with the low-lying level: its q includes an extra accessible state, so more arrangements are available at the same temperature.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>Enthalpy tells you whether a reaction releases heat. It does not tell you whether the reaction happens. A
 mixture of hydrogen and oxygen at room temperature is thermodynamically desperate to react and kinetically content
 to sit there for years, and neither fact is in dH. The property that supplies the missing direction is entropy.</p>
@@ -283,8 +506,157 @@ dS = N k ln(V2/V1) = nR ln(V2/V1)</div>
 <div class="check"><b>Check yourself.</b> Predict the sign of dS for 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr;
 2SO<sub>3</sub>(g). <b>Answer:</b> negative. Three moles of gas become two, so the number of arrangements falls by
 roughly 100&nbsp;J&nbsp;K<sup>&minus;1</sup>.</div>
+<h4>Carnot's cycle, and why the T&ndash;S diagram is the honest one</h4>
+
+<p>Entropy is a state function, so a closed cycle returns the system to its starting entropy. That single fact
+makes the T&ndash;S diagram the clearest picture of any engine: the area under a reversible path is the heat
+absorbed, and the area enclosed by the cycle is the net work. For the idealised cycle of Carnot &mdash; two
+isotherms and two adiabats &mdash; the shape is a rectangle, and the efficiency follows from geometry alone:</p>
+
+<div class="eq">efficiency  eta = w / Q_hot = 1 - T_cold / T_hot
+
+T_hot = 300 K, T_cold = 273 K  ->  eta = 0.09
+T_hot = 800 K, T_cold = 300 K  ->  eta = 0.63</div>
+
+<p>No engine operating between those two temperatures can beat that number, whatever its design, and the only
+way to improve it is to raise the hot temperature or lower the cold one. That is why a power station runs its
+steam as hot as its metallurgy allows and dumps waste heat into a cooling tower instead of the river: the
+efficiency is set by the two temperatures, not by the cleverness of the machinery.</p>
+
+<p>Run the cycle backwards and it becomes a refrigerator. Work is put in to move heat from the cold body to the
+hot one, and the figure of merit is the coefficient of performance rather than an efficiency:</p>
+
+<div class="eq">COP = Q_cold / W_in      (cooling)
+    = Q_hot / W_in       (heating, a heat pump)
+
+Carnot limit:  COP_cooling &lt;= T_cold / (T_hot - T_cold)</div>
+
+<figure class="fig"><svg viewBox="0 0 520 272" role="img" aria-label="Temperature-entropy diagram of a vapour-compression air conditioner" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--a)"/></marker></defs><line x1="66" y1="206" x2="448" y2="206" style="stroke:var(--line)" stroke-width="1.2"/><line x1="66" y1="206" x2="66" y2="34" style="stroke:var(--line)" stroke-width="1.2"/><text x="448" y="226" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted)" text-anchor="end">entropy  S</text><text x="50" y="120" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 50 120)">temperature  T</text><polygon points="152 72 352 72 352 168 152 168" style="fill:var(--a);opacity:.13"/><text x="252" y="124" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">area = net work in</text><line x1="156" y1="168" x2="348" y2="168" style="stroke:var(--a)" stroke-width="2.2" marker-end="url(#arA)"/><line x1="348" y1="72" x2="156" y2="72" style="stroke:var(--a)" stroke-width="2.2" marker-end="url(#arA)"/><path d="M152 168 Q122 120 152 72" fill="none" style="stroke:var(--a)" stroke-width="2.2" marker-end="url(#arA)"/><line x1="352" y1="72" x2="352" y2="168" style="stroke:var(--a)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arA)"/><text x="146" y="184" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="end">1</text><text x="146" y="64" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="end">2</text><text x="358" y="64" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="start">3</text><text x="358" y="184" font-family="'DM Mono',monospace" font-size="11" style="fill:var(--a)" text-anchor="start">4</text><line x1="66" y1="72" x2="448" y2="72" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 4"/><line x1="66" y1="168" x2="448" y2="168" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 4"/><text x="448" y="52" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="end">T_hot: heat rejected outdoors</text><text x="448" y="198" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="end">T_cold: heat absorbed from the room</text><text x="126" y="120" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 126 120)">compress</text><text x="374" y="120" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle" transform="rotate(90 374 120)">expand</text></svg><figcaption><b>An air conditioner on a T&ndash;S diagram.</b> The refrigerant runs the Carnot cycle in reverse. 1&rarr;2 the compressor raises the pressure and the temperature, and work goes in; 2&rarr;3 the outdoor coil rejects heat and the vapour condenses; 3&rarr;4 the expansion valve drops the pressure, so the liquid becomes cold; 4&rarr;1 the indoor coil absorbs heat from the room and the refrigerant boils. The enclosed area is the net work input, and the two horizontal lines are the two temperatures between which the machine operates. A real cycle is drawn with rounded corners because compression and expansion are not reversible, and that extra area is the lost work.</figcaption></figure>
+
+<p>Two features of the sketch are worth naming. The expansion is drawn dashed because it is deliberately
+irreversible &mdash; the valve throttles the liquid and creates entropy, which is why a real air conditioner
+needs more work than the Carnot limit. And the cycle runs from left to right at the bottom and right to left at
+the top, so the enclosed area is traced clockwise for an engine and anticlockwise for a refrigerator. The sign of
+the enclosed area is the sign of the net work.</p>
+
+<div class="check"><b>Check yourself.</b> A domestic air conditioner has a coefficient of performance of 3. Is
+that a violation of the second law? <b>Answer:</b> no. A COP of 3 means three joules of heat are moved per joule
+of work, which is not an efficiency above one. The second law limits the ratio of heat to work, not the ratio of
+cooling to electricity, and a heat pump is allowed to deliver more heat than the work it consumes.</div>
+<h4>From microstates to the partition function</h4>
+
+<p>S = k&nbsp;ln&nbsp;W counts the microstates, but it does not say how a molecule distributes itself among
+them. That is the job of the <b>Boltzmann distribution</b>: at equilibrium the population of a level of energy
+E falls off exponentially with E/kT, and the normalising denominator is the <b>partition function</b> q. The
+name is literal &mdash; q counts how the molecules are partitioned among the available states.</p>
+
+<div class="eq">population of level i:   Ni / N = gi exp(-Ei / kT) / q
+
+q = sum over states  gi exp(-Ei / kT)
+
+S = k ln q + k T (d ln q / dT)        and   U = k T^2 (d ln q / dT)</div>
+
+<figure class="fig"><svg viewBox="0 0 560 340" role="img" aria-label="Fraction of molecules in each of five equally spaced levels at a low and a high temperature" xmlns="http://www.w3.org/2000/svg"><text x="118" y="30" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a)" text-anchor="middle">low temperature   kT = 0.5</text><line x1="48" y1="82" x2="214" y2="82" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="40" y="86" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E0</text><rect x="48" y="75" width="169.482" height="13" style="fill:var(--a);opacity:.7"/><text x="221.482" y="86" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.86</text><line x1="48" y1="116" x2="214" y2="116" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="40" y="120" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E1</text><rect x="48" y="109" width="22.9369" height="13" style="fill:var(--a);opacity:.7"/><text x="74.9369" y="120" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.12</text><line x1="48" y1="150" x2="214" y2="150" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="40" y="154" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E2</text><rect x="48" y="143" width="3.10417" height="13" style="fill:var(--a);opacity:.7"/><text x="55.1042" y="154" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.02</text><line x1="48" y1="184" x2="214" y2="184" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="40" y="188" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E3</text><rect x="48" y="177" width="1" height="13" style="fill:var(--a);opacity:.7"/><text x="53" y="188" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.00</text><line x1="48" y1="218" x2="214" y2="218" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="40" y="222" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E4</text><rect x="48" y="211" width="1" height="13" style="fill:var(--a);opacity:.7"/><text x="53" y="222" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.00</text><line x1="48" y1="258" x2="244" y2="258" style="stroke:var(--line)" stroke-width="1.2"/><text x="48" y="274" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0</text><text x="244" y="274" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="end">fraction of molecules</text><text x="146" y="296" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">nearly all in the ground level</text><text x="400" y="30" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a)" text-anchor="middle">high temperature   kT = 4</text><line x1="330" y1="82" x2="496" y2="82" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="322" y="86" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E0</text><rect x="330" y="75" width="60.7643" height="13" style="fill:var(--paper);opacity:.7"/><text x="394.764" y="86" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.31</text><line x1="330" y1="116" x2="496" y2="116" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="322" y="120" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E1</text><rect x="330" y="109" width="47.3233" height="13" style="fill:var(--paper);opacity:.7"/><text x="381.323" y="120" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.24</text><line x1="330" y1="150" x2="496" y2="150" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="322" y="154" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E2</text><rect x="330" y="143" width="36.8554" height="13" style="fill:var(--paper);opacity:.7"/><text x="370.855" y="154" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.19</text><line x1="330" y1="184" x2="496" y2="184" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="322" y="188" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E3</text><rect x="330" y="177" width="28.703" height="13" style="fill:var(--paper);opacity:.7"/><text x="362.703" y="188" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.15</text><line x1="330" y1="218" x2="496" y2="218" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="322" y="222" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">E4</text><rect x="330" y="211" width="22.3539" height="13" style="fill:var(--paper);opacity:.7"/><text x="356.354" y="222" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0.11</text><line x1="330" y1="258" x2="526" y2="258" style="stroke:var(--line)" stroke-width="1.2"/><text x="330" y="274" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">0</text><text x="526" y="274" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="end">fraction of molecules</text><text x="428" y="296" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">spread almost evenly over five levels</text><text x="280" y="328" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">fraction in level i  is proportional to  exp(-Ei / kT), normalised by q</text></svg><figcaption><b>The same five levels at two temperatures.</b> When kT is much smaller than the spacing, almost every molecule sits in the ground level and the system is ordered: low entropy. As kT grows the population spreads up the ladder until the levels are nearly equally occupied, and the entropy approaches its maximum. Nothing changed about the molecule; only the temperature, and therefore the spread, changed. This is the microscopic picture behind the statistical definition of entropy and behind the third law.</figcaption></figure>
+
+<p>Two results follow immediately and are worth knowing as sentences rather than formulas. First, at
+T&nbsp;&rarr;&nbsp;0 every molecule falls into the ground state, q&nbsp;&rarr;&nbsp;1, and S&nbsp;&rarr;&nbsp;0
+&mdash; the third law is simply the limit of the Boltzmann distribution. Second, a molecule with <i>many</i>
+low-lying states has a large q and therefore a large entropy, which is why a gas has far more entropy than a
+liquid and a floppy molecule more than a rigid one.</p>
+
+<p>The two derivatives in the boxed equation are the bridge back to the macroscopic functions. From q you get U,
+and from U and S you get A and G, so the whole of thermodynamics can be rebuilt from a single sum over
+molecular energy levels. That is what makes statistical mechanics more than a curiosity: it predicts the
+entropy of a gas from its spectroscopic constants, without ever measuring a heat capacity.</p>
+
+<div class="check"><b>Check yourself.</b> Two molecules have the same mass but one has a low-lying vibrational
+level and the other does not. Which has the larger standard entropy, and why? <b>Answer:</b> the one with the
+low-lying level. Its q includes an extra accessible state, so more microstates are available at the same
+temperature and S = k&nbsp;ln&nbsp;W is larger.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>State the second law in terms of the entropy of the universe, and say what equality means.</p></div><div class="tier"><b>5 marks</b><p>Predict and justify the sign of dS for the decomposition of calcium carbonate, and explain why the reaction is spontaneous at high temperature despite being endothermic.</p></div><div class="tier"><b>10 marks</b><p>Calculate dS for the synthesis of ammonia from its elements using standard molar entropies, and explain how the sign is consistent with Le Chatelier's principle.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Quote S = k ln W and the reversible definition dS = qrev/T; both are accepted, and a strong answer gives both.</li><li>For the sign question, count moles of gas on each side before writing anything else.</li><li>For spontaneity, write dG = dH &minus; T dS and show that the &minus;T dS term overtakes a positive dH at high T.</li><li>In the calculation, list every species with its entropy, including the elements, because these are not zero.</li><li>Link the sign to Le Chatelier explicitly: fewer gas moles means high pressure favours the product.</li></ol><p class="plan-note">The trap is to treat standard molar entropies like enthalpies of formation and set the elements to zero. They are absolute, and the elements contribute large positive terms.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is the entropy of a gas much larger than that of the same substance as a liquid? <em>4 marks</em></li><li>Calculate dS for H<sub>2</sub>(g) + Cl<sub>2</sub>(g) &rarr; 2HCl(g) and comment on the size of the answer. <em>4 marks</em></li><li>A process has dS<sub>sys</sub> = &minus;50&nbsp;J&nbsp;K<sup>&minus;1</sup> at 300&nbsp;K. What is the minimum dH for it to be spontaneous? <em>5 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="gibbs"><header><span class="tag">S4 &middot; Lecture</span><h2>Gibbs free energy: derivation and use</h2></header><div>
+<section class="sec wrap rev" id="gibbs"><header><span class="tag">S4 &middot; Lecture</span><h2>Gibbs free energy: derivation and use</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>ΔG = ΔH − TΔS packs heat and disorder into one sign. Negative means the reaction can go; positive means it cannot; zero means it is at balance.</span></div>
+
+<div class="simple">
+<h4>Why Gibbs free energy exists</h4>
+<p>Gibbs free energy lets you decide whether a reaction is spontaneous using only the system, without tracking the surroundings. The derivation is two lines, and doing it once means you never have to memorise the result.</p>
+<div class="eq">Second law:  ΔS_sys + ΔS_surr ≥ 0
+At constant T and P the surroundings only exchange heat:  ΔS_surr = −ΔH_sys / T
+So:  ΔS_sys − ΔH_sys/T ≥ 0
+Multiply by −T (flips the inequality):  ΔH_sys − TΔS_sys ≤ 0
+Define  G = H − T S</div>
+<p>So at constant temperature and pressure: <b>ΔG negative means spontaneous, ΔG zero means equilibrium, ΔG positive means non-spontaneous (it needs work).</b> G is a state function with energy units, defined only up to a constant, which is why tables list ΔG<sub>f</sub> and not G.</p>
+<div class="eq">ΔG = ΔH − TΔS
+ΔG < 0   spontaneous, can do work
+ΔG = 0   equilibrium
+ΔG > 0   non-spontaneous, needs work</div>
+<h4>The four cases</h4>
+<p>Because ΔH and ΔS have opposite signs in the formula, neither one alone fixes the sign of ΔG. There are exactly four combinations, and every spontaneity question is one of them.</p>
+<div class="tw"><table><thead><tr><th>ΔH</th><th>ΔS</th><th>ΔG</th><th>Behaviour</th><th>Example</th></tr></thead><tbody>
+<tr><td>−</td><td>+</td><td>Always −</td><td>Spontaneous at every temperature</td><td>Combustion, neutralisation</td></tr>
+<tr><td>+</td><td>+</td><td>− above T = ΔH/ΔS</td><td>Spontaneous only when hot</td><td>CaCO₃ decomposition</td></tr>
+<tr><td>−</td><td>−</td><td>− below T = ΔH/ΔS</td><td>Spontaneous only when cold</td><td>Water freezing</td></tr>
+<tr><td>+</td><td>−</td><td>Always +</td><td>Never spontaneous</td><td>N₂ → 2N at room temperature</td></tr>
+</tbody></table></div>
+<p>On a graph of ΔG against T, each case is a straight line: the intercept is ΔH and the slope is −ΔS. A positive ΔS gives a falling line; a negative ΔS gives a rising one. The crossing point, T = ΔH/ΔS, is where the two terms cancel — the number the examiner wants when the question says "at what temperature does this become feasible?"</p>
+<p><b>Worked: the switchover temperature.</b> For CaCO₃ decomposition, ΔH = +178 kJ mol⁻¹ and ΔS = +160 J K⁻¹ mol⁻¹:</p>
+<div class="eq">T = ΔH / ΔS = 178 000 / 160 = 1112 K  (about 840 °C)
+above that T, ΔG < 0 and the reaction is feasible</div>
+<p>A real kiln needs a higher temperature because the CO₂ must be swept away to shift the equilibrium, and because the reaction must also be fast enough. Keep <b>feasibility</b> (thermodynamics) and <b>rate</b> (kinetics) separate — that distinction runs through the whole unit.</p>
+<h4>Free energy and the equilibrium constant</h4>
+<p>ΔG° is the free-energy change when reactants in their standard states become products in theirs. For a real mixture:</p>
+<div class="eq">ΔG = ΔG° + RT ln Q
+at equilibrium: ΔG = 0 and Q = K,  so  ΔG° = −RT ln K
+K = exp(−ΔG° / RT)</div>
+<p>A negative ΔG° means K > 1, and the more negative it is, the more the products are favoured. A handy calibration: at 298 K, each 5.7 kJ mol⁻¹ change in ΔG° changes K by a factor of ten.</p>
+<div class="tw"><table><thead><tr><th>ΔG° / kJ mol⁻¹</th><th>K at 298 K</th><th>Reading</th></tr></thead><tbody>
+<tr><td>−40 or lower</td><td>&gt; 10⁷</td><td>Essentially complete</td></tr>
+<tr><td>−20</td><td>About 3 × 10³</td><td>Strongly product-favoured</td></tr>
+<tr><td>−5.7</td><td>10</td><td>Moderately product-favoured</td></tr>
+<tr><td>0</td><td>1</td><td>Balanced</td></tr>
+<tr><td>+5.7</td><td>0.1</td><td>Reactant-favoured</td></tr>
+<tr><td>+40 or higher</td><td>&lt; 10⁻⁷</td><td>No observable reaction</td></tr>
+</tbody></table></div>
+<p><b>Coupling reactions.</b> Cells and living things run reactions that are individually uphill by linking them to strongly downhill ones, so the ΔG values add to a negative total. Example: making glucose-6-phosphate costs +14 kJ mol⁻¹, but ATP hydrolysis gives −31, so the combined reaction is −17 kJ mol⁻¹. The two reactions must share an intermediate for the trick to work — simply mixing them changes nothing. In metabolism, the shared intermediate is the enzyme, which transfers the phosphate directly.</p>
+<div class="eq">glucose + Pi → glucose-6-P               ΔG° = +14 kJ/mol
+ATP + H₂O → ADP + Pi                      ΔG° = −31 kJ/mol
+sum: glucose + ATP → G6P + ADP            ΔG° = −17 kJ/mol</div>
+<h4>Phase changes</h4>
+<p>At a phase transition the two phases coexist, so ΔG = 0 and ΔH = TΔS. That gives a way to find the entropy of melting or boiling from a measured enthalpy, and explains why melting points shift with pressure:</p>
+<div class="eq">at the transition:  ΔG = 0  →  ΔS = ΔH / T_transition
+dG/dp = V   (slope of the phase boundary)</div>
+<p>Increasing pressure favours the phase with the smaller molar volume. For ice, the solid is less dense (larger volume) than water, so high pressure favours the liquid and lowers the melting point — which is why ice melts under a skate blade, though the effect is much smaller than the popular story claims.</p>
+<div class="check"><b>Check yourself.</b> A reaction has ΔH = −50 kJ mol⁻¹ and ΔS = −100 J K⁻¹ mol⁻¹. At what temperature does it stop being spontaneous? T = 50 000/100 = 500 K. Above 500 K the −TΔS term wins and ΔG turns positive.</div>
+<h4>Clausius–Clapeyron: phase changes and pressure</h4>
+<p>At the boiling point the liquid and vapour have equal Gibbs energy. Setting their expressions equal and making two approximations (vapour is an ideal gas, liquid volume is negligible) gives an equation you can plot:</p>
+<div class="eq">Clapeyron:            dP/dT = ΔS/ΔV = ΔH / (T ΔV)
+Clausius–Clapeyron:   ln(P₂/P₁) = −(ΔH_vap/R)(1/T₂ − 1/T₁)
+so a plot of ln P against 1/T is a straight line with slope −ΔH_vap/R</div>
+<p>That plot converts a curve into a slope, which is how ΔH<sub>vap</sub> is measured without a calorimeter. It also explains everyday facts: water boils at 100 °C only at 1 atm; on a mountain at 0.7 atm it boils near 90 °C, so cooking takes longer, while a pressure cooker does the opposite. A liquid with strong hydrogen bonds (water again) has a steep curve and a high boiling point.</p>
+<p>The general Clapeyron equation covers melting and sublimation too. For melting, ΔV is small and can be negative — which is why the melting point of ice <i>falls</i> as pressure rises, the one everyday case where pressure favours the denser phase. And the phase rule, F = C − P + 2, is the formal statement behind all of this: for one substance and two phases in equilibrium, only one variable is free, so fixing the pressure fixes the boiling temperature.</p>
+<div class="check"><b>Check yourself.</b> The vapour pressure of a liquid doubles when the temperature rises from 350 K to 360 K. Estimate ΔH<sub>vap</sub>. ln 2 = (ΔH/R)(1/350 − 1/360) = (ΔH/R)(7.94 × 10⁻⁵), so ΔH = 0.693 × 8.314 / 7.94 × 10⁻⁵ ≈ 72.6 kJ mol⁻¹.</div>
+<h4>The other free energy: Helmholtz</h4>
+<p>Gibbs free energy answers "will this go?" at constant T and P — a beaker on a bench. If the volume is held fixed instead, the useful work is set by the <b>Helmholtz free energy</b>, A:</p>
+<div class="eq">A = U − T S
+−ΔA = maximum total work      (constant T and V)
+−ΔG = maximum non-expansion work  (constant T and P)
+ΔG = ΔA + P ΔV   (for a change at constant pressure)</div>
+<p>The two differ by PΔV, so they agree for solids and liquids (where volume barely changes) and differ for reactions that make or use gas. A bomb calorimeter or a fixed-volume cell reports A; a bench reaction follows G.</p>
+<div class="tw"><table><thead><tr><th>Fixed</th><th>Function</th><th>Spontaneous when</th><th>Work available</th></tr></thead><tbody>
+<tr><td>T and V</td><td>Helmholtz, A = U − TS</td><td>ΔA &lt; 0</td><td>−ΔA = maximum total work</td></tr>
+<tr><td>T and P</td><td>Gibbs, G = H − TS</td><td>ΔG &lt; 0</td><td>−ΔG = maximum non-expansion work</td></tr>
+</tbody></table></div>
+<p>This matters in electrochemistry. The electrical work a cell delivers is non-expansion work, so it is −ΔG, not −ΔA, that sets the cell voltage. A hydrogen fuel cell gets its voltage from the Gibbs function, while the heat it releases in a bomb test is the enthalpy change. The gap between them is TΔS — heat the cell must exchange with the surroundings. A cell with positive ΔS cools slightly as it runs, because it absorbs part of its own entropy requirement as heat.</p>
+<div class="check"><b>Check yourself.</b> A reaction has ΔH = −200 kJ mol⁻¹ and ΔS = −50 J K⁻¹ mol⁻¹ at 300 K. How much enthalpy can become electrical work? ΔG = −200 − 300(−0.050) = −185 kJ mol⁻¹, so at most 185 kJ; the remaining 15 kJ must leave as heat, because the reaction loses entropy and the surroundings have to absorb it.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>Gibbs free energy exists so that spontaneity can be decided from the system alone, without tracking the
 surroundings. The derivation is two lines, and doing it once removes the need to remember the result.</p>
 
@@ -380,8 +752,118 @@ dG/dp = V        (slope of the phase boundary)</div>
 dS = &minus;100&nbsp;J&nbsp;K<sup>&minus;1</sup>&nbsp;mol<sup>&minus;1</sup>. At what temperature does it stop
 being spontaneous? <b>Answer:</b> T = 50&nbsp;000/100 = 500&nbsp;K; above 500&nbsp;K the &minus;TdS term wins
 and dG becomes positive.</div>
+<h4>How a phase change depends on pressure: Clausius&ndash;Clapeyron</h4>
+
+<p>At the boiling point the two phases have equal Gibbs energy, so dG = 0 across the transition. Setting the
+liquid and vapour expressions equal and rearranging gives the pressure dependence of the transition
+temperature, and with two approximations &mdash; the vapour is an ideal gas and the liquid volume is negligible
+&mdash; it integrates into a form you can plot:</p>
+
+<div class="eq">Clapeyron:            dP/dT = dS / dV = dH / (T dV)
+
+Clausius-Clapeyron:   ln(P2/P1) = -(dH_vap / R) * (1/T2 - 1/T1)
+
+so a plot of ln P against 1/T is a straight line of slope -dH_vap / R</div>
+
+<figure class="fig"><svg viewBox="0 0 560 330" role="img" aria-label="Vapour pressure of water against temperature, and the same data as a straight line against inverse temperature" xmlns="http://www.w3.org/2000/svg"><text x="171" y="34" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a)" text-anchor="middle">vapour pressure</text><line x1="74" y1="250" x2="268" y2="250" style="stroke:var(--line)" stroke-width="1.2"/><line x1="74" y1="250" x2="74" y2="62" style="stroke:var(--line)" stroke-width="1.2"/><text x="171" y="290" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">T / K</text><text x="66" y="66" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="end">P</text><line x1="74" y1="250" x2="74" y2="255" style="stroke:var(--muted)" stroke-width="1"/><text x="74" y="266" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="middle">273</text><line x1="167" y1="250" x2="167" y2="255" style="stroke:var(--muted)" stroke-width="1"/><text x="167" y="266" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="middle">323</text><line x1="260" y1="250" x2="260" y2="255" style="stroke:var(--muted)" stroke-width="1"/><text x="260" y="266" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="middle">373</text><polyline points="74.0 248.9 77.7 248.7 81.4 248.5 85.2 248.3 88.9 248.0 92.6 247.8 96.3 247.4 100.0 247.1 103.8 246.7 107.5 246.2 111.2 245.7 114.9 245.2 118.6 244.5 122.4 243.8 126.1 243.1 129.8 242.2 133.5 241.3 137.2 240.2 141.0 239.1 144.7 237.8 148.4 236.5 152.1 234.9 155.8 233.3 159.6 231.5 163.3 229.5 167.0 227.3 170.7 225.0 174.4 222.4 178.2 219.7 181.9 216.6 185.6 213.4 189.3 209.8 193.0 206.0 196.8 201.9 200.5 197.5 204.2 192.7 207.9 187.5 211.6 182.0 215.4 176.0 219.1 169.7 222.8 162.8 226.5 155.5 230.2 147.6 234.0 139.3 237.7 130.3 241.4 120.8 245.1 110.6 248.8 99.8 252.6 88.2 256.3 76.0 260.0 62.9" fill="none" style="stroke:var(--a)" stroke-width="2.4"/><circle cx="260" cy="62" r="3" style="fill:var(--paper)"/><line x1="254" y1="72" x2="214" y2="102" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="2 3"/><text x="210" y="108" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="end">boils at 1 atm</text><text x="171" y="312" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">the curve, not a line</text><text x="430" y="34" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--a)" text-anchor="middle">same data, ln P against 1/T</text><line x1="348" y1="250" x2="512" y2="250" style="stroke:var(--line)" stroke-width="1.2"/><line x1="348" y1="250" x2="348" y2="62" style="stroke:var(--line)" stroke-width="1.2"/><text x="430" y="290" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">1 / T</text><text x="340" y="66" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="end">ln P</text><polyline points="496.0 250.1 492.3 245.4 488.6 240.9 484.9 236.4 481.3 232.0 477.8 227.7 474.3 223.4 470.9 219.3 467.5 215.1 464.2 211.1 460.9 207.1 457.6 203.2 454.4 199.3 451.2 195.5 448.1 191.8 445.0 188.1 442.0 184.4 439.0 180.9 436.0 177.3 433.1 173.9 430.2 170.4 427.4 167.1 424.6 163.7 421.8 160.5 419.0 157.2 416.3 154.1 413.6 150.9 411.0 147.8 408.4 144.8 405.8 141.7 403.3 138.8 400.7 135.8 398.2 133.0 395.8 130.1 393.4 127.3 391.0 124.5 388.6 121.8 386.2 119.1 383.9 116.4 381.6 113.8 379.3 111.2 377.1 108.6 374.9 106.1 372.7 103.5 370.5 101.1 368.4 98.6 366.3 96.2 364.2 93.8 362.1 91.5 360.0 89.2 358.0 86.9" fill="none" style="stroke:var(--a)" stroke-width="2.4"/><line x1="358" y1="86.8534" x2="496" y2="250.055" style="stroke:var(--paper)" stroke-width="1.4" stroke-dasharray="6 4"/><text x="430" y="312" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">straight: slope = -dH_vap / R</text><line x1="292" y1="160" x2="330" y2="160" style="stroke:var(--muted)" stroke-width="1.4" marker-end="url(#arCC)"/><defs><marker id="arCC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs></svg><figcaption><b>The same vapour-pressure data, two ways.</b> On the left the pressure curve of water rises steeply and curves, which makes it hard to read a slope by eye. On the right the same points are plotted as ln&nbsp;P against 1/T, and they fall on a straight line whose slope gives the enthalpy of vaporisation directly. This is the standard way to measure &Delta;H<sub>vap</sub> without a calorimeter, and the reason the equation is worth memorising: it converts a curve into a slope.</figcaption></figure>
+
+<p>The same equation explains everyday facts that otherwise look arbitrary. Water boils at 100&nbsp;&deg;C only
+at one atmosphere; on a mountain at 0.7&nbsp;atm it boils near 90&nbsp;&deg;C, which is why cooking takes longer
+and why a pressure cooker does the opposite. And because the slope contains &Delta;H<sub>vap</sub>, a liquid
+with strong hydrogen bonding has a steep curve and a high boiling point &mdash; water again, against almost every
+other molecule of its size.</p>
+
+<p>The general form, the Clapeyron equation, covers melting and sublimation too. For melting, &Delta;V is small
+and can be negative, which is why the melting point of ice <b>falls</b> as pressure rises &mdash; the one case
+where increasing the pressure favours the denser phase, and the reason ice skates. For any one-component
+system the number of degrees of freedom is F = C &minus; P + 2, the phase rule: with one component and two
+phases in equilibrium only one variable is free, so fixing the pressure fixes the boiling temperature. That is
+the formal statement of everything in this section.</p>
+
+<div class="check"><b>Check yourself.</b> The vapour pressure of a liquid doubles when the temperature rises
+from 350&nbsp;K to 360&nbsp;K. Estimate &Delta;H<sub>vap</sub>. <b>Answer:</b> ln&nbsp;2 = (&Delta;H/R)(1/350
+&minus; 1/360) = (&Delta;H/R)(7.94&times;10<sup>&minus;5</sup>), so &Delta;H = 0.693&nbsp;&times;&nbsp;8.314 /
+7.94&times;10<sup>&minus;5</sup> &asymp; 72.6&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>.</div>
+
+<h4>The other free energy: Helmholtz, and the work a reaction can do</h4>
+
+<p>Gibbs free energy answers the question &ldquo;will this reaction go?&rdquo; at constant temperature and
+pressure, which is the condition of a beaker on a bench. A different question needs a different function. If the
+volume is held fixed instead, the useful work available is set by the <b>Helmholtz free energy</b>:</p>
+
+<div class="eq">A = U - T S
+
+-dA = w_max        (constant T and V)
+-dG = w_nonPV      (constant T and P)
+
+dG = dA + P dV     (for a change at constant pressure)</div>
+
+<p>The two differ by the P&nbsp;dV term, so they agree for a condensed phase, where the volume barely changes,
+and differ for a reaction that produces or consumes gas. The Helmholtz function is the one a bomb calorimeter
+or an electrochemical cell at fixed volume reports; the Gibbs function is the one a bench reaction follows.
+Both are Legendre transforms of the internal energy, which is the formal way of saying that each one is the
+right bookkeeping for a different pair of fixed variables.</p>
+
+<div class="tw"><table><caption>Which free energy to use</caption><thead><tr><th>Fixed</th><th>Function</th><th>Spontaneous when</th><th>Work available</th></tr></thead><tbody><tr><td>T and V</td><td>Helmholtz, A = U &minus; TS</td><td>dA &lt; 0</td><td>&minus;dA = maximum total work</td></tr><tr><td>T and P</td><td>Gibbs, G = H &minus; TS</td><td>dG &lt; 0</td><td>&minus;dG = maximum non-expansion work</td></tr></tbody></table></div>
+
+<p>The distinction matters in electrochemistry. The electrical work a cell delivers is the non-expansion work, so
+it is &minus;dG that sets the cell voltage, not &minus;dA. A hydrogen fuel cell therefore gets its voltage from
+the Gibbs function, while the heat it releases in a bomb test is the enthalpy change. The gap between the two is
+T&nbsp;dS, and that gap is heat the cell must exchange with its surroundings: a cell with a positive dS cools
+slightly as it runs, because it is absorbing part of its own entropy requirement as heat.</p>
+
+<div class="check"><b>Check yourself.</b> A reaction has dH = &minus;200&nbsp;kJ&nbsp;mol<sup>&minus;1</sup> and
+dS = &minus;50&nbsp;J&nbsp;K<sup>&minus;1</sup>&nbsp;mol<sup>&minus;1</sup> at 300&nbsp;K. How much of the
+enthalpy can be turned into electrical work? <b>Answer:</b> dG = &minus;200 + 300(&minus;0.050) =
+&minus;185&nbsp;kJ&nbsp;mol<sup>&minus;1</sup>, so at most 185&nbsp;kJ; the remaining 15&nbsp;kJ must leave as
+heat, because the reaction loses entropy and the surroundings have to absorb it.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define Gibbs free energy and state the condition for spontaneity at constant T and P.</p></div><div class="tier"><b>5 marks</b><p>Derive dG = dH &minus; T dS from the second law, starting from the entropy of the universe.</p></div><div class="tier"><b>10 marks</b><p>The decomposition of calcium carbonate has dH = +178&nbsp;kJ&nbsp;mol<sup>&minus;1</sup> and dS = +160&nbsp;J&nbsp;K<sup>&minus;1</sup>&nbsp;mol<sup>&minus;1</sup>. Calculate the temperature above which it is feasible, and explain why the industrial kiln runs hotter than that value.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>The derivation must start from dS<sub>univ</sub> &ge; 0 and substitute dS<sub>surr</sub> = &minus;dH/T; the algebra carries marks.</li><li>State the assumed conditions, constant T and P, before the derivation, not after.</li><li>For the switchover, set dG = 0 and rearrange to T = dH/dS, then convert both quantities to the same unit before dividing.</li><li>For the kiln, distinguish thermodynamic feasibility from kinetic rate and from the position of the equilibrium.</li><li>Mention that removing CO<sub>2</sub> shifts Q below K, which is a separate reason the practical temperature differs.</li></ol><p class="plan-note">Do not divide kJ by J. The factor of 1000 is the single most common arithmetic loss in this question; write the units into the division.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate dG&deg; at 298&nbsp;K for a reaction with dH&deg; = &minus;20&nbsp;kJ and dS&deg; = +50&nbsp;J&nbsp;K<sup>&minus;1</sup>. <em>3 marks</em></li><li>Calculate K for a reaction with dG&deg; = &minus;17&nbsp;kJ&nbsp;mol<sup>&minus;1</sup> at 298&nbsp;K. <em>4 marks</em></li><li>Explain, using coupled reactions, how ATP can drive an endergonic phosphorylation. <em>5 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="hb"><header><span class="tag">S5&ndash;S6 &middot; Case study</span><h2>Case study: ammonia synthesis (Haber&ndash;Bosch)</h2></header><div>
+<section class="sec wrap rev" id="hb"><header><span class="tag">S5&ndash;S6 &middot; Case study</span><h2>Case study: ammonia synthesis (Haber&ndash;Bosch)</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>Ammonia shows the whole unit at once: equilibrium wants cold and high pressure, but the reaction rate needs heat. Industry compromises at about 450 °C and 200 atm, then recycles.</span></div>
+
+<div class="simple">
+<h4>The reaction</h4>
+<p>Ammonia synthesis is where this unit meets engineering. Every trend from the earlier sections shows up in one reaction, they pull in opposite directions, and the industrial answer is a compromise no single equation would suggest.</p>
+<div class="eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)
+ΔH° = −92.4 kJ/mol,   ΔS° = −198 J/K/mol,   Δn_g = −2</div>
+<p>Both terms work against you as you heat it. The reaction gives out heat (exothermic), so −TΔS becomes more positive as T rises. The entropy change is negative (four gas molecules become two), so ΔG° gets less negative on heating and eventually positive. At 298 K:</p>
+<div class="eq">ΔG° = −92.4 − 298(−0.198) = −33.4 kJ/mol
+K = exp(33 400 / (8.314 × 298)) ≈ 7 × 10⁵</div>
+<p>At 700 K the same arithmetic gives ΔG° = +46.2 kJ mol⁻¹ and K ≈ 4 × 10⁻⁴. With a catalyst and high pressure you can still make ammonia, but the equilibrium has swung firmly back towards nitrogen and hydrogen.</p>
+<h4>Le Chatelier's principle, applied properly</h4>
+<p>Le Chatelier says a system at equilibrium pushes back against a change. For this reaction:</p>
+<ul>
+<li><b>Raise the pressure.</b> Four moles of gas become two, so pressure favours the product. The effect is big: going from 100 to 400 atm roughly doubles the equilibrium fraction at 700 K.</li>
+<li><b>Lower the temperature.</b> The forward reaction is exothermic, so cooling shifts equilibrium to the right. At 400 K the equilibrium yield is above 90% at 200 atm.</li>
+<li><b>Remove ammonia.</b> Condensing the product as it forms keeps Q below K, so the reaction keeps going. This is why a plant recycles rather than waiting for equilibrium.</li>
+<li><b>Add an inert gas.</b> At constant volume it does nothing here; at constant pressure it dilutes the mixture and shifts equilibrium back to the left.</li>
+</ul>
+<p>Points 1 and 2 conflict. High pressure is expensive but harmless to the equilibrium; low temperature is free but destroys the rate. A catalyst cannot fix the conflict, because it speeds both directions equally and leaves K unchanged.</p>
+<h4>Why the plant runs hot anyway</h4>
+<p>At 400 K the equilibrium yield looks wonderful and the rate is essentially zero: the N≡N triple bond costs about 940 kJ mol⁻¹ to break, and no catalyst gets past that barrier at 400 K. So industry settles on a compromise: <b>400–500 °C and 150–250 atm</b> over a promoted iron catalyst, giving 15–20% conversion per pass. The unreacted gas is recycled, so overall conversion approaches 98% even though each pass is low.</p>
+<div class="tw"><table><thead><tr><th>Condition</th><th>Value</th><th>Thermodynamic effect</th><th>Kinetic effect</th></tr></thead><tbody>
+<tr><td>Temperature</td><td>450 °C</td><td>Unfavourable (yield falls)</td><td>Essential: nitrogen must be activated</td></tr>
+<tr><td>Pressure</td><td>200 atm</td><td>Favourable (yield rises)</td><td>Slight increase in collision frequency</td></tr>
+<tr><td>Catalyst</td><td>Fe with K₂O, Al₂O₃</td><td>None: K unchanged</td><td>Large: lowers activation energy</td></tr>
+<tr><td>Recycle</td><td>Continuous</td><td>Keeps Q below K</td><td>No effect</td></tr>
+<tr><td>Condense NH₃</td><td>−30 °C</td><td>Removes product</td><td>No effect</td></tr>
+</tbody></table></div>
+<h4>The catalyst</h4>
+<p>Iron alone sinters (clumps together) and loses surface area. The industrial catalyst adds about 2% potassium oxide, an <b>electronic promoter</b> that donates electron density into the iron and weakens the nitrogen bond, and about 3% alumina, a <b>structural promoter</b> that stops the iron particles merging. The mechanism is dissociative adsorption of N₂ on specific iron faces, then stepwise addition of hydrogen to the surface nitride. Nitrogen breaking up is the rate-determining step — which is why the catalyst is optimised for that and not for hydrogen:</p>
+<div class="eq">rate ∝ p_N₂^0.5   (half order in nitrogen: N₂ must split)
+rate falls as NH₃ builds up   (product inhibition)</div>
+<p>Ammonia blocks the same sites, which is a second reason to remove it as it forms and a reason the reactor is a series of beds with cooling between them rather than one long tube.</p>
+<p><b>History, one paragraph.</b> The Haber process was the first industrial reaction designed from thermodynamics rather than found by trial. Fritz Haber measured the equilibrium, Walther Nernst corrected the free-energy data, and Carl Bosch solved the materials problem: a vessel that holds 200 atm of hydrogen at 500 °C without becoming brittle. The chemistry was settled before the plant existed.</p>
+<div class="check"><b>Check yourself.</b> Would raising the pressure from 200 to 400 atm double the plant's output? No. It raises the equilibrium yield substantially, but the compressor work grows with the logarithm of the pressure ratio, so the energy cost rises faster than the conversion.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>Ammonia synthesis is the case study that turns this unit into engineering. Every trend in the previous four
 sections appears in one reaction, and they point in opposite directions, so the industrial answer is a compromise
 that no single equation would suggest.</p>
@@ -460,8 +942,65 @@ modern process follows.</p>
 <div class="check"><b>Check yourself.</b> Would raising the pressure from 200 to 400&nbsp;atm double the plant
 output? <b>Answer:</b> no. It raises the equilibrium yield substantially, but the compressor work scales with the
 logarithm of the pressure ratio, so the energy cost rises faster than the conversion.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Write the equation for ammonia synthesis and state the sign of dH and dS.</p></div><div class="tier"><b>5 marks</b><p>Explain, using Le Chatelier's principle, why low temperature and high pressure both favour ammonia, and why the industrial process uses neither extreme.</p></div><div class="tier"><b>10 marks</b><p>Calculate dG&deg; and K for ammonia synthesis at 298&nbsp;K and at 700&nbsp;K, and use your answers to justify the conditions used in the Haber&ndash;Bosch process.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Start from dG&deg; = dH&deg; &minus; TdS&deg;, convert dS to kJ before subtracting, then compute K from dG&deg; = &minus;RT ln K.</li><li>Quote the entropy change with its sign in the equation, and note that a negative dS makes the &minus;TdS term positive.</li><li>For the industrial conditions, give the temperature, the pressure and the catalyst, and separate the thermodynamic reason from the kinetic one.</li><li>State explicitly that the catalyst does not change K, only the rate at which equilibrium is approached.</li><li>Finish with the recycle loop, which is what makes a low per-pass conversion economic.</li></ol><p class="plan-note">Examiners frequently see K calculated with dG in kJ but R in J. Convert dG to joules, or R to kJ, and say which you did.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate the equilibrium constant for ammonia synthesis at 500&nbsp;K. <em>5 marks</em></li><li>Explain why a catalyst cannot increase the equilibrium yield. <em>4 marks</em></li><li>Why is the reactor cooled between catalyst beds rather than run isothermally? <em>5 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="emf"><header><span class="tag">S7 &middot; Lecture</span><h2>Free energy and EMF of cells</h2></header><div>
+<section class="sec wrap rev" id="emf"><header><span class="tag">S7 &middot; Lecture</span><h2>Free energy and EMF of cells</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>Wire a redox reaction through a metal and it becomes a voltage. The voltage is ΔG in disguise: ΔG = −nFE.</span></div>
+
+<div class="simple">
+<h4>From a redox reaction to a circuit</h4>
+<p>A galvanic cell is a chemical reaction wired so the electrons travel through a metal instead of jumping between colliding ions. That single change turns a redox reaction into a measurable voltage — and the voltage turns out to be a direct reading of ΔG.</p>
+<p>Put the two half-reactions in separate containers. <b>Oxidation</b> happens at the <b>anode</b>, <b>reduction</b> at the <b>cathode</b>, and electrons flow through the outside wire. A salt bridge joins the solutions so ions can move to keep each side neutral; without it the circuit would stop as soon as charge built up.</p>
+<div class="eq">anode (oxidation):   Zn → Zn²⁺ + 2e⁻
+cathode (reduction): Cu²⁺ + 2e⁻ → Cu
+overall:             Zn + Cu²⁺ → Zn²⁺ + Cu</div>
+<h4>Cell notation</h4>
+<p>A cell is written on one line: anode on the left, a single vertical bar for a phase boundary, a double bar for the salt bridge:</p>
+<div class="eq">Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s)
+left = anode, right = cathode,   E°_cell = E°(right) − E°(left)</div>
+<p>Getting left and right backwards gives the right size but the wrong sign — the mark scheme treats that as a method error, not an arithmetic slip.</p>
+<h4>Standard electrode potentials</h4>
+<p>A single electrode's potential cannot be measured, only a difference. By convention the hydrogen electrode is fixed at exactly zero, and every other potential is quoted against it (Pt, 1 bar H₂, 1 M H⁺, 298 K):</p>
+<div class="eq">2H⁺(aq) + 2e⁻ → H₂(g)    E° = 0.000 V</div>
+<div class="tw"><table><thead><tr><th>Half-reaction (written as reduction)</th><th>E° / V</th><th>Note</th></tr></thead><tbody>
+<tr><td>F₂ + 2e⁻ → 2F⁻</td><td>+2.87</td><td>Strongest common oxidant</td></tr>
+<tr><td>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</td><td>+1.51</td><td>Needs acid</td></tr>
+<tr><td>Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O</td><td>+1.33</td><td>The titration in S8</td></tr>
+<tr><td>Ag⁺ + e⁻ → Ag</td><td>+0.80</td><td>Reference in some sensors</td></tr>
+<tr><td>Fe³⁺ + e⁻ → Fe²⁺</td><td>+0.77</td><td>Indicator couple in S8</td></tr>
+<tr><td>Cu²⁺ + 2e⁻ → Cu</td><td>+0.34</td><td>Cathode in the Daniell cell</td></tr>
+<tr><td>2H⁺ + 2e⁻ → H₂</td><td>0.00</td><td>The definition</td></tr>
+<tr><td>Zn²⁺ + 2e⁻ → Zn</td><td>−0.76</td><td>Anode in the Daniell cell</td></tr>
+<tr><td>Al³⁺ + 3e⁻ → Al</td><td>−1.66</td><td>Why aluminium is passivated, not noble</td></tr>
+<tr><td>Li⁺ + e⁻ → Li</td><td>−3.04</td><td>Strongest common reductant</td></tr>
+</tbody></table></div>
+<p>Because the table is written as reductions, the cell voltage is the right-hand (cathode) potential minus the left-hand (anode) potential. A positive result means the reaction as written is spontaneous:</p>
+<div class="eq">E°_cell = E°(cathode) − E°(anode)
+Daniell: 0.34 − (−0.76) = +1.10 V</div>
+<h4>Free energy from a voltage</h4>
+<p>The electrical work a cell can do is the charge moved times the voltage, and one mole of reaction moves n moles of electrons, charge nF:</p>
+<div class="eq">ΔG = −n F E          ΔG° = −n F E°
+F = 96 485 C/mol
+Daniell (n = 2, E° = 1.10 V):  ΔG° = −2 × 96 485 × 1.10 = −212 kJ/mol</div>
+<p>The minus sign is the whole point: a positive cell voltage means a negative free-energy change. Combining with ΔG° = −RT ln K gives the equilibrium constant directly:</p>
+<div class="eq">ln K = n F E° / (R T)
+at 298 K:  log K = n E° / 0.0592
+so every 59 mV of E° is a factor of ten in K</div>
+<p>Worth memorising: at room temperature, a one-electron cell with E° = 0.0592 V has K = 10.</p>
+<h4>What a voltmeter really measures</h4>
+<p>A high-impedance voltmeter draws almost no current, so it reads the open-circuit potential. Draw current and two things happen: the voltage sags by I × R<sub>internal</sub>, and the electrode potentials shift because the concentrations at the electrode surfaces change. That is why a battery reads 1.5 V on a meter but delivers less under load.</p>
+<div class="eq">V = E − I R_internal   (under load)
+E measured at I = 0 is the EMF</div>
+<p>The difference between EMF and terminal voltage is examinable, and it is why a pH measurement must draw no current: any current would polarise the electrode and change the very quantity being measured.</p>
+<div class="check"><b>Check yourself.</b> A cell is made from Ag⁺/Ag and Zn²⁺/Zn. What is E°<sub>cell</sub>, and is the reaction spontaneous? E° = 0.80 − (−0.76) = +1.56 V. Positive, so spontaneous as written, with zinc being oxidised.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>A galvanic cell is a chemical reaction wired up so that the electron transfer happens through a metal rather than
 between colliding ions. That single change turns a redox reaction into a measurable voltage, and the voltage turns
 out to be a direct reading of dG.</p>
@@ -545,8 +1084,68 @@ measured.</p>
 <div class="check"><b>Check yourself.</b> A cell is made from Ag<sup>+</sup>/Ag and Zn<sup>2+</sup>/Zn. What is
 E&deg;<sub>cell</sub> and is the reaction spontaneous? <b>Answer:</b> 0.80 &minus; (&minus;0.76) = +1.56&nbsp;V,
 and a positive value means spontaneous as written, with zinc oxidising.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Define the standard electrode potential and state the reference against which it is measured.</p></div><div class="tier"><b>5 marks</b><p>Draw and label a Daniell cell, and explain the function of the salt bridge.</p></div><div class="tier"><b>10 marks</b><p>Calculate E&deg;, dG&deg; and K for a cell built from Ag<sup>+</sup>/Ag and Zn<sup>2+</sup>/Zn, and explain why the measured terminal voltage is lower than E&deg; when the cell delivers current.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Label anode, cathode, electron flow and ion flow on the diagram; a diagram without the direction of electron flow loses a mark.</li><li>For the salt bridge, say that it completes the circuit and maintains electrical neutrality, and that without it the cell polarises within seconds.</li><li>In the calculation, identify n from the balanced overall equation before using dG = &minus;nFE.</li><li>Convert the voltage to free energy in joules, then to kJ for the final answer.</li><li>For the terminal voltage, distinguish EMF from the IR drop and mention concentration polarisation.</li></ol><p class="plan-note">A common error is to add the two electrode potentials instead of subtracting. Write E<sub>cell</sub> = E<sub>right</sub> &minus; E<sub>left</sub> with the values underneath, so the order is visible.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why can a single electrode potential not be measured? <em>3 marks</em></li><li>Calculate dG&deg; for a cell with E&deg; = 0.46&nbsp;V and n = 2. <em>3 marks</em></li><li>Explain why a zinc&ndash;copper cell stops producing current if the salt bridge is removed. <em>5 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="nernst"><header><span class="tag">S8 &middot; Lecture</span><h2>The Nernst equation and electrode potentials</h2></header><div>
+<section class="sec wrap rev" id="nernst"><header><span class="tag">S8 &middot; Lecture</span><h2>The Nernst equation and electrode potentials</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>Standard potentials assume perfect conditions. For real concentrations the voltage shifts by (0.0592/n)·log Q — that is the whole Nernst equation.</span></div>
+
+<div class="simple">
+<h4>The equation</h4>
+<p>Standard potentials apply only when every species is at standard activity (roughly 1 M). Real measurements are made at whatever concentration the experiment has. The Nernst equation is the correction that makes the standard table usable:</p>
+<div class="eq">E = E° − (R T / n F) ln Q
+at 298 K:  E = E° − (0.0592 / n) log Q</div>
+<p>Q is the reaction quotient for the cell reaction: products over reactants, each raised to its stoichiometric coefficient, with pure solids and liquids left out. For the Daniell cell, Zn + Cu²⁺ → Zn²⁺ + Cu:</p>
+<div class="eq">Q = [Zn²⁺] / [Cu²⁺]
+E = 1.10 − (0.0592/2) log([Zn²⁺]/[Cu²⁺])</div>
+<p>Three practical consequences are what most exam questions test:</p>
+<ul>
+<li>Raise the concentration of a <b>reactant</b> → Q gets smaller → E rises.</li>
+<li>Raise the concentration of a <b>product</b> → Q gets larger → E falls.</li>
+<li>The voltage reaches zero when Q = K — that is a flat battery.</li>
+</ul>
+<h4>Concentration cells</h4>
+<p>Use the same metal and the same ion at two different concentrations, and E° cancels completely. The cell still works, driven only by the two solutions mixing:</p>
+<div class="eq">Cu | Cu²⁺(0.01 M) || Cu²⁺(1.0 M) | Cu
+E = 0 − (0.0592/2) log(0.01/1.0) = +0.059 V</div>
+<p>This is the clearest proof that a cell voltage is an entropy measurement in disguise: nothing chemical is being reduced, only diluted, and the voltage falls to zero as the concentrations equalise.</p>
+<h4>The pH electrode</h4>
+<p>A glass electrode is a concentration cell for hydrogen ions. A thin glass membrane separates the sample from a fixed internal buffer. H⁺ ions exchange across the membrane, creating a potential that follows the Nernst equation:</p>
+<div class="eq">E = constant − 0.0592 × pH   (at 298 K)
+so 59.2 mV per pH unit; the meter is calibrated with two buffers</div>
+<p>That 59 mV per tenfold change is the same 2.303RT/F factor as the equilibrium constant. It is also why pH meters need temperature compensation: the slope itself changes with temperature, about 0.2% per kelvin.</p>
+<h4>Liquid junction and asymmetry potentials</h4>
+<p>Two practical errors dominate pH measurement. The <b>liquid junction potential</b> arises where the sample meets the reference electrode's filling solution, because different ions diffuse at different rates; it is small but changes when the sample's ionic strength changes. The <b>asymmetry potential</b> is a fixed offset in the glass membrane, removed by calibration. Neither is predicted by the Nernst equation — which is why a pH meter is calibrated rather than calculated.</p>
+<div class="tw"><table><thead><tr><th>Problem</th><th>Cause</th><th>Symptom</th><th>Remedy</th></tr></thead><tbody>
+<tr><td>Acid error</td><td>High H⁺ activity saturates the membrane</td><td>Reads low below pH 1</td><td>Use a different electrode</td></tr>
+<tr><td>Alkali error</td><td>Na⁺ competes with H⁺ in the glass</td><td>Reads high above pH 12</td><td>Low-sodium glass</td></tr>
+<tr><td>Junction potential</td><td>Unequal ion mobilities at the reference</td><td>Offset that changes with sample</td><td>Calibrate in a matching matrix</td></tr>
+<tr><td>Polarisation</td><td>Current drawn through the electrode</td><td>Slow, drifting response</td><td>High-impedance meter only</td></tr>
+<tr><td>Temperature</td><td>Slope depends on T</td><td>Small errors that grow with pH</td><td>Automatic compensation</td></tr>
+</tbody></table></div>
+<h4>Using the equation in calculations</h4>
+<p><b>Worked:</b> find the potential of a silver electrode in 0.010 M Ag⁺, measured against the standard hydrogen electrode.</p>
+<div class="eq">Ag⁺ + e⁻ → Ag     E° = +0.80 V,  n = 1
+E = 0.80 − 0.0592 log(1 / 0.010)
+E = 0.80 − 0.0592(2) = 0.68 V</div>
+<p>The sign of the log argument is where people go wrong most. Write Q with the actual concentrations, including powers, before putting in numbers. A factor of ten in concentration is 59 mV; a factor of ten in the wrong direction is a sign error.</p>
+<div class="check"><b>Check yourself.</b> What is the potential of the same silver electrode in 1.0 M Ag⁺? 0.80 V, because Q = 1 and the log term is zero — that is the definition of the standard potential.</div>
+<h4>Activities: real solutions are not ideal</h4>
+<p>The Nernst equation is written with concentrations, but the quantity inside the logarithm is really the <b>activity</b>: the effective concentration the ion actually exerts. In dilute solutions the two are almost equal, which is why the concentration version works in a first-year lab. At realistic ionic strengths they are not:</p>
+<div class="eq">a = γ × c           γ = activity coefficient (1 in an ideal solution)
+Debye–Hückel limiting law:  log₁₀ γ = −0.509 z₊ z₋ √I
+I = ½ Σ c_i z_i²    (ionic strength, mol dm⁻³)</div>
+<p>Ionic strength measures what the ions feel: each ion is surrounded by a cloud of opposite charge that stabilises it and lowers its chemical potential. A doubly charged ion contributes four times as much to I as a singly charged one, so 0.1 M MgSO₄ is far from ideal while 0.1 M NaCl is only mildly so.</p>
+<p>And γ is not a constant. The limiting law is a straight line in √I and works below about 0.01 M. A real 1:1 salt's γ falls as the ionic atmosphere forms, then flattens and turns back up above about 0.5 M as ions crowd each other. Using the limiting law at 1 M would predict γ = 0.31 when the measured value is 0.66 — a pH error of more than 0.4 units.</p>
+<p>Practical rule: if both compartments are dilute, or the same electrolyte fills both, the activity coefficients largely cancel and the concentration form is excellent. If one side is concentrated acid and the other a dilute salt, they do not cancel and the calculated EMF can be off by tens of millivolts — more than most measurements can tolerate. That is why a pH electrode is calibrated against buffers of known activity, and why standard potentials are defined at zero ionic strength by extrapolation.</p>
+<div class="check"><b>Check yourself.</b> A 0.01 M solution of a 2:2 electrolyte such as MgSO₄ has I = 0.04 mol dm⁻³. Estimate γ. log γ = −0.509 × 4 × 0.2 = −0.407, so γ ≈ 0.39. Even at this low concentration the activity is less than half the concentration — so yes, it matters; multiply each ion's concentration by its γ before using it.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>Standard potentials apply only when every species is at unit activity. Real measurements are made at whatever
 concentration the experiment happens to have, and the Nernst equation is the correction that makes the theory
 usable.</p>
@@ -621,8 +1220,91 @@ ten in the wrong direction is a wrong sign.</p>
 <div class="check"><b>Check yourself.</b> What is the potential of the same silver electrode in 1.0&nbsp;M
 Ag<sup>+</sup>? <b>Answer:</b> 0.80&nbsp;V, because Q = 1 and the log term vanishes &mdash; that is the definition
 of the standard potential.</div>
+<h4>Activities, because a solution is not ideal</h4>
+
+<p>The Nernst equation is written with concentrations, but the thermodynamic quantity in it is the
+<b>activity</b>: the effective concentration the ion actually exerts. In a dilute solution the two are nearly
+equal, which is why the approximation works in a first-year practical. At the ionic strengths of a real
+electrolyte they are not, and the discrepancy is large enough to matter:</p>
+
+<div class="eq">a = gamma * c        gamma = activity coefficient, 1 in an ideal solution
+
+Debye-Huckel limiting law:  log10(gamma) = -0.509 * z+ * z- * sqrt(I)
+
+I = 1/2 * sum(ci zi^2)      ionic strength, mol dm-3</div>
+
+<p>The ionic strength is what the ions <i>feel</i>, not what they are: each ion is surrounded by an atmosphere
+of opposite charge, and that atmosphere stabilises it and lowers its chemical potential. Doubly charged ions
+contribute four times as much to I as singly charged ones, which is why a 0.1&nbsp;M solution of
+MgSO<sub>4</sub> is far from ideal while 0.1&nbsp;M NaCl is only mildly so.</p>
+
+<figure class="fig"><svg viewBox="0 0 540 330" role="img" aria-label="Mean activity coefficient against square root of ionic strength, comparing the Debye-Huckel limiting law with measured values" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--a)"/></marker></defs><line x1="74" y1="268" x2="490" y2="268" style="stroke:var(--line)" stroke-width="1.2"/><line x1="74" y1="268" x2="74" y2="46" style="stroke:var(--line)" stroke-width="1.2"/><text x="282" y="306" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted)" text-anchor="middle">sqrt(ionic strength)  /  (mol dm-3)^1/2</text><text x="26" y="157" font-family="'DM Mono',monospace" font-size="10" style="fill:var(--muted)" text-anchor="middle" transform="rotate(-90 26 157)">activity coefficient</text><line x1="74" y1="215.765" x2="490" y2="215.765" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 5"/><text x="66" y="219.765" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">0.4</text><line x1="74" y1="163.529" x2="490" y2="163.529" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 5"/><text x="66" y="167.529" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">0.6</text><line x1="74" y1="111.294" x2="490" y2="111.294" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 5"/><text x="66" y="115.294" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">0.8</text><line x1="74" y1="59.0588" x2="490" y2="59.0588" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="2 5"/><text x="66" y="63.0588" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="end">1.0</text><line x1="178" y1="268" x2="178" y2="273" style="stroke:var(--muted)" stroke-width="1"/><text x="178" y="284" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">0.25</text><line x1="282" y1="268" x2="282" y2="273" style="stroke:var(--muted)" stroke-width="1"/><text x="282" y="284" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">0.50</text><line x1="386" y1="268" x2="386" y2="273" style="stroke:var(--muted)" stroke-width="1"/><text x="386" y="284" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">0.75</text><line x1="490" y1="268" x2="490" y2="273" style="stroke:var(--muted)" stroke-width="1"/><text x="490" y="284" font-family="'DM Mono',monospace" font-size="8.5" style="fill:var(--muted)" text-anchor="middle">1.00</text><polyline points="74.0 59.1 82.3 65.1 90.6 71.0 99.0 76.8 107.3 82.4 115.6 87.9 123.9 93.3 132.2 98.6 140.6 103.7 148.9 108.7 157.2 113.6 165.5 118.4 173.8 123.1 182.2 127.7 190.5 132.1 198.8 136.5 207.1 140.7 215.4 144.9 223.8 149.0 232.1 152.9 240.4 156.8 248.7 160.6 257.0 164.3 265.4 167.9 273.7 171.4 282.0 174.9 290.3 178.2 298.6 181.5 307.0 184.7 315.3 187.9 323.6 191.0 331.9 193.9 340.2 196.9 348.6 199.7 356.9 202.5 365.2 205.3 373.5 207.9 381.8 210.5 390.2 213.1 398.5 215.5 406.8 218.0 415.1 220.3 423.4 222.7 431.8 224.9 440.1 227.1 448.4 229.3 456.7 231.4 465.0 233.4 473.4 235.5 481.7 237.4 490.0 239.3" fill="none" style="stroke:var(--a)" stroke-width="2.4" stroke-dasharray="7 4"/><polyline points="74.0 59.1 115.6 69.5 157.2 85.2 207.1 106.1 261.2 123.0 302.8 133.5 369.4 143.9 427.6 149.2 490.0 148.6" fill="none" style="stroke:var(--paper)" stroke-width="2.6" stroke-linejoin="round"/><text x="290.32" y="241.882" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--a)" text-anchor="start">Debye-Huckel limiting law</text><text x="198.8" y="73.4235" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--paper)" text-anchor="start">measured, 1:1 salt</text><text x="90.64" y="222.294" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">the limiting law is a straight line</text><text x="90.64" y="237.965" font-family="'DM Mono',monospace" font-size="8" style="fill:var(--muted)" text-anchor="start">in sqrt(I), and only below 0.01 M</text><text x="270" y="30" font-family="'DM Mono',monospace" font-size="9" style="fill:var(--muted)" text-anchor="middle">real solutions stop following it above about 0.1 M</text></svg><figcaption><b>The activity coefficient is not a constant.</b> The dashed line is the Debye&ndash;H&uuml;ckel limiting law: a straight line in &radic;I, and a good description below 0.01&nbsp;M. The solid curve is what a real 1:1 salt does. It falls as the ionic atmosphere forms, then flattens and turns back up above about 0.5&nbsp;M as the ions crowd each other. Using the limiting law at 1&nbsp;M would give &gamma;&nbsp;=&nbsp;0.31 instead of the measured 0.66, which is a pH error of more than 0.4 units.</figcaption></figure>
+
+<p>The practical consequence is a rule about when to trust a calculated potential. In a cell where both
+compartments are dilute, or where the same electrolyte fills both, the activity coefficients largely cancel and
+the concentration form is excellent. In a cell with a concentrated acid on one side and a dilute salt on the
+other, they do not cancel, and the calculated EMF can be out by tens of millivolts &mdash; more than most
+electroanalytical measurements can tolerate. That is why a pH electrode is <b>calibrated against buffers of
+known activity</b> rather than trusted from first principles, and why standard potentials are defined at zero
+ionic strength by extrapolation.</p>
+
+<div class="check"><b>Check yourself.</b> A 0.01&nbsp;M solution of a 2:2 electrolyte such as MgSO<sub>4</sub>
+has I = 0.04&nbsp;mol&nbsp;dm<sup>&minus;3</sup>. Estimate &gamma; and say whether the Nernst equation with
+concentrations is safe. <b>Answer:</b> log&nbsp;&gamma; = &minus;0.509&nbsp;&times;&nbsp;4&nbsp;&times;&nbsp;0.2 =
+&minus;0.407, so &gamma; &asymp; 0.39. Even at this low concentration the activity is less than half the
+concentration, so yes, it matters; multiply each ion by its &gamma; before using it.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Write the Nernst equation and state what Q represents.</p></div><div class="tier"><b>5 marks</b><p>Calculate the potential of a copper electrode in 0.0010&nbsp;M Cu<sup>2+</sup> against the standard hydrogen electrode, and explain the sign of your answer relative to E&deg;.</p></div><div class="tier"><b>10 marks</b><p>Explain how a glass pH electrode works, derive its 59&nbsp;mV per pH unit response, and discuss two reasons a measured pH differs from the calculated value.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Quote E = E&deg; &minus; (RT/nF) ln Q and then the 298&nbsp;K form; the constant 0.0592 is only valid at 298&nbsp;K, and saying so earns a mark.</li><li>Write Q with concentrations and exponents before substituting, and state that solids and the solvent are omitted.</li><li>For the pH electrode, describe the membrane, the internal buffer and the reference electrode as three separate parts.</li><li>Derive the slope from 2.303RT/F and quote the value at 298&nbsp;K.</li><li>For the discrepancies, name the junction potential and the activity coefficient, and say which direction each pushes the reading.</li></ol><p class="plan-note">Concentration is not activity. At 0.001&nbsp;M the activity coefficient of a divalent ion is well below one, so the measured potential differs from the calculated one; mention this if the question asks for accuracy.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Calculate the cell potential when [Zn<sup>2+</sup>] = 0.10&nbsp;M and [Cu<sup>2+</sup>] = 1.0&nbsp;M. <em>4 marks</em></li><li>Why does a concentration cell produce a voltage at all? <em>4 marks</em></li><li>A pH meter reads 0.03 too high after calibration in pH 4 and 7 buffers. Suggest a cause. <em>5 marks</em></li></ul></div></div></div></section>
-<section class="sec wrap rev" id="labs"><header><span class="tag">S9&ndash;S10 &middot; Practice</span><h2>Practical: potenti&shy;ometric titration of iron(II) with dichromate</h2></header><div>
+<section class="sec wrap rev" id="labs"><header><span class="tag">S9&ndash;S10 &middot; Practice</span><h2>Practical: potenti&shy;ometric titration of iron(II) with dichromate</h2></header>
+<div>
+<div class="plain"><b>In plain words</b><span>Follow the voltage while titrating iron(II) with dichromate: flat while the Fe³⁺/Fe²⁺ ratio moves slowly, then a sharp jump at the end point.</span></div>
+
+<div class="simple">
+<h4>The practical</h4>
+<p>This practical puts the Nernst equation to work: iron(II) is titrated with dichromate, and the potential is followed with a platinum electrode instead of a colour indicator. The curve it produces is the cleanest example in the unit of a potential that stays flat, then jumps.</p>
+<div class="eq">Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O     E° = +1.33 V
+Fe³⁺ + e⁻ → Fe²⁺                         E° = +0.77 V
+overall: Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O</div>
+<p>Dichromate is the oxidant, iron(II) the reductant, and six iron ions are oxidised for every dichromate ion. The big gap between the two standard potentials (1.33 against 0.77 V) means the reaction goes essentially to completion.</p>
+<h4>Why the potential is flat, then jumps</h4>
+<p>Before the equivalence point, both Fe²⁺ and Fe³⁺ are present, so the platinum electrode reads the Fe³⁺/Fe²⁺ couple. Its potential is set by the ratio of the two, which changes only slowly because the ratio sits inside a logarithm:</p>
+<div class="eq">E = 0.77 − 0.0592 log([Fe²⁺]/[Fe³⁺])      (before the equivalence point)</div>
+<p>Near the equivalence point that ratio collapses: almost all the Fe²⁺ has been used up while a little Fe³⁺ remains, so the potential shoots up by several hundred millivolts over a few hundredths of a millilitre. After the equivalence point, excess dichromate takes over through the Cr₂O₇²⁻/Cr³⁺ couple, and the curve flattens again.</p>
+<h4>Procedure</h4>
+<ol class="steps">
+<li>Pipette 25.0 cm³ of the iron(II) solution into a beaker and add 10 cm³ of 1 M sulfuric acid. The acid is not optional: the half-reaction needs 14 protons, and without them the potential is too low for a sharp end point.</li>
+<li>Add a few cm³ of dilute phosphoric acid. It binds Fe³⁺, lowering its free concentration and sharpening the jump.</li>
+<li>Put a platinum electrode and a reference electrode in the solution, connect them to a high-impedance meter, and stir gently but continuously.</li>
+<li>Titrate with standard potassium dichromate: about 1 cm³ at a time at first, then single drops within 1 cm³ of the expected end point.</li>
+<li>Record the potential after each addition, and keep going 3–5 cm³ past the end point.</li>
+</ol>
+<h4>Finding the end point</h4>
+<p>Two methods are accepted, and the second is more precise. The first is to plot the curve and read the volume at the steepest part. The second is to plot the first derivative, dE/dV, and take the peak — it is sharper than the curve and can be interpolated between readings. The average of the two volumes either side of the steepest rise is also accepted.</p>
+<div class="eq">V_eq = volume at maximum dE/dV
+mol Fe²⁺ = 6 × mol Cr₂O₇²⁻ = 6 × M × V_eq
+worked: 25.0 cm³ of Fe(II) needs 12.50 cm³ of 0.0200 M K₂Cr₂O₇
+mol dichromate = 0.01250 × 0.0200 = 2.50 × 10⁻⁴
+mol Fe²⁺ = 6 × 2.50 × 10⁻⁴ = 1.50 × 10⁻³
+[Fe²⁺] = 1.50 × 10⁻³ / 0.0250 = 0.0600 mol/dm³</div>
+<p>The factor of six is the whole point of the calculation and the whole point of the exam question. It comes from the balanced half-reaction, not from the formula of the dichromate.</p>
+<div class="tw"><table><thead><tr><th>Error</th><th>Effect</th><th>Remedy</th></tr></thead><tbody>
+<tr><td>Too little acid</td><td>Small, ill-defined jump</td><td>10 cm³ of 1 M H₂SO₄</td></tr>
+<tr><td>No phosphoric acid</td><td>Fe³⁺ builds up, jump broadens</td><td>Add 2–3 cm³</td></tr>
+<tr><td>Stirring stopped near the end point</td><td>Slow electrode response</td><td>Stir throughout</td></tr>
+<tr><td>Readings too far apart</td><td>End point poorly located</td><td>Single drops within 1 cm³</td></tr>
+<tr><td>Reference electrode dry</td><td>Drifting, noisy potential</td><td>Check the filling solution</td></tr>
+<tr><td>Temperature not recorded</td><td>Slope off by 0.2% per K</td><td>Note T and correct the 0.0592</td></tr>
+</tbody></table></div>
+<h4>Why an electrode beats an indicator here</h4>
+<p>Dichromate titrations can also be followed with diphenylamine sulfonate, which turns from green to violet at the end point. But the colour change is gradual, and the eye locates it somewhere within about 0.05 cm³. The electrode finds the maximum slope to about 0.01 cm³, and it works in coloured or cloudy solutions where a dye cannot be seen. That is the general argument for instrumental end points — the same reason electrodes are used for chloride, fluoride and acid–base titrations.</p>
+<div class="check"><b>Check yourself.</b> 20.0 cm³ of iron(II) solution needs 9.60 cm³ of 0.0150 M dichromate. Moles of dichromate = 9.60 × 10⁻³ × 0.0150 = 1.44 × 10⁻⁴, so moles of Fe²⁺ = 8.64 × 10⁻⁴ in 20.0 cm³, giving [Fe²⁺] = 0.0432 mol dm⁻³.</div>
+</div>
+
+<details class="detailed">
+<summary>Detailed version &mdash; original notes, diagrams and equations</summary>
+<div class="detailed-body">
 <p>The practical puts the Nernst equation to work: iron(II) is titrated with dichromate and the potential is
 followed with a platinum indicator electrode rather than an indicator dye. The curve it produces is the cleanest
 illustration in the unit of a potential that is buffered, then jumps.</p>
@@ -710,5 +1392,8 @@ the same method is used for chloride, fluoride and acid&ndash;base titrations wi
 0.0150&nbsp;M dichromate. What is the concentration of iron(II)? <b>Answer:</b> 9.60 &times; 10<sup>&minus;3</sup>
 &times; 0.0150 = 1.44 &times; 10<sup>&minus;4</sup>&nbsp;mol dichromate, so 8.64 &times; 10<sup>&minus;4</sup>
 &nbsp;mol Fe<sup>2+</sup> in 20.0&nbsp;cm&sup3;, which is 0.0432&nbsp;mol&nbsp;dm<sup>&minus;3</sup>.</div>
+</div>
+</details>
+
 <div class="plan"><span class="plan-lab">Exam answer plan</span><div class="tiers"><div class="tier"><b>2 marks</b><p>Write the balanced equation for the reaction between iron(II) and dichromate in acid.</p></div><div class="tier"><b>5 marks</b><p>Sketch the titration curve and explain why the potential is nearly constant before the equivalence point and then rises steeply.</p></div><div class="tier"><b>10 marks</b><p>25.0&nbsp;cm&sup3; of iron(II) solution requires 12.50&nbsp;cm&sup3; of 0.0200&nbsp;M dichromate. Calculate the concentration of iron(II), and explain the role of phosphoric acid in sharpening the end point.</p></div></div><p class="plan-lead"><b>Full-mark answer, in this order</b></p><ol><li>Balance the half-reactions separately, multiply to equalise electrons, then add; the factor of six must be visible.</li><li>For the curve, label the two buffer regions and the equivalence point, and say which couple controls the potential in each region.</li><li>In the calculation, show moles of dichromate, the 1:6 ratio, then divide by the sample volume in dm<sup>3</sup>.</li><li>For phosphoric acid, say that it complexes Fe<sup>3+</sup>, lowering its activity and therefore sharpening the change in the Fe<sup>3+</sup>/Fe<sup>2+</sup> ratio.</li><li>Quote the final answer to three significant figures, with units.</li></ol><p class="plan-note">The usual error is a factor of three, from forgetting that dichromate takes six electrons rather than two. Write the half-reaction with its electrons above the calculation.</p></div><div class="plan"><span class="plan-lab">Practice</span><div class="qs" style="margin-top:0;padding-top:0;border-top:0"><ul><li>Why is sulfuric acid added rather than hydrochloric acid? <em>4 marks</em></li><li>Calculate the potential before the equivalence point when [Fe<sup>3+</sup>]/[Fe<sup>2+</sup>] = 1. <em>3 marks</em></li><li>Explain how the first derivative of the titration curve locates the end point more precisely than the curve itself. <em>5 marks</em></li></ul></div></div></div></section>
 <nav class="nav wrap" aria-label="Next unit"><a href="periodic.html">← Periodic Properties & Cheminformatics</a><a href="materials.html">Materials Chemistry →</a></nav></main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>

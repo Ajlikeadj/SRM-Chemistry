@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemistry in Plain Words — Chemistry for Computer Science</title><meta name="description" content="The same chemistry course explained without the jargon: what each idea is for, the symbols decoded, and the sentences exam papers use."><link rel="stylesheet" href="chem.css"></head><body class="t-plain"><div class="bar"></div><header class="top"><a class="brand" href="index.html">26CYB1002J</a><nav aria-label="Units"><a href="index.html">Home</a><a href="plain.html" class="on">Plain words</a><a href="quantum.html">Quantum</a><a href="periodic.html">Periodic</a><a href="thermo.html">Thermo</a><a href="materials.html">Materials</a><a href="spectro.html">Spectro</a></nav><button id="theme" aria-label="Toggle light or dark theme">LIGHT</button></header><main>
+<section class="hero wrap"><div><small>START HERE · NO PRIOR CHEMISTRY ASSUMED</small><h1>Chemistry, in <em>plain words</em></h1><p>Five units, about 26,000 words of notes, and a dictionary of symbols nobody explains. This page is the version you would get from a friend: what each idea is for, what the symbols mean, and how to read a sentence that sounds like a wall.</p><p class="btns"><a href="#symbols">Decode the symbols</a><a href="#ideas">The five big ideas</a><a href="#jargon">Jargon → English</a><a href="#plan">A first pass in 90 minutes</a></p></div><div class="art"><svg viewBox="0 0 400 400" role="img" aria-label="Three nested layers: formula, meaning, use"><circle cx="200" cy="200" r="150" fill="none" stroke="var(--a)" stroke-width="2" opacity=".35"/><circle cx="200" cy="200" r="105" fill="none" stroke="var(--a)" stroke-width="2" opacity=".55"/><circle cx="200" cy="200" r="60" fill="none" stroke="var(--a)" stroke-width="2" opacity=".8"/><text x="200" y="196" text-anchor="middle" style="fill:var(--paper);font:600 15px Manrope,sans-serif">idea</text><text x="200" y="128" text-anchor="middle" style="fill:var(--muted);font:11px DM Mono,monospace">equation</text><text x="200" y="64" text-anchor="middle" style="fill:var(--muted);font:11px DM Mono,monospace">exam sentence</text></svg></div></section>
+
+<section class="sec wrap"><header><span class="tag">01 · How to use this</span><h2>Read less, understand more</h2></header><div>
+<p>Every unit page now starts each topic with a box labelled <b>In plain words</b>. Read that box first. It says what the topic is for in two or three sentences. Then read the notes: the symbols and equations will have something to attach to.</p>
+<ol class="steps">
+<li><b>Before a topic.</b> Read the plain-words box, then close the page and say the idea out loud in one sentence. If you cannot, you have not understood it yet — read the box again, not the notes.</li>
+<li><b>During a topic.</b> When a sentence stops you, find it in the <a href="#jargon">jargon table</a>: most of the difficulty in this course is vocabulary, not mathematics.</li>
+<li><b>Before the exam.</b> Each topic ends with an answer plan at 2, 5 and 10 marks. Learn the plan, not the prose. The prose is there so the plan makes sense.</li>
+</ol>
+<div class="check"><b>The one rule.</b> Chemistry is not memorising sentences. Every topic in this course answers one of two questions: <em>what is the energy doing?</em> or <em>what is the structure doing?</em> If you can name which one a topic answers, the details have somewhere to live.</div>
+</div></section>
+
+<section class="sec wrap" id="symbols"><header><span class="tag">02 · The symbols</span><h2>Every symbol on the site, decoded</h2></header><div>
+<p>Nobody learns these from a chemistry page; they are assumed knowledge. This is the whole alphabet you need, with the plain reading first.</p>
+<div class="tw"><table><caption><b>Symbols</b> · the same symbol can change meaning between units; the third column is the one used here</caption><thead><tr><th>Symbol</th><th>Say it as</th><th>What it means in this course</th></tr></thead><tbody>
+<tr><td>ψ</td><td>“psi”</td><td>The wavefunction. Think of it as a shape that says where the electron probably is; ψ itself is not directly measurable.</td></tr>
+<tr><td>|ψ|²</td><td>“psi squared”</td><td>Probability density. Bigger square means more likely to be found there.</td></tr>
+<tr><td>ħ</td><td>“h-bar”</td><td>h divided by 2π. The quantum of angular momentum; it appears in every quantum formula.</td></tr>
+<tr><td>h</td><td>“Planck’s constant”</td><td>6.626 × 10⁻³⁴ J s. The size of one energy packet.</td></tr>
+<tr><td>λ</td><td>“lambda”</td><td>Wavelength. Nanometres for UV–visible, micrometres or cm⁻¹ for infrared.</td></tr>
+<tr><td>ν</td><td>“nu”</td><td>Frequency in hertz. ν̃ (nu-tilde) is wavenumber in cm⁻¹, the number IR spectra print.</td></tr>
+<tr><td>μ</td><td>“mu”</td><td>Reduced mass of two atoms, m₁m₂/(m₁+m₂). Also chemical potential in thermodynamics.</td></tr>
+<tr><td>κ</td><td>“kappa”</td><td>Conductivity of a solution, S cm⁻¹.</td></tr>
+<tr><td>ε</td><td>“epsilon”</td><td>Molar absorptivity in Beer–Lambert — how strongly a substance absorbs at one wavelength.</td></tr>
+<tr><td>α</td><td>“alpha”</td><td>Absorption coefficient, or the fraction of a reactant used up.</td></tr>
+<tr><td>Δ</td><td>“delta”</td><td>“Change in”. ΔH is the change in enthalpy, ΔG in free energy.</td></tr>
+<tr><td>°</td><td>“standard”</td><td>Standard conditions: 1 bar, stated temperature, unit activity. E° is a standard potential.</td></tr>
+<tr><td>Z<sub>eff</sub></td><td>“Z effective”</td><td>The nuclear charge an electron actually feels after the other electrons screen it.</td></tr>
+<tr><td>K, Q</td><td>“K, Q”</td><td>Equilibrium constant and reaction quotient. Q is the value right now; K is the value at balance.</td></tr>
+<tr><td>E°</td><td>“E nought”</td><td>Standard cell potential in volts, measured under standard conditions.</td></tr>
+</tbody></table></div>
+<div class="check"><b>If a symbol is still unclear.</b> Cover the equation, say its sentence in words, then uncover it. An equation you cannot say out loud is one you will not use in an exam.</div>
+</div></section>
+
+<section class="sec wrap" id="ideas"><header><span class="tag">03 · The five units</span><h2>One idea per unit, and why it is there</h2></header><div>
+<p>Each unit is a single question asked at increasing size: an electron, an atom, a reaction, a solid, a measurement.</p>
+
+<h4>Unit 1 · Quantum Chemistry — what is an electron doing?</h4>
+<p>An electron in an atom is not a tiny planet. It is a <b>standing wave</b> held by the nucleus, and only certain waves fit. That is the entire unit: the rules for allowed waves, the shapes they make, and what happens when two atoms share one.</p>
+<p class="eq eq--wrap">plain version: a guitar string can only sound certain notes. An electron can only have certain energies, because it is a wave that has to fit.</p>
+<p><a href="quantum.html">Open Unit 1 →</a></p>
+
+<h4>Unit 2 · Periodic Properties &amp; Cheminformatics — why does the table have that shape?</h4>
+<p>Every trend in the periodic table is one question: how strongly does this atom hold its outer electrons? Inner electrons screen the nucleus, so the outer electron feels a reduced charge (Z<sub>eff</sub>). Size, ionisation energy, electronegativity and polarizability all follow from that one number. The second half of the unit turns molecules into data: graphs, SMILES strings, databases, and one small machine-learning model.</p>
+<p class="eq eq--wrap">plain version: atoms lower down the group are bigger but hold their outer electron no more tightly — because each new shell adds screening almost exactly as fast as it adds protons.</p>
+<p><a href="periodic.html">Open Unit 2 →</a></p>
+
+<h4>Unit 3 · Thermodynamics &amp; Electrochemistry — will this reaction go?</h4>
+<p>Two facts decide it: reactions release or absorb heat (ΔH), and the universe prefers more arrangements (ΔS). Combine them into one number, ΔG = ΔH − TΔS, and the sign answers the question. The rest of the unit applies that sign to equilibria, cells and voltages.</p>
+<p class="eq eq--wrap">plain version: negative ΔG means the reaction can go on its own; positive means it needs help; zero means it is balanced. Temperature decides which of heat and disorder wins.</p>
+<p><a href="thermo.html">Open Unit 3 →</a></p>
+
+<h4>Unit 4 · Materials Chemistry — why do solids behave so differently?</h4>
+<p>Whether a solid conducts, insulates, magnetises or superconducts comes down to how its electrons are allowed to sit. In a crystal the allowed energies merge into <b>bands</b>: fill them and you can classify every solid with one picture. Nanomaterials are the same story at a size where the surface, not the bulk, does the talking.</p>
+<p class="eq eq--wrap">plain version: a full band cannot move electrons, an empty one cannot either. A half-full band, or a small gap with a little heat, is what makes a conductor or a semiconductor.</p>
+<p><a href="materials.html">Open Unit 4 →</a></p>
+
+<h4>Unit 5 · Spectroscopic Analysis — how do we know what a molecule is?</h4>
+<p>Molecules have steps between energy levels, and light is absorbed only when one photon exactly matches a step. Each technique reads a different kind of step: UV–visible for electrons, infrared for bonds vibrating, NMR for the magnetic environment of nuclei.</p>
+<p class="eq eq--wrap">plain version: a spectrum is a barcode. The positions tell you which groups are present; the pattern tells you how they are connected.</p>
+<p><a href="spectro.html">Open Unit 5 →</a></p>
+</div></section>
+
+<section class="sec wrap" id="jargon"><header><span class="tag">04 · Jargon</span><h2>The sentences that sound like walls</h2></header><div>
+<p>Most “I don’t understand chemistry” is really “nobody translated these twelve phrases”. The left column is what the notes say; the right is what it means.</p>
+<div class="tw"><table><caption><b>Translation table</b> · keep this open while reading the notes</caption><thead><tr><th>The notes say</th><th>It means</th></tr></thead><tbody>
+<tr><td>energy is quantised</td><td>energy comes in fixed steps, like coins, not continuously like water.</td></tr>
+<tr><td>ψ must be normalisable</td><td>the total probability of finding the particle somewhere must add up to 1.</td></tr>
+<tr><td>the measurement gives an eigenvalue</td><td>the only answers you can ever get are the ones the operator allows — nothing in between.</td></tr>
+<tr><td>the state is degenerate</td><td>several different descriptions share exactly the same energy.</td></tr>
+<tr><td>there is a node at x = L/2</td><td>the particle is never found there; probability is exactly zero.</td></tr>
+<tr><td>LCAO</td><td>atomic orbitals add and subtract like waves to make molecular ones.</td></tr>
+<tr><td>the reaction is exothermic</td><td>it releases heat; ΔH is negative.</td></tr>
+<tr><td>the process is spontaneous</td><td>it <em>can</em> happen without help (ΔG negative). It does not mean it is fast.</td></tr>
+<tr><td>G is a state function</td><td>it depends only on where you are now, not on the route you took to get there.</td></tr>
+<tr><td>activity, not concentration</td><td>the “effective” concentration — what the ion behaves like once crowding is accounted for.</td></tr>
+<tr><td>absorbance A = log(I₀/I)</td><td>how much light was swallowed, on a log scale so it is proportional to concentration.</td></tr>
+<tr><td>chemical shift δ, in ppm</td><td>the address of a proton on the NMR chart: what kind of neighbourhood it sits in.</td></tr>
+<tr><td>the gap is direct</td><td>an electron can jump across it without changing momentum — so it absorbs strongly.</td></tr>
+<tr><td>Fermi level</td><td>the waterline: states below it are filled, states above it are empty.</td></tr>
+</tbody></table></div>
+<div class="check"><b>Rewriting practice.</b> Take any sentence from the notes and replace every technical noun with what it does. “The wavefunction must be single-valued and continuous” becomes “draw it without lifting the pen or doubling back”. If you can do that, you understand it.</div>
+</div></section>
+
+<section class="sec wrap" id="plan"><header><span class="tag">05 · First pass</span><h2>90 minutes to stop feeling lost</h2></header><div>
+<p>This is not revision. It is the pass that makes the notes readable afterwards. Use one sitting, no highlighting.</p>
+<ol class="steps">
+<li><b>0–10 min.</b> Read this page, especially the symbols table. Say each symbol out loud once.</li>
+<li><b>10–30 min.</b> Unit 1, only the plain-words boxes and the particle-in-a-box section. Do not read the derivations. Goal: explain why a trapped electron cannot sit still.</li>
+<li><b>30–45 min.</b> Unit 2, the Z<sub>eff</sub> and trends sections plus the SMILES section. Goal: explain why sodium’s outer electron feels about +2, not +11.</li>
+<li><b>45–65 min.</b> Unit 3, basics, entropy and Gibbs. Goal: say what the sign of ΔG decides, and name one reaction where temperature flips it.</li>
+<li><b>65–80 min.</b> Unit 4, the band-structure section only. Goal: use one picture to explain insulator, semiconductor, conductor.</li>
+<li><b>80–90 min.</b> Unit 5, the UV–visible and IR plain-words boxes. Goal: say what kind of motion each technique watches.</li>
+</ol>
+<p>After this pass, go back unit by unit with the notes. The difference is that every section now has a sentence you can attach it to.</p>
+<p class="btns"><a href="index.html">← All units</a><a href="quantum.html">Start Unit 1 →</a></p>
+</div></section>
+</main><footer class="credit wrap">Made by <a href="https://github.com/ajlikeadj" target="_blank" rel="noopener">Ajlikeadj</a> · © 2026 Ajlikeadj. All rights reserved.</footer><script src="chem.js"></script></body></html>

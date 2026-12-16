@@ -134,3 +134,35 @@ body.light[class*=t-]{background-image:none}
 
 .fig.narrow svg{margin:0 auto}
 @media(max-width:520px){.fig.narrow svg{min-width:0}}
+
+/* ── Plain-words layer ───────────────────────────────────────────────────── */
+.t-plain{--ink:#0f1412;--paper:#edf2ee;--muted:#93a99c;--line:#ffffff26;--panel:#18211d;--a:#8fd6b8;--a2:#236a4d;--hf:Fraunces,Georgia,serif;background-image:radial-gradient(60% 45% at 85% 0,#3f8f6a2a,transparent)}
+body.light[class*=t-plain]{background-image:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btns a{font:11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:40px;padding:10px 16px;text-decoration:none;color:var(--paper);transition:border-color .2s,color .2s}
+.btns a:hover{border-color:var(--a);color:var(--a)}
+.plain{margin:0 0 1.5em;padding:1px 0 1px 16px;border-left:3px solid var(--a)}
+.plain b{display:block;font:11px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--a);margin-bottom:4px}
+.plain span{display:block;font-size:16.5px;line-height:1.68;color:var(--paper);max-width:68ch}
+@media(max-width:800px){.plain span{font-size:15.5px}}
+
+/* ── Simple-words notes + folded detailed version ────────────────────────── */
+.simple{margin:0 0 2.2em}
+.simple>h4:first-child{margin-top:.2em}
+.simple p,.simple li{font-size:16.5px;line-height:1.72}
+.simple>p:last-child{margin-bottom:.4em}
+details.detailed{margin:2.4em 0 1.2em;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+details.detailed>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;font:11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--a);user-select:none;transition:color .2s}
+details.detailed>summary::-webkit-details-marker{display:none}
+details.detailed>summary::before{content:"+";font:13px/1 'DM Mono',monospace;border:1px solid var(--line);border-radius:4px;padding:4px 7px;color:var(--paper);flex:none}
+details.detailed[open]>summary::before{content:"\2212"}
+details.detailed>summary:hover{color:var(--paper)}
+details.detailed[open]>summary{border-bottom:1px solid var(--line)}
+.detailed-body{padding:6px 22px 14px;min-width:0}
+.detailed-body>p:first-child{margin-top:1.1em}
+.detailed-body>h3:first-child,.detailed-body>h4:first-child{margin-top:1.1em}
+@media(max-width:800px){
+  .simple p,.simple li{font-size:15.5px}
+  details.detailed>summary{padding:13px 14px;letter-spacing:.07em}
+  .detailed-body{padding:4px 14px 10px}
+}
